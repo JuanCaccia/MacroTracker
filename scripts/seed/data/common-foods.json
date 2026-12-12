@@ -1,0 +1,340 @@
+[
+  {
+    "externalId": "seed-pollo-pechuga-cruda",
+    "name": "Pechuga de pollo sin piel (cruda)",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 114,
+    "proteinPer100g": 23.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 2.1,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 pechuga chica", "grams": 120 },
+      { "label": "1 pechuga mediana", "grams": 160 }
+    ]
+  },
+  {
+    "externalId": "seed-carne-vacuna-nalga",
+    "name": "Carne vacuna magra (nalga / peceto, cruda)",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 135,
+    "proteinPer100g": 22.0,
+    "carbsPer100g": 0,
+    "fatPer100g": 5.0,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 bife mediano", "grams": 150 },
+      { "label": "1 porción grande", "grams": 200 }
+    ]
+  },
+  {
+    "externalId": "seed-huevo-entero",
+    "name": "Huevo de gallina entero",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 143,
+    "proteinPer100g": 12.6,
+    "carbsPer100g": 0.7,
+    "fatPer100g": 9.5,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 huevo mediano", "grams": 55 },
+      { "label": "1 huevo grande", "grams": 63 }
+    ]
+  },
+  {
+    "externalId": "seed-clara-huevo",
+    "name": "Clara de huevo",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 52,
+    "proteinPer100g": 10.9,
+    "carbsPer100g": 0.7,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 clara mediana", "grams": 33 }
+    ]
+  },
+  {
+    "externalId": "seed-atun-natural",
+    "name": "Atún al natural (escurrido)",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 116,
+    "proteinPer100g": 25.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 1.0,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 lata escurrida", "grams": 120 }
+    ]
+  },
+  {
+    "externalId": "seed-merluza-filet",
+    "name": "Filet de merluza (crudo)",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 86,
+    "proteinPer100g": 17.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 1.6,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 filet mediano", "grams": 150 }
+    ]
+  },
+  {
+    "externalId": "seed-leche-descremada",
+    "name": "Leche descremada fluida",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 35,
+    "proteinPer100g": 3.4,
+    "carbsPer100g": 4.9,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 vaso (200 ml)", "grams": 200 },
+      { "label": "1 taza (250 ml)", "grams": 250 }
+    ]
+  },
+  {
+    "externalId": "seed-yogur-natural-descremado",
+    "name": "Yogur natural descremado sin azúcar",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 56,
+    "proteinPer100g": 5.2,
+    "carbsPer100g": 7.4,
+    "fatPer100g": 0.4,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 pote individual", "grams": 190 }
+    ]
+  },
+  {
+    "externalId": "seed-queso-port-salut-light",
+    "name": "Queso Port Salut light",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 217,
+    "proteinPer100g": 24.0,
+    "carbsPer100g": 1.0,
+    "fatPer100g": 13.0,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 porción (feta gruesa)", "grams": 30 },
+      { "label": "1 cassette (50 g)", "grams": 50 }
+    ]
+  },
+  {
+    "externalId": "seed-arroz-blanco-crudo",
+    "name": "Arroz blanco largo fino (crudo)",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 360,
+    "proteinPer100g": 7.0,
+    "carbsPer100g": 79.5,
+    "fatPer100g": 0.6,
+    "fiberPer100g": 1.3,
+    "servings": [
+      { "label": "1 porción chica en crudo", "grams": 60 },
+      { "label": "1 porción estándar en crudo", "grams": 80 }
+    ]
+  },
+  {
+    "externalId": "seed-arroz-blanco-cocido",
+    "name": "Arroz blanco cocido",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 130,
+    "proteinPer100g": 2.7,
+    "carbsPer100g": 28.2,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 0.4,
+    "servings": [
+      { "label": "1 taza cocida", "grams": 160 }
+    ]
+  },
+  {
+    "externalId": "seed-avena-arrollada",
+    "name": "Avena arrollada tradicional",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 379,
+    "proteinPer100g": 13.2,
+    "carbsPer100g": 67.7,
+    "fatPer100g": 6.5,
+    "fiberPer100g": 10.1,
+    "servings": [
+      { "label": "1 cucharada sopera", "grams": 12 },
+      { "label": "1 porción (media taza)", "grams": 45 }
+    ]
+  },
+  {
+    "externalId": "seed-fideos-secos",
+    "name": "Fideos secos de sémola (crudos)",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 362,
+    "proteinPer100g": 12.5,
+    "carbsPer100g": 73.5,
+    "fatPer100g": 1.5,
+    "fiberPer100g": 3.0,
+    "servings": [
+      { "label": "1 porción estándar en crudo", "grams": 80 },
+      { "label": "1 plato abundante en crudo", "grams": 100 }
+    ]
+  },
+  {
+    "externalId": "seed-papa-cruda",
+    "name": "Papa blanca (cruda)",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 77,
+    "proteinPer100g": 2.0,
+    "carbsPer100g": 17.5,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 2.2,
+    "servings": [
+      { "label": "1 papa mediana", "grams": 180 }
+    ]
+  },
+  {
+    "externalId": "seed-batata-cruda",
+    "name": "Batata / boniato (cruda)",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 86,
+    "proteinPer100g": 1.6,
+    "carbsPer100g": 20.1,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 3.0,
+    "servings": [
+      { "label": "1 batata mediana", "grams": 180 }
+    ]
+  },
+  {
+    "externalId": "seed-pan-lactal-integral",
+    "name": "Pan lactal integral",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 247,
+    "proteinPer100g": 9.5,
+    "carbsPer100g": 43.0,
+    "fatPer100g": 3.8,
+    "fiberPer100g": 6.0,
+    "servings": [
+      { "label": "1 rebanada", "grams": 25 },
+      { "label": "2 rebanadas", "grams": 50 }
+    ]
+  },
+  {
+    "externalId": "seed-pan-frances",
+    "name": "Pan francés / miñón",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 274,
+    "proteinPer100g": 8.8,
+    "carbsPer100g": 55.8,
+    "fatPer100g": 1.6,
+    "fiberPer100g": 2.4,
+    "servings": [
+      { "label": "1 miñón chico", "grams": 50 },
+      { "label": "1 flautita", "grams": 90 }
+    ]
+  },
+  {
+    "externalId": "seed-lentejas-secas",
+    "name": "Lentejas secas (crudas)",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 352,
+    "proteinPer100g": 24.6,
+    "carbsPer100g": 60.1,
+    "fatPer100g": 1.1,
+    "fiberPer100g": 10.7,
+    "servings": [
+      { "label": "1 porción en crudo", "grams": 60 }
+    ]
+  },
+  {
+    "externalId": "seed-banana",
+    "name": "Banana",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 89,
+    "proteinPer100g": 1.1,
+    "carbsPer100g": 22.8,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 2.6,
+    "servings": [
+      { "label": "1 banana mediana (sin cáscara)", "grams": 115 }
+    ]
+  },
+  {
+    "externalId": "seed-manzana-roja",
+    "name": "Manzana roja con cáscara",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 52,
+    "proteinPer100g": 0.3,
+    "carbsPer100g": 13.8,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 2.4,
+    "servings": [
+      { "label": "1 manzana mediana", "grams": 180 }
+    ]
+  },
+  {
+    "externalId": "seed-tomate-redondo",
+    "name": "Tomate redondo fresco",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 18,
+    "proteinPer100g": 0.9,
+    "carbsPer100g": 3.9,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 1.2,
+    "servings": [
+      { "label": "1 tomate mediano", "grams": 130 }
+    ]
+  },
+  {
+    "externalId": "seed-palta",
+    "name": "Palta (aguacate)",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 160,
+    "proteinPer100g": 2.0,
+    "carbsPer100g": 8.5,
+    "fatPer100g": 14.7,
+    "fiberPer100g": 6.7,
+    "servings": [
+      { "label": "1/2 palta mediana", "grams": 75 },
+      { "label": "1 palta mediana", "grams": 150 }
+    ]
+  },
+  {
+    "externalId": "seed-aceite-oliva",
+    "name": "Aceite de oliva extra virgen",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 884,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100.0,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 cucharadita", "grams": 5 },
+      { "label": "1 cucharada sopera", "grams": 10 }
+    ]
+  },
+  {
+    "externalId": "seed-mani-tostado",
+    "name": "Maní tostado sin sal",
+    "source": "ARGENFOODS",
+    "kcalPer100g": 585,
+    "proteinPer100g": 24.4,
+    "carbsPer100g": 21.3,
+    "fatPer100g": 49.7,
+    "fiberPer100g": 8.4,
+    "servings": [
+      { "label": "1 puñado chico", "grams": 25 },
+      { "label": "1 cucharada pasta de maní", "grams": 16 }
+    ]
+  },
+  {
+    "externalId": "seed-dulce-de-leche",
+    "name": "Dulce de leche clásico",
+    "source": "ENNYS2",
+    "kcalPer100g": 315,
+    "proteinPer100g": 6.5,
+    "carbsPer100g": 56.0,
+    "fatPer100g": 7.2,
+    "fiberPer100g": 0,
+    "servings": [
+      { "label": "1 cucharada sopera", "grams": 20 }
+    ]
+  }
+]
