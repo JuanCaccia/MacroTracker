@@ -173,7 +173,16 @@ export async function searchLocalFoods(
         SELECT *
         FROM foods
         WHERE ($1::boolean = FALSE OR is_recipe = FALSE)
-        ORDER BY is_recipe DESC, is_verified DESC, name ASC
+        ORDER BY
+          CASE
+            WHEN is_recipe = TRUE OR source = 'CUSTOM' THEN 1
+            WHEN source = 'ARGENFOODS' THEN 2
+            WHEN source = 'ENNYS2' THEN 3
+            WHEN source = 'OFF' THEN 4
+            ELSE 5
+          END ASC,
+          is_verified DESC,
+          name ASC
         LIMIT $2
       `,
       [excludeRecipes, limit]
@@ -187,14 +196,27 @@ export async function searchLocalFoods(
       FROM foods
       WHERE ($2::boolean = FALSE OR is_recipe = FALSE)
         AND (
-          name ILIKE '%' || $1 || '%'
-          OR COALESCE(brand, '') ILIKE '%' || $1 || '%'
-          OR similarity(name, $1) > 0.15
+          immutable_unaccent(name) ILIKE '%' || immutable_unaccent($1) || '%'
+          OR immutable_unaccent(COALESCE(brand, '')) ILIKE '%' || immutable_unaccent($1) || '%'
+          OR similarity(immutable_unaccent(name), immutable_unaccent($1)) > 0.15
         )
       ORDER BY
-        (name ILIKE $1 || '%') DESC,
-        GREATEST(similarity(name, $1), similarity(COALESCE(brand, ''), $1)) DESC,
-        is_verified DESC,
+        (immutable_unaccent(name) ILIKE immutable_unaccent($1) || '%') DESC,
+        (
+          GREATEST(
+            similarity(immutable_unaccent(name), immutable_unaccent($1)),
+            similarity(immutable_unaccent(COALESCE(brand, '')), immutable_unaccent($1))
+          )
+          + CASE
+              WHEN is_recipe = TRUE OR source = 'CUSTOM' THEN 0.35
+              WHEN source = 'ARGENFOODS' THEN 0.25
+              WHEN source = 'ENNYS2' THEN 0.20
+              WHEN source = 'OFF' THEN 0.10
+              ELSE 0.00
+            END
+          + CASE WHEN is_verified = TRUE THEN 0.05 ELSE 0.00 END
+        ) DESC,
+        LENGTH(name) ASC,
         name ASC
       LIMIT $3
     `,
@@ -227,7 +249,7 @@ export async function listCustomFoodsAndRecipes(options: {
   if (search) {
     params.push(search)
     const idx = params.length
-    conditions.push(`(name ILIKE '%' || $${idx} || '%' OR COALESCE(brand, '') ILIKE '%' || $${idx} || '%' OR similarity(name, $${idx}) > 0.15)`)
+    conditions.push(`(immutable_unaccent(name) ILIKE '%' || immutable_unaccent($${idx}) || '%' OR immutable_unaccent(COALESCE(brand, '')) ILIKE '%' || immutable_unaccent($${idx}) || '%' OR similarity(immutable_unaccent(name), immutable_unaccent($${idx})) > 0.15)`)
   }
 
   params.push(limit)

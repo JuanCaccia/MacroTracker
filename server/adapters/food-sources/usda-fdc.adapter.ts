@@ -4,7 +4,8 @@ import type { NormalizedFoodCandidate } from '../../utils/food-types'
 import type { FoodSourceAdapter } from './types'
 
 const KJ_PER_KCAL = 4.184
-const REQUEST_TIMEOUT_MS = 6_000
+export const USDA_REQUEST_TIMEOUT_MS = 3_500
+export const USDA_ALLOWED_DATA_TYPES = ['Foundation', 'SR Legacy'] as const
 
 export interface RawUsdaFoodNutrient {
   nutrientId?: number
@@ -15,6 +16,7 @@ export interface RawUsdaFoodNutrient {
 
 export interface RawUsdaFood {
   fdcId?: number
+  dataType?: string
   description?: string
   brandName?: string
   brandOwner?: string
@@ -27,7 +29,9 @@ export interface RawUsdaFood {
 
 function findNutrientValue(nutrients: RawUsdaFoodNutrient[], ids: number[]): number | null {
   for (const id of ids) {
-    const found = nutrients.find((n) => n.nutrientId === id && typeof n.value === 'number' && Number.isFinite(n.value))
+    const found = nutrients.find(
+      (n) => n.nutrientId === id && typeof n.value === 'number' && Number.isFinite(n.value)
+    )
     if (found && typeof found.value === 'number') {
       return found.value
     }
@@ -52,9 +56,15 @@ function parseServingFromUsda(food: RawUsdaFood): FoodServingInput[] {
   return [{ label, grams: roundTo(size, 2) }]
 }
 
+export function rankUsdaDataType(dataType: string | undefined): number {
+  if (dataType === 'Foundation') return 0
+  if (dataType === 'SR Legacy') return 1
+  return 2
+}
+
 /**
  * Pure mapper translating a USDA FoodData Central item into our 100g-normalized candidate.
- * Exported for unit testing.
+ * Uses standardized camelCase keys in extraNutrients shared across all sources.
  */
 export function mapUsdaFood(food: RawUsdaFood): NormalizedFoodCandidate | null {
   if (!food.fdcId || !food.description?.trim() || !Array.isArray(food.foodNutrients)) {
@@ -91,13 +101,15 @@ export function mapUsdaFood(food: RawUsdaFood): NormalizedFoodCandidate | null {
 
   const extraNutrients: Record<string, number | string | null> = {}
   const microMap: Array<[string, number]> = [
-    ['sodium_mg', 1093],
-    ['calcium_mg', 1087],
-    ['iron_mg', 1089],
-    ['potassium_mg', 1092],
-    ['vitamin_c_mg', 1162],
-    ['sugars_g', 2000],
-    ['saturated_fat_g', 1258]
+    ['sodiumMg', 1093],
+    ['calciumMg', 1087],
+    ['ironMg', 1089],
+    ['potassiumMg', 1092],
+    ['vitaminCMg', 1162],
+    ['sugarsG', 2000],
+    ['saturatedFatG', 1258],
+    ['cholesterolMg', 1253],
+    ['transFatG', 1257]
   ]
 
   for (const [key, nutrientId] of microMap) {
@@ -168,9 +180,9 @@ export class UsdaFdcAdapter implements FoodSourceAdapter {
       body: JSON.stringify({
         query: trimmed,
         pageSize: Math.min(Math.max(limit * 2, 10), 25),
-        dataType: ['Foundation', 'SR Legacy', 'Survey (FNDDS)']
+        dataType: [...USDA_ALLOWED_DATA_TYPES]
       }),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      signal: AbortSignal.timeout(USDA_REQUEST_TIMEOUT_MS)
     })
 
     if (!response.ok) {
@@ -178,9 +190,12 @@ export class UsdaFdcAdapter implements FoodSourceAdapter {
     }
 
     const data = (await response.json()) as { foods?: RawUsdaFood[] }
-    const candidates: NormalizedFoodCandidate[] = []
+    const sortedRaw = [...(data.foods ?? [])].sort(
+      (a, b) => rankUsdaDataType(a.dataType) - rankUsdaDataType(b.dataType)
+    )
 
-    for (const food of data.foods ?? []) {
+    const candidates: NormalizedFoodCandidate[] = []
+    for (const food of sortedRaw) {
       const mapped = mapUsdaFood(food)
       if (mapped) {
         candidates.push(mapped)

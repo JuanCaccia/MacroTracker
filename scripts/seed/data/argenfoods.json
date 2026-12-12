@@ -1,0 +1,6859 @@
+[
+  {
+    "externalId": "AF-164",
+    "name": "Abadejo, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 72,
+    "proteinPer100g": 15.8,
+    "carbsPer100g": 0.2,
+    "fatPer100g": 0.9,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-148",
+    "name": "Aceite comestible mezcla Lira, 85% girasol, 15% oliva",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 12
+    }
+  },
+  {
+    "externalId": "AF-149",
+    "name": "Aceite comestible mezcla Patito, 94% girasol, 6% maiz",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 11
+    }
+  },
+  {
+    "externalId": "AF-150",
+    "name": "Aceite de canola",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 6.1
+    }
+  },
+  {
+    "externalId": "AF-151",
+    "name": "Aceite de girasol Familiar",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 10.9
+    }
+  },
+  {
+    "externalId": "AF-152",
+    "name": "Aceite de girasol Ideal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 11
+    }
+  },
+  {
+    "externalId": "AF-153",
+    "name": "Aceite de girasol Natura",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 9.9
+    }
+  },
+  {
+    "externalId": "AF-154",
+    "name": "Aceite de maiz Arcor",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 14.4
+    }
+  },
+  {
+    "externalId": "AF-155",
+    "name": "Aceite de maiz Cocinero",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 16
+    }
+  },
+  {
+    "externalId": "AF-156",
+    "name": "Aceite de maiz Mazzola",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 15.2
+    }
+  },
+  {
+    "externalId": "AF-157",
+    "name": "Aceite de oliva Cocinero",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 17
+    }
+  },
+  {
+    "externalId": "AF-158",
+    "name": "Aceite de uva Cocinero",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 900,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 100,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 11
+    }
+  },
+  {
+    "externalId": "AF-496",
+    "name": "Aceituna de monte",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 93,
+    "proteinPer100g": 1.6,
+    "carbsPer100g": 19.4,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 33,
+      "calciumMg": 0.59,
+      "potassiumMg": 29,
+      "vitaminCMg": 10
+    }
+  },
+  {
+    "externalId": "AF-119",
+    "name": "Aceituna verde, pulpa, encurtida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 144,
+    "proteinPer100g": 1.5,
+    "carbsPer100g": 4,
+    "fatPer100g": 13.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 61,
+      "calciumMg": 1.03,
+      "ironMg": 0.03,
+      "potassiumMg": 17,
+      "vitaminCMg": 1.6
+    }
+  },
+  {
+    "externalId": "AF-494",
+    "name": "Acelga, hoja",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 15,
+    "proteinPer100g": 2.9,
+    "carbsPer100g": 0.4,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 3.9,
+    "extraNutrients": {
+      "sodiumMg": 235,
+      "calciumMg": 101,
+      "ironMg": 1.8,
+      "potassiumMg": 493,
+      "vitaminCMg": 21.1
+    }
+  },
+  {
+    "externalId": "AF-495",
+    "name": "Acelga, tallo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 8,
+    "proteinPer100g": 1.2,
+    "carbsPer100g": 0.6,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 2.9,
+    "extraNutrients": {
+      "sodiumMg": 150,
+      "calciumMg": 53,
+      "ironMg": 0.34,
+      "potassiumMg": 470
+    }
+  },
+  {
+    "externalId": "AF-499",
+    "name": "Achicoria de Monte",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 46,
+    "proteinPer100g": 2.8,
+    "carbsPer100g": 7.7,
+    "fatPer100g": 1.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 69,
+      "ironMg": 2.57,
+      "potassiumMg": 260,
+      "vitaminCMg": 9.9
+    }
+  },
+  {
+    "externalId": "AF-50",
+    "name": "Achicoria, hoja, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 21,
+    "proteinPer100g": 1.6,
+    "carbsPer100g": 2.9,
+    "fatPer100g": 0.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 7,
+      "calciumMg": 18,
+      "ironMg": 0.69,
+      "potassiumMg": 182,
+      "vitaminCMg": 49.3
+    }
+  },
+  {
+    "externalId": "AF-498",
+    "name": "Achira (raíces)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 34,
+    "proteinPer100g": 1.7,
+    "carbsPer100g": 7.9,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 36,
+      "ironMg": 0.77,
+      "potassiumMg": 677,
+      "vitaminCMg": 5.6
+    }
+  },
+  {
+    "externalId": "AF-51",
+    "name": "Ajo, bulbo, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 99,
+    "proteinPer100g": 4.4,
+    "carbsPer100g": 20,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 8.8
+    }
+  },
+  {
+    "externalId": "AF-52",
+    "name": "Alcaucil, inflorescencia, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 63,
+    "proteinPer100g": 2.9,
+    "carbsPer100g": 11.9,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 40,
+      "ironMg": 1.89,
+      "vitaminCMg": 21.7
+    }
+  },
+  {
+    "externalId": "AF-53",
+    "name": "Alfalfa, hoja, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 57,
+    "proteinPer100g": 6.6,
+    "carbsPer100g": 6.8,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 12,
+      "calciumMg": 525,
+      "ironMg": 3.89,
+      "potassiumMg": 976,
+      "vitaminCMg": 183.6
+    }
+  },
+  {
+    "externalId": "AF-484",
+    "name": "Amaranto, semilla, cruda (Amarantus caudatus)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 384,
+    "proteinPer100g": 15.3,
+    "carbsPer100g": 63.6,
+    "fatPer100g": 7.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 12.17
+    }
+  },
+  {
+    "externalId": "AF-486",
+    "name": "Amaranto, semilla, cruda (Amarantus hipochondriacus)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 381,
+    "proteinPer100g": 14.4,
+    "carbsPer100g": 64.3,
+    "fatPer100g": 7.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 13.5
+    }
+  },
+  {
+    "externalId": "AF-483",
+    "name": "Amaranto, semilla, cruda (Amarantus mantegazzianus)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 388,
+    "proteinPer100g": 15.4,
+    "carbsPer100g": 62.7,
+    "fatPer100g": 8.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 8.22
+    }
+  },
+  {
+    "externalId": "AF-485",
+    "name": "Amaranto, semillia, cruda (Amarantus cruentus)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 384,
+    "proteinPer100g": 15.6,
+    "carbsPer100g": 63.4,
+    "fatPer100g": 7.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 10.89
+    }
+  },
+  {
+    "externalId": "AF-398",
+    "name": "Amarillo, fresco, a la parrilla, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 183,
+    "proteinPer100g": 21.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 10.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 3.36
+    }
+  },
+  {
+    "externalId": "AF-397",
+    "name": "Amarillo, fresco, al horno, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 233,
+    "proteinPer100g": 19.9,
+    "carbsPer100g": 0,
+    "fatPer100g": 17,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 5.07
+    }
+  },
+  {
+    "externalId": "AF-395",
+    "name": "Amarillo, fresco, crudo, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 141,
+    "proteinPer100g": 17.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 13,
+      "ironMg": 0.6,
+      "saturatedFatG": 5.44
+    }
+  },
+  {
+    "externalId": "AF-399",
+    "name": "Amarillo, fresco, frito, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 232,
+    "proteinPer100g": 22.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 15.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 5.11
+    }
+  },
+  {
+    "externalId": "AF-396",
+    "name": "Amarillo, fresco, hervido, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 180,
+    "proteinPer100g": 18.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 11.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 3.13
+    }
+  },
+  {
+    "externalId": "AF-121",
+    "name": "Ananá enlatado, contenido envase",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 87,
+    "proteinPer100g": 0.4,
+    "carbsPer100g": 21.1,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 1,
+    "extraNutrients": {
+      "sodiumMg": 13,
+      "calciumMg": 1.7,
+      "ironMg": 0.08,
+      "potassiumMg": 5,
+      "vitaminCMg": 12.8
+    }
+  },
+  {
+    "externalId": "AF-120",
+    "name": "Ananá, pulpa, fresco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 58,
+    "proteinPer100g": 0.4,
+    "carbsPer100g": 13.7,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 2,
+    "extraNutrients": {
+      "sodiumMg": 12,
+      "calciumMg": 0.42,
+      "ironMg": 0.07,
+      "potassiumMg": 8,
+      "vitaminCMg": 40.3
+    }
+  },
+  {
+    "externalId": "AF-211",
+    "name": "Ancho, pasta",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 202,
+    "proteinPer100g": 20.2,
+    "carbsPer100g": 4.3,
+    "fatPer100g": 11.6,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-165",
+    "name": "Anchoa, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 92,
+    "proteinPer100g": 21.5,
+    "carbsPer100g": 0.5,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 80,
+      "calciumMg": 20,
+      "ironMg": 1.4,
+      "potassiumMg": 266
+    }
+  },
+  {
+    "externalId": "AF-166",
+    "name": "Anchoita, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 129,
+    "proteinPer100g": 19.2,
+    "carbsPer100g": 0.8,
+    "fatPer100g": 5.4,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-403",
+    "name": "Armado, fresco, al horno, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 128,
+    "proteinPer100g": 23.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 0.92
+    }
+  },
+  {
+    "externalId": "AF-400",
+    "name": "Armado, fresco, crudo, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 75,
+    "proteinPer100g": 15.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 1.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 7,
+      "ironMg": 1.36,
+      "saturatedFatG": 0.37
+    }
+  },
+  {
+    "externalId": "AF-401",
+    "name": "Armado, fresco, crudo, músculo ventral",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 103,
+    "proteinPer100g": 14.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 4.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 1.08
+    }
+  },
+  {
+    "externalId": "AF-404",
+    "name": "Armado, fresco, frito, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 130,
+    "proteinPer100g": 21.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 4.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 1.22
+    }
+  },
+  {
+    "externalId": "AF-402",
+    "name": "Armado, fresco, hervido, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 102,
+    "proteinPer100g": 20.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 2.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 0.51
+    }
+  },
+  {
+    "externalId": "AF-1",
+    "name": "Arroz, grano, blanco, pulido, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 339,
+    "proteinPer100g": 6.9,
+    "carbsPer100g": 79.2,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 1.7,
+    "extraNutrients": {
+      "sodiumMg": 4,
+      "calciumMg": 9,
+      "ironMg": 0.7,
+      "potassiumMg": 78
+    }
+  },
+  {
+    "externalId": "AF-2",
+    "name": "Arroz, grano, blanco, pulido, hervido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 82,
+    "proteinPer100g": 1.4,
+    "carbsPer100g": 19.4,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 0.3,
+    "extraNutrients": {
+      "sodiumMg": 5,
+      "calciumMg": 3,
+      "ironMg": 0.63,
+      "potassiumMg": 80
+    }
+  },
+  {
+    "externalId": "AF-54",
+    "name": "Arveja, semilla, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 102,
+    "proteinPer100g": 8.9,
+    "carbsPer100g": 16.6,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 38,
+      "calciumMg": 21,
+      "ironMg": 1.63,
+      "potassiumMg": 395,
+      "vitaminCMg": 24.2
+    }
+  },
+  {
+    "externalId": "AF-56",
+    "name": "Arveja, semilla, fresca, enlatada",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 105,
+    "proteinPer100g": 6,
+    "carbsPer100g": 18.3,
+    "fatPer100g": 0.8,
+    "fiberPer100g": 3.4,
+    "extraNutrients": {
+      "sodiumMg": 88,
+      "calciumMg": 54,
+      "ironMg": 1.5,
+      "potassiumMg": 155,
+      "vitaminCMg": 2.2
+    }
+  },
+  {
+    "externalId": "AF-55",
+    "name": "Arveja, semilla, fresca, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 77,
+    "proteinPer100g": 5.8,
+    "carbsPer100g": 13.4,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 20,
+      "calciumMg": 17,
+      "ironMg": 1.13,
+      "potassiumMg": 159,
+      "vitaminCMg": 6.7
+    }
+  },
+  {
+    "externalId": "AF-57",
+    "name": "Arveja, semilla, seca, entera, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 304,
+    "proteinPer100g": 22.5,
+    "carbsPer100g": 46.9,
+    "fatPer100g": 2.9,
+    "fiberPer100g": 13.5,
+    "extraNutrients": {
+      "sodiumMg": 14,
+      "calciumMg": 52,
+      "ironMg": 4.3,
+      "potassiumMg": 1096
+    }
+  },
+  {
+    "externalId": "AF-58",
+    "name": "Arveja, semilla, seca, partida, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 311,
+    "proteinPer100g": 22,
+    "carbsPer100g": 49.1,
+    "fatPer100g": 2.9,
+    "fiberPer100g": 12.2,
+    "extraNutrients": {
+      "sodiumMg": 16,
+      "calciumMg": 51,
+      "ironMg": 4.5,
+      "potassiumMg": 988
+    }
+  },
+  {
+    "externalId": "AF-59",
+    "name": "Arveja, semilla, seca, partida, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 129,
+    "proteinPer100g": 8.2,
+    "carbsPer100g": 22.5,
+    "fatPer100g": 0.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 7,
+      "calciumMg": 17,
+      "ironMg": 2.5,
+      "potassiumMg": 215
+    }
+  },
+  {
+    "externalId": "AF-60",
+    "name": "Avellana, pepita, seca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 668,
+    "proteinPer100g": 12.7,
+    "carbsPer100g": 17.7,
+    "fatPer100g": 60.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 19,
+      "calciumMg": 287,
+      "ironMg": 4.1,
+      "potassiumMg": 618
+    }
+  },
+  {
+    "externalId": "AF-3",
+    "name": "Avena, grano, arrollada, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 383,
+    "proteinPer100g": 15.6,
+    "carbsPer100g": 62.5,
+    "fatPer100g": 7.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 47,
+      "calciumMg": 36,
+      "ironMg": 4.13,
+      "potassiumMg": 391
+    }
+  },
+  {
+    "externalId": "AF-4",
+    "name": "Avena, grano, arrollada, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 343,
+    "proteinPer100g": 12.8,
+    "carbsPer100g": 56.9,
+    "fatPer100g": 7.1,
+    "fiberPer100g": 10.4,
+    "extraNutrients": {
+      "sodiumMg": 65,
+      "calciumMg": 21,
+      "ironMg": 4.2,
+      "potassiumMg": 460
+    }
+  },
+  {
+    "externalId": "AF-5",
+    "name": "Avena, grano, arrollada, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 86,
+    "proteinPer100g": 3.8,
+    "carbsPer100g": 15.8,
+    "fatPer100g": 1.9,
+    "fiberPer100g": 2.4,
+    "extraNutrients": {
+      "sodiumMg": 21,
+      "calciumMg": 12,
+      "ironMg": 1.09,
+      "potassiumMg": 87
+    }
+  },
+  {
+    "externalId": "AF-122",
+    "name": "Banana, pulpa, fresca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 99,
+    "proteinPer100g": 1.2,
+    "carbsPer100g": 23,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 1,
+    "extraNutrients": {
+      "sodiumMg": 7,
+      "calciumMg": 0.41,
+      "ironMg": 0.06,
+      "potassiumMg": 28,
+      "vitaminCMg": 6.1
+    }
+  },
+  {
+    "externalId": "AF-351",
+    "name": "Batata, dulce",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 263,
+    "proteinPer100g": 0.9,
+    "carbsPer100g": 65,
+    "fatPer100g": 0.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 19,
+      "calciumMg": 24,
+      "ironMg": 0.65,
+      "potassiumMg": 231
+    }
+  },
+  {
+    "externalId": "AF-63",
+    "name": "Batata, frita",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 212,
+    "proteinPer100g": 1.7,
+    "carbsPer100g": 35,
+    "fatPer100g": 7.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 19,
+      "calciumMg": 50,
+      "ironMg": 0.9,
+      "potassiumMg": 819
+    }
+  },
+  {
+    "externalId": "AF-62",
+    "name": "Batata, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 92,
+    "proteinPer100g": 1.2,
+    "carbsPer100g": 21.7,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 6,
+      "calciumMg": 32,
+      "ironMg": 0.42,
+      "potassiumMg": 516,
+      "vitaminCMg": 10
+    }
+  },
+  {
+    "externalId": "AF-61",
+    "name": "Batata, raiz, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 84,
+    "proteinPer100g": 1.1,
+    "carbsPer100g": 19.8,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 6,
+      "calciumMg": 34,
+      "ironMg": 0.25,
+      "potassiumMg": 417,
+      "vitaminCMg": 20.1
+    }
+  },
+  {
+    "externalId": "AF-64",
+    "name": "Berenjena, pulpa, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 28,
+    "proteinPer100g": 1.1,
+    "carbsPer100g": 5.5,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 3,
+      "calciumMg": 10,
+      "ironMg": 0.39,
+      "potassiumMg": 238,
+      "vitaminCMg": 2.2
+    }
+  },
+  {
+    "externalId": "AF-65",
+    "name": "Berro (hojas y tallo), fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 23,
+    "proteinPer100g": 1.7,
+    "carbsPer100g": 3.3,
+    "fatPer100g": 0.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 60,
+      "calciumMg": 222,
+      "ironMg": 1.62,
+      "potassiumMg": 314,
+      "vitaminCMg": 111.3
+    }
+  },
+  {
+    "externalId": "AF-167",
+    "name": "Besugo, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 100,
+    "proteinPer100g": 20.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 84,
+      "calciumMg": 17,
+      "ironMg": 1.8,
+      "potassiumMg": 264
+    }
+  },
+  {
+    "externalId": "AF-242",
+    "name": "Bife, cocido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 233,
+    "proteinPer100g": 36,
+    "carbsPer100g": 0.1,
+    "fatPer100g": 9.9,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-250",
+    "name": "Bife, cocido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 236,
+    "proteinPer100g": 36.5,
+    "carbsPer100g": 0.3,
+    "fatPer100g": 9.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-243",
+    "name": "Bife, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 120,
+    "proteinPer100g": 20.7,
+    "carbsPer100g": 4.3,
+    "fatPer100g": 2.2,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-251",
+    "name": "Bife, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 120,
+    "proteinPer100g": 21.1,
+    "carbsPer100g": 3.2,
+    "fatPer100g": 2.5,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-408",
+    "name": "Boga, fresca, a la parrilla, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 150,
+    "proteinPer100g": 23.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 6.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 1.78
+    }
+  },
+  {
+    "externalId": "AF-407",
+    "name": "Boga, fresca, al horno, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 150,
+    "proteinPer100g": 25.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 5.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 2.04
+    }
+  },
+  {
+    "externalId": "AF-405",
+    "name": "Boga, fresca, cruda, músculo ventral",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 180,
+    "proteinPer100g": 18.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 11.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-409",
+    "name": "Boga, fresca, frita, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 168,
+    "proteinPer100g": 24.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 7.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 2.34
+    }
+  },
+  {
+    "externalId": "AF-406",
+    "name": "Boga, fresca, hervida, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 158,
+    "proteinPer100g": 22.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 7.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 2.27
+    }
+  },
+  {
+    "externalId": "AF-169",
+    "name": "Bonito, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 219,
+    "proteinPer100g": 22,
+    "carbsPer100g": 0,
+    "fatPer100g": 14.5,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-66",
+    "name": "Brócoli, tallo de hoja, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 37,
+    "proteinPer100g": 3.3,
+    "carbsPer100g": 5.5,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 93.3
+    }
+  },
+  {
+    "externalId": "AF-170",
+    "name": "Brótola, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 83,
+    "proteinPer100g": 17.6,
+    "carbsPer100g": 0.4,
+    "fatPer100g": 1.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 82,
+      "calciumMg": 18,
+      "ironMg": 2.1,
+      "potassiumMg": 282,
+      "vitaminCMg": 2.7
+    }
+  },
+  {
+    "externalId": "AF-171",
+    "name": "Caballa, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 232,
+    "proteinPer100g": 22,
+    "carbsPer100g": 0.4,
+    "fatPer100g": 15.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-212",
+    "name": "Caballa, tronco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 212,
+    "proteinPer100g": 26.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 11.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-203",
+    "name": "Calamar, fresco, crudo (tubo aletas y tentáculos)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 79,
+    "proteinPer100g": 18.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.6,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-202",
+    "name": "Calamar, fresco, entero, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 80,
+    "proteinPer100g": 18.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.7,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-204",
+    "name": "Camarón, fresco, crudo, carne de cola",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 91,
+    "proteinPer100g": 21,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-67",
+    "name": "Cardo (penca y hojas), fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 25,
+    "proteinPer100g": 1.4,
+    "carbsPer100g": 4.4,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 86,
+      "calciumMg": 150,
+      "ironMg": 3.09,
+      "potassiumMg": 318,
+      "vitaminCMg": 1.8
+    }
+  },
+  {
+    "externalId": "AF-557",
+    "name": "Carne de vizcacha",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 46,
+    "proteinPer100g": 23.9,
+    "carbsPer100g": 7.7,
+    "fatPer100g": 3.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 69,
+      "ironMg": 2.57,
+      "potassiumMg": 260,
+      "vitaminCMg": 9.9
+    }
+  },
+  {
+    "externalId": "AF-68",
+    "name": "Castaña de Pará, pepita, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 731,
+    "proteinPer100g": 18.1,
+    "carbsPer100g": 2.4,
+    "fatPer100g": 72.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 100,
+      "calciumMg": 161,
+      "ironMg": 1.51,
+      "potassiumMg": 1344
+    }
+  },
+  {
+    "externalId": "AF-173",
+    "name": "Castañeta, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 95,
+    "proteinPer100g": 18.4,
+    "carbsPer100g": 0.3,
+    "fatPer100g": 2.3,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-172",
+    "name": "Castañeta, fresca, cruda, entera",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 170,
+    "proteinPer100g": 17,
+    "carbsPer100g": 0.5,
+    "fatPer100g": 11.1,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-6",
+    "name": "Cebada, grano, mondado, perlado, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 317,
+    "proteinPer100g": 10.2,
+    "carbsPer100g": 74.9,
+    "fatPer100g": 1.5,
+    "fiberPer100g": 9.3,
+    "extraNutrients": {
+      "sodiumMg": 6,
+      "calciumMg": 15,
+      "ironMg": 2.77,
+      "potassiumMg": 138
+    }
+  },
+  {
+    "externalId": "AF-7",
+    "name": "Cebada, grano, mondado, perlado, hervido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 82,
+    "proteinPer100g": 3.8,
+    "carbsPer100g": 19.3,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 2.8,
+    "extraNutrients": {
+      "sodiumMg": 13,
+      "calciumMg": 7,
+      "ironMg": 0.68,
+      "potassiumMg": 59
+    }
+  },
+  {
+    "externalId": "AF-8",
+    "name": "Cebada, harina \"Genser\", cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 328,
+    "proteinPer100g": 10.2,
+    "carbsPer100g": 76.9,
+    "fatPer100g": 1.7,
+    "fiberPer100g": 8
+  },
+  {
+    "externalId": "AF-69",
+    "name": "Cebolla blanca, bulbo, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 17,
+    "proteinPer100g": 0.8,
+    "carbsPer100g": 3.5,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 26,
+      "calciumMg": 26,
+      "ironMg": 0.58,
+      "potassiumMg": 100,
+      "vitaminCMg": 9.1
+    }
+  },
+  {
+    "externalId": "AF-70",
+    "name": "Cebolla blanca, bulbo, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 10,
+    "proteinPer100g": 0.6,
+    "carbsPer100g": 1.8,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 26,
+      "calciumMg": 12,
+      "potassiumMg": 87
+    }
+  },
+  {
+    "externalId": "AF-9",
+    "name": "Centeno, harina, clara, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 332,
+    "proteinPer100g": 8.9,
+    "carbsPer100g": 78.5,
+    "fatPer100g": 0.9,
+    "fiberPer100g": 6.3
+  },
+  {
+    "externalId": "AF-10",
+    "name": "Centeno, pan",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 206,
+    "proteinPer100g": 8.7,
+    "carbsPer100g": 48.9,
+    "fatPer100g": 0.6,
+    "fiberPer100g": 7.4,
+    "extraNutrients": {
+      "sodiumMg": 219,
+      "calciumMg": 23,
+      "ironMg": 2.3,
+      "potassiumMg": 205
+    }
+  },
+  {
+    "externalId": "AF-11",
+    "name": "Centeno, pan con harina integral",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 214,
+    "proteinPer100g": 10.4,
+    "carbsPer100g": 49,
+    "fatPer100g": 0.9,
+    "fiberPer100g": 8,
+    "extraNutrients": {
+      "sodiumMg": 466,
+      "calciumMg": 31,
+      "ironMg": 2.16,
+      "potassiumMg": 259
+    }
+  },
+  {
+    "externalId": "AF-206",
+    "name": "Centolla, fresca (carne de pata solamente)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 83,
+    "proteinPer100g": 18.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-205",
+    "name": "Centolla, fresca, carne, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 66,
+    "proteinPer100g": 13.9,
+    "carbsPer100g": 0,
+    "fatPer100g": 1.1,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-218",
+    "name": "Cerdo, chorizo, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 454,
+    "proteinPer100g": 13,
+    "carbsPer100g": 1.1,
+    "fatPer100g": 44.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 2.6
+    }
+  },
+  {
+    "externalId": "AF-213",
+    "name": "Cerdo, costilla flaca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 250,
+    "proteinPer100g": 19.9,
+    "carbsPer100g": 0,
+    "fatPer100g": 18.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 99,
+      "calciumMg": 2,
+      "ironMg": 1.39,
+      "potassiumMg": 380
+    }
+  },
+  {
+    "externalId": "AF-214",
+    "name": "Cerdo, costilla, a la parrilla",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 320,
+    "proteinPer100g": 25.2,
+    "carbsPer100g": 0,
+    "fatPer100g": 24.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 106,
+      "calciumMg": 6,
+      "ironMg": 1.16,
+      "potassiumMg": 359
+    }
+  },
+  {
+    "externalId": "AF-216",
+    "name": "Cerdo, jamón cocido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 211,
+    "proteinPer100g": 20.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 14.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 1900,
+      "calciumMg": 15,
+      "ironMg": 7.45,
+      "potassiumMg": 107
+    }
+  },
+  {
+    "externalId": "AF-215",
+    "name": "Cerdo, jamón crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 473,
+    "proteinPer100g": 18,
+    "carbsPer100g": 0,
+    "fatPer100g": 44.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 2940,
+      "calciumMg": 11,
+      "ironMg": 4.02,
+      "potassiumMg": 219
+    }
+  },
+  {
+    "externalId": "AF-217",
+    "name": "Cerdo, panceta",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 670,
+    "proteinPer100g": 8.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 70.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 1780,
+      "calciumMg": 37,
+      "ironMg": 1.27,
+      "potassiumMg": 17
+    }
+  },
+  {
+    "externalId": "AF-123",
+    "name": "Cereza, pulpa, fresca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 68,
+    "proteinPer100g": 1.1,
+    "carbsPer100g": 14.8,
+    "fatPer100g": 0.5,
+    "fiberPer100g": 3,
+    "extraNutrients": {
+      "sodiumMg": 16,
+      "calciumMg": 0.38,
+      "ironMg": 0,
+      "potassiumMg": 17,
+      "vitaminCMg": 5.6
+    }
+  },
+  {
+    "externalId": "AF-72",
+    "name": "Chaucha, vaina y semilla, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 22,
+    "proteinPer100g": 2.4,
+    "carbsPer100g": 3.2,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 23,
+      "calciumMg": 32,
+      "ironMg": 2.8,
+      "potassiumMg": 247,
+      "vitaminCMg": 19.6
+    }
+  },
+  {
+    "externalId": "AF-353",
+    "name": "Chocolatín",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 549,
+    "proteinPer100g": 5.4,
+    "carbsPer100g": 62.4,
+    "fatPer100g": 31.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 93,
+      "calciumMg": 175,
+      "ironMg": 1.67,
+      "potassiumMg": 487
+    }
+  },
+  {
+    "externalId": "AF-352",
+    "name": "Ciruela, mermelada",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 306,
+    "proteinPer100g": 3.7,
+    "carbsPer100g": 73.1,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 1.8
+    }
+  },
+  {
+    "externalId": "AF-125",
+    "name": "Ciruela, pasa, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 255,
+    "proteinPer100g": 1.9,
+    "carbsPer100g": 61.6,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 21,
+    "extraNutrients": {
+      "sodiumMg": 46,
+      "calciumMg": 1.81,
+      "ironMg": 0.17,
+      "potassiumMg": 92,
+      "vitaminCMg": 7.4
+    }
+  },
+  {
+    "externalId": "AF-126",
+    "name": "Ciruela, pasa, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 165,
+    "proteinPer100g": 1,
+    "carbsPer100g": 40.1,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 16,
+    "extraNutrients": {
+      "sodiumMg": 31,
+      "calciumMg": 3.25,
+      "potassiumMg": 64
+    }
+  },
+  {
+    "externalId": "AF-124",
+    "name": "Ciruela, pulpa, fresca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 56,
+    "proteinPer100g": 0.7,
+    "carbsPer100g": 12.9,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 2,
+    "extraNutrients": {
+      "sodiumMg": 24,
+      "calciumMg": 0.41,
+      "ironMg": 0.03,
+      "potassiumMg": 16,
+      "vitaminCMg": 4.2
+    }
+  },
+  {
+    "externalId": "AF-127",
+    "name": "Coco, pulpa, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 382,
+    "proteinPer100g": 3.4,
+    "carbsPer100g": 14,
+    "fatPer100g": 34.7,
+    "fiberPer100g": 17,
+    "extraNutrients": {
+      "sodiumMg": 13,
+      "calciumMg": 2.08,
+      "ironMg": 0.17,
+      "potassiumMg": 94
+    }
+  },
+  {
+    "externalId": "AF-71",
+    "name": "Coliflor, pimpollo, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 31,
+    "proteinPer100g": 2.4,
+    "carbsPer100g": 4.9,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 41,
+      "calciumMg": 25,
+      "ironMg": 0.9,
+      "potassiumMg": 313,
+      "vitaminCMg": 59.3
+    }
+  },
+  {
+    "externalId": "AF-174",
+    "name": "Congrio, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 107,
+    "proteinPer100g": 17.2,
+    "carbsPer100g": 0.7,
+    "fatPer100g": 4,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-219",
+    "name": "Cordero, carne de la paleta, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 99,
+    "proteinPer100g": 18.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 2.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 97,
+      "calciumMg": 13,
+      "ironMg": 1.69,
+      "potassiumMg": 361
+    }
+  },
+  {
+    "externalId": "AF-220",
+    "name": "Cordero, carne de la paleta, flaca, a la parrilla",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 182,
+    "proteinPer100g": 28,
+    "carbsPer100g": 0,
+    "fatPer100g": 7.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 122,
+      "calciumMg": 17,
+      "ironMg": 5.65,
+      "potassiumMg": 446
+    }
+  },
+  {
+    "externalId": "AF-175",
+    "name": "Cornalito, fresco, crudo, entero",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 86,
+    "proteinPer100g": 16,
+    "carbsPer100g": 0.6,
+    "fatPer100g": 2.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 90,
+      "calciumMg": 680,
+      "ironMg": 2,
+      "potassiumMg": 296
+    }
+  },
+  {
+    "externalId": "AF-176",
+    "name": "Corvina blanca, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 97,
+    "proteinPer100g": 19.5,
+    "carbsPer100g": 0.4,
+    "fatPer100g": 1.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 2.9
+    }
+  },
+  {
+    "externalId": "AF-177",
+    "name": "Corvina negra, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 84,
+    "proteinPer100g": 18.8,
+    "carbsPer100g": 0.4,
+    "fatPer100g": 0.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-128",
+    "name": "Damasco, pulpa, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 57,
+    "proteinPer100g": 1,
+    "carbsPer100g": 12.9,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 1,
+    "extraNutrients": {
+      "sodiumMg": 17,
+      "calciumMg": 0.37,
+      "ironMg": 0.02,
+      "potassiumMg": 21,
+      "vitaminCMg": 3.1
+    }
+  },
+  {
+    "externalId": "AF-539",
+    "name": "Diente de león, hoja",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 33,
+    "proteinPer100g": 2.6,
+    "carbsPer100g": 6.6,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 72,
+      "ironMg": 1.9,
+      "potassiumMg": 350,
+      "vitaminCMg": 4.5
+    }
+  },
+  {
+    "externalId": "AF-542",
+    "name": "Doca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 49,
+    "proteinPer100g": 1.6,
+    "carbsPer100g": 11.5,
+    "fatPer100g": 1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 41,
+      "calciumMg": 0.6,
+      "potassiumMg": 35,
+      "vitaminCMg": 41.6
+    }
+  },
+  {
+    "externalId": "AF-179",
+    "name": "Dorado, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 80,
+    "proteinPer100g": 18.8,
+    "carbsPer100g": 0.1,
+    "fatPer100g": 0.5,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-549",
+    "name": "Dulce de leche",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 314,
+    "proteinPer100g": 6.5,
+    "carbsPer100g": 57.4,
+    "fatPer100g": 6.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 138,
+      "calciumMg": 253,
+      "ironMg": 0.37,
+      "potassiumMg": 265
+    }
+  },
+  {
+    "externalId": "AF-546",
+    "name": "Dulce de Leche Light",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 260,
+    "proteinPer100g": 6.2,
+    "carbsPer100g": 52.9,
+    "fatPer100g": 1.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 142,
+      "calciumMg": 228,
+      "ironMg": 0.29,
+      "potassiumMg": 240
+    }
+  },
+  {
+    "externalId": "AF-548",
+    "name": "Dulce de leche para reposteria",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 317,
+    "proteinPer100g": 7.3,
+    "carbsPer100g": 55,
+    "fatPer100g": 7.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 141,
+      "calciumMg": 279,
+      "ironMg": 0.55,
+      "potassiumMg": 371
+    }
+  },
+  {
+    "externalId": "AF-547",
+    "name": "Dulce de leche repostero suelto",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 337,
+    "proteinPer100g": 5.3,
+    "carbsPer100g": 7.9,
+    "fatPer100g": 7.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 138,
+      "calciumMg": 209,
+      "ironMg": 1.61,
+      "potassiumMg": 272
+    }
+  },
+  {
+    "externalId": "AF-131",
+    "name": "Durazno orejón, pulpa y piel, hervido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 40,
+    "proteinPer100g": 2.5,
+    "carbsPer100g": 7.5,
+    "fatPer100g": 0,
+    "fiberPer100g": 14,
+    "extraNutrients": {
+      "sodiumMg": 20,
+      "calciumMg": 2.84,
+      "potassiumMg": 43
+    }
+  },
+  {
+    "externalId": "AF-354",
+    "name": "Durazno, mermelada",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 304,
+    "proteinPer100g": 3.5,
+    "carbsPer100g": 76.4,
+    "fatPer100g": 0.1,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-130",
+    "name": "Durazno, pulpa, envasado al natural",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 75,
+    "proteinPer100g": 0.4,
+    "carbsPer100g": 18.2,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 1,
+    "extraNutrients": {
+      "sodiumMg": 4,
+      "calciumMg": 1.93,
+      "ironMg": 0.02,
+      "potassiumMg": 10,
+      "vitaminCMg": 3.6
+    }
+  },
+  {
+    "externalId": "AF-129",
+    "name": "Durazno, pulpa, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 51,
+    "proteinPer100g": 0.5,
+    "carbsPer100g": 12,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 3,
+    "extraNutrients": {
+      "sodiumMg": 5,
+      "calciumMg": 0.38,
+      "ironMg": 0.02,
+      "potassiumMg": 19,
+      "vitaminCMg": 6.3
+    }
+  },
+  {
+    "externalId": "AF-73",
+    "name": "Escarola crespa, hoja, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 24,
+    "proteinPer100g": 1.6,
+    "carbsPer100g": 4,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 10,
+      "calciumMg": 44,
+      "ironMg": 2.77,
+      "potassiumMg": 381,
+      "vitaminCMg": 11.1
+    }
+  },
+  {
+    "externalId": "AF-74",
+    "name": "Esparrago, tallo tierno, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 26,
+    "proteinPer100g": 2.2,
+    "carbsPer100g": 3.9,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 7,
+      "calciumMg": 25,
+      "ironMg": 1,
+      "potassiumMg": 196,
+      "vitaminCMg": 16.5
+    }
+  },
+  {
+    "externalId": "AF-75",
+    "name": "Espinaca, hoja, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 24,
+    "proteinPer100g": 3.9,
+    "carbsPer100g": 2,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 36,
+      "calciumMg": 95,
+      "ironMg": 3.08,
+      "potassiumMg": 918,
+      "vitaminCMg": 57
+    }
+  },
+  {
+    "externalId": "AF-76",
+    "name": "Espinaca, hoja, fresca, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 13,
+    "proteinPer100g": 2.5,
+    "carbsPer100g": 0.7,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 18,
+      "calciumMg": 32,
+      "ironMg": 1.05,
+      "potassiumMg": 274,
+      "vitaminCMg": 23.7
+    }
+  },
+  {
+    "externalId": "AF-132",
+    "name": "Frutilla pulpa, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 41,
+    "proteinPer100g": 0.8,
+    "carbsPer100g": 8.1,
+    "fatPer100g": 0.6,
+    "fiberPer100g": 2,
+    "extraNutrients": {
+      "sodiumMg": 22,
+      "calciumMg": 0.71,
+      "ironMg": 0.04,
+      "potassiumMg": 23,
+      "vitaminCMg": 88.7
+    }
+  },
+  {
+    "externalId": "AF-355",
+    "name": "Frutilla, mermelada",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 309,
+    "proteinPer100g": 3.8,
+    "carbsPer100g": 73.2,
+    "fatPer100g": 0.6,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-77",
+    "name": "Garbanzo, grano entero, seco, hervido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 125,
+    "proteinPer100g": 6.1,
+    "carbsPer100g": 20.2,
+    "fatPer100g": 2.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 8,
+      "calciumMg": 35,
+      "ironMg": 2.5,
+      "potassiumMg": 333
+    }
+  },
+  {
+    "externalId": "AF-180",
+    "name": "Gatuso, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 72,
+    "proteinPer100g": 17.4,
+    "carbsPer100g": 0.1,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-133",
+    "name": "Granada, pulpa, fresca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 75,
+    "proteinPer100g": 0.6,
+    "carbsPer100g": 17.7,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 85,
+    "extraNutrients": {
+      "sodiumMg": 11,
+      "calciumMg": 0.78,
+      "ironMg": 0.01,
+      "potassiumMg": 105
+    }
+  },
+  {
+    "externalId": "AF-159",
+    "name": "Grasa de cerdo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 898,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 99.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-160",
+    "name": "Grasa Vacuna",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 899,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 99.9,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-497",
+    "name": "Guaraniná, Brumelia obtusifolia",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 147,
+    "proteinPer100g": 1.6,
+    "carbsPer100g": 23.7,
+    "fatPer100g": 3.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 56,
+      "calciumMg": 1.33,
+      "potassiumMg": 23,
+      "vitaminCMg": 16.4
+    }
+  },
+  {
+    "externalId": "AF-78",
+    "name": "Habas, semilla inmadura, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 99,
+    "proteinPer100g": 6.7,
+    "carbsPer100g": 16.3,
+    "fatPer100g": 0.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 12,
+      "calciumMg": 36,
+      "ironMg": 1.39,
+      "potassiumMg": 502,
+      "vitaminCMg": 38.3
+    }
+  },
+  {
+    "externalId": "AF-558",
+    "name": "Hamburguesas light asada",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 199,
+    "proteinPer100g": 21,
+    "carbsPer100g": 0,
+    "fatPer100g": 12.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 747,
+      "calciumMg": 9.6,
+      "ironMg": 2.7,
+      "potassiumMg": 329
+    }
+  },
+  {
+    "externalId": "AF-559",
+    "name": "Hamburguesas regulares de carne vacuna asadas",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 248,
+    "proteinPer100g": 20.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 18.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 769,
+      "calciumMg": 7.6,
+      "ironMg": 2.5,
+      "potassiumMg": 316
+    }
+  },
+  {
+    "externalId": "AF-134",
+    "name": "Higo, pulpa, fresca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 88,
+    "proteinPer100g": 1.4,
+    "carbsPer100g": 19.6,
+    "fatPer100g": 0.4,
+    "fiberPer100g": 2,
+    "extraNutrients": {
+      "sodiumMg": 34,
+      "calciumMg": 0.42,
+      "ironMg": 0.01,
+      "potassiumMg": 32,
+      "vitaminCMg": 0.6
+    }
+  },
+  {
+    "externalId": "AF-79",
+    "name": "Hinojo, tallo, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 24,
+    "proteinPer100g": 1.9,
+    "carbsPer100g": 3.6,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 15.9
+    }
+  },
+  {
+    "externalId": "AF-350",
+    "name": "Huevo de codorniz, entero, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 174,
+    "proteinPer100g": 13.6,
+    "carbsPer100g": 0.1,
+    "fatPer100g": 13.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 4.16,
+      "cholesterolMg": 430
+    }
+  },
+  {
+    "externalId": "AF-347",
+    "name": "Huevo de gallina, clara, cocido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 54,
+    "proteinPer100g": 12.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.3,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-345",
+    "name": "Huevo de gallina, clara, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 48,
+    "proteinPer100g": 11.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 186,
+      "calciumMg": 10,
+      "ironMg": 0.86,
+      "potassiumMg": 142
+    }
+  },
+  {
+    "externalId": "AF-344",
+    "name": "Huevo de gallina, entero, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 156,
+    "proteinPer100g": 12,
+    "carbsPer100g": 0.4,
+    "fatPer100g": 11.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 135,
+      "calciumMg": 56,
+      "ironMg": 2.53,
+      "potassiumMg": 138,
+      "saturatedFatG": 3.18,
+      "cholesterolMg": 449
+    }
+  },
+  {
+    "externalId": "AF-348",
+    "name": "Huevo de gallina, frito",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 196,
+    "proteinPer100g": 16.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 14.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 220,
+      "calciumMg": 64,
+      "ironMg": 2.53,
+      "potassiumMg": 176
+    }
+  },
+  {
+    "externalId": "AF-349",
+    "name": "Huevo de gallina, poché",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 152,
+    "proteinPer100g": 13.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 10.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 183,
+      "calciumMg": 104,
+      "ironMg": 3.4,
+      "potassiumMg": 57
+    }
+  },
+  {
+    "externalId": "AF-346",
+    "name": "Huevo de gallina, yema, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 325,
+    "proteinPer100g": 16.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 28.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 65,
+      "calciumMg": 109,
+      "ironMg": 5.87,
+      "potassiumMg": 114,
+      "cholesterolMg": 1315
+    }
+  },
+  {
+    "externalId": "AF-522",
+    "name": "Jamon cocido \"Villafranca Novissimo\".El Bierzo. Reducido en colesterol",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 98,
+    "proteinPer100g": 18,
+    "carbsPer100g": 0,
+    "fatPer100g": 2.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 486,
+      "saturatedFatG": 0.9,
+      "cholesterolMg": 56
+    }
+  },
+  {
+    "externalId": "AF-181",
+    "name": "Jurel, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 149,
+    "proteinPer100g": 19,
+    "carbsPer100g": 0.2,
+    "fatPer100g": 8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-135",
+    "name": "Kaki, pulpa, fresco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 87,
+    "proteinPer100g": 0.8,
+    "carbsPer100g": 20,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 0.02,
+      "vitaminCMg": 13.1
+    }
+  },
+  {
+    "externalId": "AF-136",
+    "name": "Kinoto, pulpa y cáscara, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 73,
+    "proteinPer100g": 0.9,
+    "carbsPer100g": 17.1,
+    "fatPer100g": 0.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 0.08,
+      "vitaminCMg": 57.6
+    }
+  },
+  {
+    "externalId": "AF-207",
+    "name": "Langostino, fresco, crudo, carne de cola",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 97,
+    "proteinPer100g": 22,
+    "carbsPer100g": 0.2,
+    "fatPer100g": 0.9,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-296",
+    "name": "Leche de burra, entera, fluida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 45,
+    "proteinPer100g": 1.9,
+    "carbsPer100g": 6.2,
+    "fatPer100g": 1.4,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-297",
+    "name": "Leche de cabra, entera, fluida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 78,
+    "proteinPer100g": 3.3,
+    "carbsPer100g": 3,
+    "fatPer100g": 5.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 27,
+      "calciumMg": 153,
+      "ironMg": 0.26,
+      "potassiumMg": 171
+    }
+  },
+  {
+    "externalId": "AF-298",
+    "name": "Leche de oveja, entera, fluida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 99,
+    "proteinPer100g": 5.5,
+    "carbsPer100g": 4.5,
+    "fatPer100g": 6.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 30,
+      "calciumMg": 207,
+      "potassiumMg": 187
+    }
+  },
+  {
+    "externalId": "AF-303",
+    "name": "Leche de vaca parcialm. descremada, adic. con vit A y D",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 44,
+    "proteinPer100g": 3.2,
+    "carbsPer100g": 4.6,
+    "fatPer100g": 1.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 55,
+      "calciumMg": 120,
+      "ironMg": 0.08,
+      "potassiumMg": 138
+    }
+  },
+  {
+    "externalId": "AF-302",
+    "name": "Leche de vaca, entera, fluida, adicionada con vitamina A",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 57,
+    "proteinPer100g": 3.1,
+    "carbsPer100g": 4.6,
+    "fatPer100g": 2.9,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-301",
+    "name": "Leche de vaca, entera, fluida, pasteurizada",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 57,
+    "proteinPer100g": 3.1,
+    "carbsPer100g": 4.6,
+    "fatPer100g": 2.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 57,
+      "calciumMg": 123,
+      "ironMg": 0.07,
+      "potassiumMg": 137
+    }
+  },
+  {
+    "externalId": "AF-305",
+    "name": "Leche en polvo descremada",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 370,
+    "proteinPer100g": 35.5,
+    "carbsPer100g": 52.2,
+    "fatPer100g": 1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 563,
+      "calciumMg": 1303,
+      "ironMg": 0.53,
+      "potassiumMg": 1640
+    }
+  },
+  {
+    "externalId": "AF-304",
+    "name": "Leche en polvo entera",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 489,
+    "proteinPer100g": 25.8,
+    "carbsPer100g": 40.9,
+    "fatPer100g": 24.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 404,
+      "calciumMg": 821,
+      "ironMg": 0.54,
+      "potassiumMg": 1224
+    }
+  },
+  {
+    "externalId": "AF-300",
+    "name": "Leche humana, entera, en polvo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 520,
+    "proteinPer100g": 9.6,
+    "carbsPer100g": 49.5,
+    "fatPer100g": 31.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 114,
+      "calciumMg": 229,
+      "ironMg": 0.48,
+      "potassiumMg": 383
+    }
+  },
+  {
+    "externalId": "AF-299",
+    "name": "Leche humana, entera, fluida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 71,
+    "proteinPer100g": 1.1,
+    "carbsPer100g": 7.1,
+    "fatPer100g": 4.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 11,
+      "calciumMg": 32,
+      "ironMg": 0.04,
+      "potassiumMg": 44,
+      "vitaminCMg": 4.4
+    }
+  },
+  {
+    "externalId": "AF-306",
+    "name": "Leche, condensada, Nestlé",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 328,
+    "proteinPer100g": 8,
+    "carbsPer100g": 55.8,
+    "fatPer100g": 8.1,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-356",
+    "name": "Leche, dulce de leche",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 341,
+    "proteinPer100g": 8.1,
+    "carbsPer100g": 56.8,
+    "fatPer100g": 9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 122,
+      "calciumMg": 322,
+      "ironMg": 0.27,
+      "potassiumMg": 393
+    }
+  },
+  {
+    "externalId": "AF-540",
+    "name": "Lengua de vaca, hojas, tejido fresco, parte comestible",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 43,
+    "proteinPer100g": 3.1,
+    "carbsPer100g": 7.6,
+    "fatPer100g": 0.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 50,
+      "ironMg": 1.2,
+      "potassiumMg": 315,
+      "vitaminCMg": 48.9
+    }
+  },
+  {
+    "externalId": "AF-182",
+    "name": "Lenguado, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 78,
+    "proteinPer100g": 17.5,
+    "carbsPer100g": 0.2,
+    "fatPer100g": 0.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 1.8
+    }
+  },
+  {
+    "externalId": "AF-80",
+    "name": "Lenteja, semilla entera, seca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 350,
+    "proteinPer100g": 20.8,
+    "carbsPer100g": 64.8,
+    "fatPer100g": 0.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 12,
+      "calciumMg": 46,
+      "ironMg": 3.86,
+      "potassiumMg": 1104
+    }
+  },
+  {
+    "externalId": "AF-137",
+    "name": "Limón, pulpa, fresco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 44,
+    "proteinPer100g": 0.9,
+    "carbsPer100g": 8.7,
+    "fatPer100g": 0.6,
+    "fiberPer100g": 6,
+    "extraNutrients": {
+      "sodiumMg": 107,
+      "calciumMg": 0.35,
+      "ironMg": 0.09,
+      "potassiumMg": 21,
+      "vitaminCMg": 62.6
+    }
+  },
+  {
+    "externalId": "AF-183",
+    "name": "Lisa, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 146,
+    "proteinPer100g": 17.9,
+    "carbsPer100g": 1.1,
+    "fatPer100g": 7.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-523",
+    "name": "Lomo ahumado de cerdo cocido \"Villafranca Novissimo\". El Bierzo. Reducido en sodio y en colesterol",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 95,
+    "proteinPer100g": 19,
+    "carbsPer100g": 0,
+    "fatPer100g": 2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 902,
+      "saturatedFatG": 0.7,
+      "cholesterolMg": 57
+    }
+  },
+  {
+    "externalId": "AF-492",
+    "name": "Lupino andino, con cáscara, semilla, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 399,
+    "proteinPer100g": 37.8,
+    "carbsPer100g": 39.5,
+    "fatPer100g": 10,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-493",
+    "name": "Lupino andino, sin cáscara, semilla, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 411,
+    "proteinPer100g": 38.4,
+    "carbsPer100g": 38.3,
+    "fatPer100g": 11.6,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-490",
+    "name": "Maiz amarillo, pisingallo, grano entero, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 345,
+    "proteinPer100g": 10.9,
+    "carbsPer100g": 74.6,
+    "fatPer100g": 0.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 7.74
+    }
+  },
+  {
+    "externalId": "AF-491",
+    "name": "Maiz amarillo, sémola, grano entero, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 305,
+    "proteinPer100g": 9,
+    "carbsPer100g": 76.4,
+    "fatPer100g": 1.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 1.11
+    }
+  },
+  {
+    "externalId": "AF-488",
+    "name": "Maiz, amarillo Leales, grano entero, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 346,
+    "proteinPer100g": 10.6,
+    "carbsPer100g": 74.1,
+    "fatPer100g": 0.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 9.46
+    }
+  },
+  {
+    "externalId": "AF-489",
+    "name": "Maiz, amarillo trópico 327, grano entero, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 344,
+    "proteinPer100g": 9.8,
+    "carbsPer100g": 73.6,
+    "fatPer100g": 1.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 6.37
+    }
+  },
+  {
+    "externalId": "AF-487",
+    "name": "Maiz, blanco 8 rayas, grano entero, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 340,
+    "proteinPer100g": 7.3,
+    "carbsPer100g": 77.7,
+    "fatPer100g": 0.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 3.38
+    }
+  },
+  {
+    "externalId": "AF-482",
+    "name": "Maiz, blanco perla, grano entero, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 335,
+    "proteinPer100g": 9,
+    "carbsPer100g": 74.8,
+    "fatPer100g": 0.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 11.5
+    }
+  },
+  {
+    "externalId": "AF-12",
+    "name": "Maiz, choclo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 97,
+    "proteinPer100g": 3.7,
+    "carbsPer100g": 20.5,
+    "fatPer100g": 1.2,
+    "fiberPer100g": 2.7,
+    "extraNutrients": {
+      "sodiumMg": 40,
+      "calciumMg": 6,
+      "ironMg": 0.47,
+      "potassiumMg": 113,
+      "vitaminCMg": 8.2
+    }
+  },
+  {
+    "externalId": "AF-13",
+    "name": "Maiz, grano, entero (Zea mays spp)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 346,
+    "proteinPer100g": 9.5,
+    "carbsPer100g": 74.9,
+    "fatPer100g": 0.9,
+    "fiberPer100g": 7.3
+  },
+  {
+    "externalId": "AF-14",
+    "name": "Maiz, harina amarilla (polenta), cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 369,
+    "proteinPer100g": 11.1,
+    "carbsPer100g": 73.9,
+    "fatPer100g": 3.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 25,
+      "calciumMg": 12,
+      "ironMg": 2.61,
+      "potassiumMg": 269
+    }
+  },
+  {
+    "externalId": "AF-15",
+    "name": "Maiz, harina amarilla (polenta), cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 338,
+    "proteinPer100g": 9.1,
+    "carbsPer100g": 73.4,
+    "fatPer100g": 4.9,
+    "fiberPer100g": 8.9,
+    "extraNutrients": {
+      "sodiumMg": 35,
+      "calciumMg": 26,
+      "ironMg": 2.9,
+      "potassiumMg": 299
+    }
+  },
+  {
+    "externalId": "AF-16",
+    "name": "Maiz, harina amarilla (polenta), hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 68,
+    "proteinPer100g": 3.2,
+    "carbsPer100g": 13.7,
+    "fatPer100g": 0.8,
+    "fiberPer100g": 1.8,
+    "extraNutrients": {
+      "sodiumMg": 11,
+      "calciumMg": 8,
+      "ironMg": 0.92,
+      "potassiumMg": 55
+    }
+  },
+  {
+    "externalId": "AF-17",
+    "name": "Maiz, pan",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 275,
+    "proteinPer100g": 9.1,
+    "carbsPer100g": 53.2,
+    "fatPer100g": 2.9,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-81",
+    "name": "Maní, semilla con piel, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 576,
+    "proteinPer100g": 33.2,
+    "carbsPer100g": 11.1,
+    "fatPer100g": 44.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 11,
+      "calciumMg": 128,
+      "ironMg": 4.06,
+      "potassiumMg": 737
+    }
+  },
+  {
+    "externalId": "AF-82",
+    "name": "Maní, semilla sin piel, tostado",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 592,
+    "proteinPer100g": 34.8,
+    "carbsPer100g": 10.8,
+    "fatPer100g": 45.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 11,
+      "calciumMg": 146,
+      "ironMg": 2.68,
+      "potassiumMg": 725
+    }
+  },
+  {
+    "externalId": "AF-307",
+    "name": "Manteca, fresca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 758,
+    "proteinPer100g": 0.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 84,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 223,
+      "calciumMg": 15,
+      "ironMg": 0.16,
+      "potassiumMg": 15
+    }
+  },
+  {
+    "externalId": "AF-139",
+    "name": "Manzana, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 26,
+    "proteinPer100g": 0.5,
+    "carbsPer100g": 6,
+    "fatPer100g": 0,
+    "fiberPer100g": 4,
+    "extraNutrients": {
+      "sodiumMg": 3,
+      "calciumMg": 0.64,
+      "potassiumMg": 5
+    }
+  },
+  {
+    "externalId": "AF-138",
+    "name": "Manzana, pulpa, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 64,
+    "proteinPer100g": 0.3,
+    "carbsPer100g": 14.9,
+    "fatPer100g": 0.4,
+    "fiberPer100g": 5,
+    "extraNutrients": {
+      "sodiumMg": 4,
+      "calciumMg": 0.5,
+      "ironMg": 0.04,
+      "potassiumMg": 9,
+      "vitaminCMg": 2.8
+    }
+  },
+  {
+    "externalId": "AF-162",
+    "name": "Margarina 100% vegetal Delicia",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 747,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 83,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 20.3
+    }
+  },
+  {
+    "externalId": "AF-161",
+    "name": "Margarina 100% vegetal Manty (en pote y en pan)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 747,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 83,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 14.1
+    }
+  },
+  {
+    "externalId": "AF-163",
+    "name": "Margarina reducida en calorias Manty liviana",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 504,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 56,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 13.5
+    }
+  },
+  {
+    "externalId": "AF-83",
+    "name": "Mastuerzo (hoja y pecíolo), fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 51,
+    "proteinPer100g": 4.2,
+    "carbsPer100g": 5.3,
+    "fatPer100g": 1.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 66.8
+    }
+  },
+  {
+    "externalId": "AF-501",
+    "name": "Mastuerzo, hoja",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 50,
+    "proteinPer100g": 3.7,
+    "carbsPer100g": 8.1,
+    "fatPer100g": 1.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 172,
+      "ironMg": 3.98,
+      "potassiumMg": 276,
+      "vitaminCMg": 11.5
+    }
+  },
+  {
+    "externalId": "AF-357",
+    "name": "Mayonesa reducida en calorías",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 320,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 32,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 3.5
+    }
+  },
+  {
+    "externalId": "AF-358",
+    "name": "Mayonesa Ri-k",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 723,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 79,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 9
+    }
+  },
+  {
+    "externalId": "AF-544",
+    "name": "Mburucuyá maduro",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 84,
+    "proteinPer100g": 4.7,
+    "carbsPer100g": 23.4,
+    "fatPer100g": 1.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 14,
+      "calciumMg": 1.3,
+      "potassiumMg": 110,
+      "vitaminCMg": 14.6
+    }
+  },
+  {
+    "externalId": "AF-543",
+    "name": "Mburucuyá verde",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 59,
+    "proteinPer100g": 3.2,
+    "carbsPer100g": 15.7,
+    "fatPer100g": 1.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 15,
+      "calciumMg": 5,
+      "potassiumMg": 52,
+      "vitaminCMg": 26.4
+    }
+  },
+  {
+    "externalId": "AF-209",
+    "name": "Mejillón, fresco, crudo (capturado en primavera)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 95,
+    "proteinPer100g": 17.6,
+    "carbsPer100g": 2.5,
+    "fatPer100g": 1.6,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-208",
+    "name": "Mejillón, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 64,
+    "proteinPer100g": 11.9,
+    "carbsPer100g": 1.7,
+    "fatPer100g": 1.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 289,
+      "calciumMg": 88,
+      "ironMg": 5.8,
+      "potassiumMg": 315
+    }
+  },
+  {
+    "externalId": "AF-210",
+    "name": "Mejillón, fresco, pre-cocido, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 84,
+    "proteinPer100g": 21.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-140",
+    "name": "Melón, pulpa, fresco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 28,
+    "proteinPer100g": 0.6,
+    "carbsPer100g": 5.9,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 17,
+    "extraNutrients": {
+      "sodiumMg": 17,
+      "calciumMg": 0.52,
+      "ironMg": 0.04,
+      "potassiumMg": 18,
+      "vitaminCMg": 14.8
+    }
+  },
+  {
+    "externalId": "AF-141",
+    "name": "Membrillo, pulpa, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 58,
+    "proteinPer100g": 0.3,
+    "carbsPer100g": 13.9,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 3,
+    "extraNutrients": {
+      "sodiumMg": 14,
+      "calciumMg": 0.32,
+      "ironMg": 0.03,
+      "potassiumMg": 19,
+      "vitaminCMg": 3.4
+    }
+  },
+  {
+    "externalId": "AF-184",
+    "name": "Merluza, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 81,
+    "proteinPer100g": 17.1,
+    "carbsPer100g": 0.1,
+    "fatPer100g": 1.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 91,
+      "calciumMg": 21,
+      "ironMg": 1.9,
+      "potassiumMg": 262,
+      "vitaminCMg": 1.1
+    }
+  },
+  {
+    "externalId": "AF-185",
+    "name": "Mero, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 83,
+    "proteinPer100g": 17.9,
+    "carbsPer100g": 0.5,
+    "fatPer100g": 1,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-413",
+    "name": "Moncholo, fresco, al horno, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 189,
+    "proteinPer100g": 22,
+    "carbsPer100g": 0,
+    "fatPer100g": 11.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 3.03
+    }
+  },
+  {
+    "externalId": "AF-410",
+    "name": "Moncholo, fresco, crudo, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 112,
+    "proteinPer100g": 17.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 4.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 7,
+      "ironMg": 0.8,
+      "saturatedFatG": 3.67
+    }
+  },
+  {
+    "externalId": "AF-411",
+    "name": "Moncholo, fresco, crudo, músculo ventral",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 148,
+    "proteinPer100g": 16.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 9.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 3.89
+    }
+  },
+  {
+    "externalId": "AF-412",
+    "name": "Moncholo, fresco, hervido, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 187,
+    "proteinPer100g": 16.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 13.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 2
+    }
+  },
+  {
+    "externalId": "AF-142",
+    "name": "Mora, fresca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 69,
+    "proteinPer100g": 1.2,
+    "carbsPer100g": 14.6,
+    "fatPer100g": 0.6,
+    "fiberPer100g": 2,
+    "extraNutrients": {
+      "sodiumMg": 36,
+      "calciumMg": 1.57,
+      "ironMg": 0.05,
+      "potassiumMg": 48,
+      "vitaminCMg": 2.4
+    }
+  },
+  {
+    "externalId": "AF-359",
+    "name": "Mortadela",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 245,
+    "proteinPer100g": 17.5,
+    "carbsPer100g": 1,
+    "fatPer100g": 19,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-524",
+    "name": "Mortadela\" Villafranca Novissimo\". El Bierzo - reducida en grasa y en sodio",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 139,
+    "proteinPer100g": 16,
+    "carbsPer100g": 0,
+    "fatPer100g": 5.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 655,
+      "saturatedFatG": 2.5,
+      "cholesterolMg": 47
+    }
+  },
+  {
+    "externalId": "AF-85",
+    "name": "Nabo, hervido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 11,
+    "proteinPer100g": 0.8,
+    "carbsPer100g": 1.9,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 23,
+      "calciumMg": 72,
+      "potassiumMg": 168
+    }
+  },
+  {
+    "externalId": "AF-84",
+    "name": "Nabo, raiz (pulpa), fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 10,
+    "proteinPer100g": 1,
+    "carbsPer100g": 1.5,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 28,
+      "calciumMg": 28,
+      "ironMg": 0.56,
+      "potassiumMg": 304,
+      "vitaminCMg": 44.5
+    }
+  },
+  {
+    "externalId": "AF-244",
+    "name": "Nalga, cocida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 197,
+    "proteinPer100g": 38.6,
+    "carbsPer100g": 0.7,
+    "fatPer100g": 4.4,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-252",
+    "name": "Nalga, cocida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 177,
+    "proteinPer100g": 35.1,
+    "carbsPer100g": 0.6,
+    "fatPer100g": 3.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-245",
+    "name": "Nalga, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 98,
+    "proteinPer100g": 19.5,
+    "carbsPer100g": 4.9,
+    "fatPer100g": 0,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-253",
+    "name": "Nalga, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 103,
+    "proteinPer100g": 21,
+    "carbsPer100g": 2.5,
+    "fatPer100g": 1.1,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-86",
+    "name": "Nuez, pepita",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 715,
+    "proteinPer100g": 13.9,
+    "carbsPer100g": 13.2,
+    "fatPer100g": 67.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 3,
+      "calciumMg": 61,
+      "ironMg": 2.35,
+      "potassiumMg": 687
+    }
+  },
+  {
+    "externalId": "AF-502",
+    "name": "Ñandapirí",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 70,
+    "proteinPer100g": 1.7,
+    "carbsPer100g": 14.3,
+    "fatPer100g": 0.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 34,
+      "calciumMg": 0.84,
+      "potassiumMg": 32,
+      "vitaminCMg": 21.5
+    }
+  },
+  {
+    "externalId": "AF-246",
+    "name": "Paleta, cocida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 207,
+    "proteinPer100g": 37,
+    "carbsPer100g": 0.4,
+    "fatPer100g": 6.4,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-254",
+    "name": "Paleta, cocida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 192,
+    "proteinPer100g": 35.5,
+    "carbsPer100g": 0.9,
+    "fatPer100g": 5.2,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-247",
+    "name": "Paleta, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 107,
+    "proteinPer100g": 19,
+    "carbsPer100g": 0.2,
+    "fatPer100g": 3.4,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-255",
+    "name": "Paleta, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 106,
+    "proteinPer100g": 18.4,
+    "carbsPer100g": 2,
+    "fatPer100g": 2.7,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-186",
+    "name": "Palometa, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 215,
+    "proteinPer100g": 20.1,
+    "carbsPer100g": 0.4,
+    "fatPer100g": 14.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-143",
+    "name": "Palta, pulpa, fresca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 258,
+    "proteinPer100g": 1.7,
+    "carbsPer100g": 3.3,
+    "fatPer100g": 26.4,
+    "fiberPer100g": 16,
+    "extraNutrients": {
+      "sodiumMg": 15,
+      "calciumMg": 0.53,
+      "ironMg": 0.04,
+      "potassiumMg": 31,
+      "vitaminCMg": 5.8
+    }
+  },
+  {
+    "externalId": "AF-87",
+    "name": "Papa, pulpa sin cáscara, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 88,
+    "proteinPer100g": 2.7,
+    "carbsPer100g": 19.3,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 24,
+      "calciumMg": 36,
+      "ironMg": 0.86,
+      "potassiumMg": 493,
+      "vitaminCMg": 21.2
+    }
+  },
+  {
+    "externalId": "AF-89",
+    "name": "Papa, pulpa sin cáscara, frita, bastón",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 162,
+    "proteinPer100g": 2.9,
+    "carbsPer100g": 23.6,
+    "fatPer100g": 6.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 35,
+      "calciumMg": 14,
+      "ironMg": 0.44,
+      "potassiumMg": 510,
+      "vitaminCMg": 14.4
+    }
+  },
+  {
+    "externalId": "AF-88",
+    "name": "Papa, pulpa sin cáscara, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 88,
+    "proteinPer100g": 2.4,
+    "carbsPer100g": 19.6,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 17,
+      "calciumMg": 21,
+      "ironMg": 1.84,
+      "potassiumMg": 405,
+      "vitaminCMg": 4.9
+    }
+  },
+  {
+    "externalId": "AF-187",
+    "name": "Pargo, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 113,
+    "proteinPer100g": 19.1,
+    "carbsPer100g": 0.3,
+    "fatPer100g": 3.9,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-525",
+    "name": "Pastron ahumado \"Villafranca Novissimo\". El Bierzo. Reducido en sodio y en colesterol",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 79,
+    "proteinPer100g": 16,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 658,
+      "saturatedFatG": 0.1,
+      "cholesterolMg": 33
+    }
+  },
+  {
+    "externalId": "AF-416",
+    "name": "Patí, fresco, a la parrilla, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 169,
+    "proteinPer100g": 22.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 8.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 2.77
+    }
+  },
+  {
+    "externalId": "AF-415",
+    "name": "Patí, fresco, al horno, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 183,
+    "proteinPer100g": 20.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 11.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 3.49
+    }
+  },
+  {
+    "externalId": "AF-189",
+    "name": "Patí, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 90,
+    "proteinPer100g": 18.2,
+    "carbsPer100g": 0.3,
+    "fatPer100g": 1.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 68,
+      "calciumMg": 18,
+      "ironMg": 1.9,
+      "potassiumMg": 256
+    }
+  },
+  {
+    "externalId": "AF-428",
+    "name": "Patí, fresco, crudo, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 161,
+    "proteinPer100g": 15.9,
+    "carbsPer100g": 0,
+    "fatPer100g": 10.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 9,
+      "ironMg": 0.88,
+      "saturatedFatG": 3.28
+    }
+  },
+  {
+    "externalId": "AF-429",
+    "name": "Patí, fresco, crudo, músculo ventral",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 159,
+    "proteinPer100g": 15.2,
+    "carbsPer100g": 0,
+    "fatPer100g": 10.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 3.65
+    }
+  },
+  {
+    "externalId": "AF-417",
+    "name": "Patí, fresco, frito, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 215,
+    "proteinPer100g": 23,
+    "carbsPer100g": 0,
+    "fatPer100g": 13.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 4.33
+    }
+  },
+  {
+    "externalId": "AF-414",
+    "name": "Patí, fresco, hervido, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 133,
+    "proteinPer100g": 19.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 6.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 1.91
+    }
+  },
+  {
+    "externalId": "AF-190",
+    "name": "Pejerrey agua dulce, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 77,
+    "proteinPer100g": 18.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 68,
+      "calciumMg": 20,
+      "ironMg": 1.9,
+      "potassiumMg": 256
+    }
+  },
+  {
+    "externalId": "AF-191",
+    "name": "Pejerrey mar, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 86,
+    "proteinPer100g": 18.6,
+    "carbsPer100g": 0.2,
+    "fatPer100g": 1.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 9
+    }
+  },
+  {
+    "externalId": "AF-90",
+    "name": "Pepino, pulpa, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 15,
+    "proteinPer100g": 0.7,
+    "carbsPer100g": 2.7,
+    "fatPer100g": 0.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 13,
+      "calciumMg": 23,
+      "ironMg": 0.3,
+      "potassiumMg": 141,
+      "vitaminCMg": 6.1
+    }
+  },
+  {
+    "externalId": "AF-145",
+    "name": "Pera, orejón, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 299,
+    "proteinPer100g": 2.3,
+    "carbsPer100g": 71.6,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 0.06,
+      "vitaminCMg": 9.2
+    }
+  },
+  {
+    "externalId": "AF-144",
+    "name": "Pera, pulpa, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 70,
+    "proteinPer100g": 0.7,
+    "carbsPer100g": 15.8,
+    "fatPer100g": 0.4,
+    "fiberPer100g": 2,
+    "extraNutrients": {
+      "sodiumMg": 8,
+      "calciumMg": 0.19,
+      "ironMg": 0.06,
+      "potassiumMg": 10,
+      "vitaminCMg": 3
+    }
+  },
+  {
+    "externalId": "AF-91",
+    "name": "Perejil, hoja, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 60,
+    "proteinPer100g": 3.7,
+    "carbsPer100g": 9,
+    "fatPer100g": 1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 282
+    }
+  },
+  {
+    "externalId": "AF-192",
+    "name": "Pescadilla, fresca, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 97,
+    "proteinPer100g": 17.8,
+    "carbsPer100g": 0.2,
+    "fatPer100g": 2.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 90,
+      "calciumMg": 18,
+      "ironMg": 2.2,
+      "potassiumMg": 279,
+      "vitaminCMg": 1.2
+    }
+  },
+  {
+    "externalId": "AF-193",
+    "name": "Pez Gallo, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 84,
+    "proteinPer100g": 20.2,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-194",
+    "name": "Pez palo, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 96,
+    "proteinPer100g": 20.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 1.7,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-92",
+    "name": "Piñon de araucaria, pepita, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 221,
+    "proteinPer100g": 14.6,
+    "carbsPer100g": 37.9,
+    "fatPer100g": 1.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 5,
+      "calciumMg": 17,
+      "ironMg": 1.71,
+      "potassiumMg": 305
+    }
+  },
+  {
+    "externalId": "AF-93",
+    "name": "Pistacho, pepita, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 648,
+    "proteinPer100g": 22.3,
+    "carbsPer100g": 18.1,
+    "fatPer100g": 54,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-527",
+    "name": "Polen de Totora",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 288,
+    "proteinPer100g": 14.2,
+    "carbsPer100g": 60.8,
+    "fatPer100g": 3.2,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-224",
+    "name": "Pollo, asado a la parrilla",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 168,
+    "proteinPer100g": 29.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 5.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 11,
+      "ironMg": 1.97,
+      "potassiumMg": 333
+    }
+  },
+  {
+    "externalId": "AF-223",
+    "name": "Pollo, asado al horno",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 162,
+    "proteinPer100g": 28.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 5.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 129,
+      "calciumMg": 12,
+      "ironMg": 3.34,
+      "potassiumMg": 327
+    }
+  },
+  {
+    "externalId": "AF-221",
+    "name": "Pollo, carne-pellejo-menudos, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 88,
+    "proteinPer100g": 16.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 2.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 119,
+      "calciumMg": 2,
+      "ironMg": 5.04,
+      "potassiumMg": 292
+    }
+  },
+  {
+    "externalId": "AF-222",
+    "name": "Pollo, hervido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 198,
+    "proteinPer100g": 23.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 11.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 110,
+      "calciumMg": 2,
+      "ironMg": 1.71,
+      "potassiumMg": 363
+    }
+  },
+  {
+    "externalId": "AF-146",
+    "name": "Pomelo, pulpa, fresco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 26,
+    "proteinPer100g": 0.5,
+    "carbsPer100g": 5.9,
+    "fatPer100g": 0,
+    "fiberPer100g": 37,
+    "extraNutrients": {
+      "sodiumMg": 13,
+      "calciumMg": 0.21,
+      "ironMg": 0.1,
+      "potassiumMg": 10,
+      "vitaminCMg": 47.8
+    }
+  },
+  {
+    "externalId": "AF-528",
+    "name": "Poroto Alubia, semilla, seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 337,
+    "proteinPer100g": 19.8,
+    "carbsPer100g": 62.8,
+    "fatPer100g": 0.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 11.41
+    }
+  },
+  {
+    "externalId": "AF-530",
+    "name": "Poroto Carioca, semilla, seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 336,
+    "proteinPer100g": 20,
+    "carbsPer100g": 62,
+    "fatPer100g": 0.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 8.91
+    }
+  },
+  {
+    "externalId": "AF-529",
+    "name": "Poroto Colorado, semilla, seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 333,
+    "proteinPer100g": 19.6,
+    "carbsPer100g": 61,
+    "fatPer100g": 1.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 13.76
+    }
+  },
+  {
+    "externalId": "AF-531",
+    "name": "Poroto Grand Berry, semilla, seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 336,
+    "proteinPer100g": 21.5,
+    "carbsPer100g": 60.4,
+    "fatPer100g": 1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 17.7
+    }
+  },
+  {
+    "externalId": "AF-532",
+    "name": "Poroto Great Northern, semilla, seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 326,
+    "proteinPer100g": 21,
+    "carbsPer100g": 60.6,
+    "fatPer100g": 0.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 9.8
+    }
+  },
+  {
+    "externalId": "AF-533",
+    "name": "Poroto Negro, semilla, seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 306,
+    "proteinPer100g": 20.6,
+    "carbsPer100g": 61.5,
+    "fatPer100g": 1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 15.9
+    }
+  },
+  {
+    "externalId": "AF-534",
+    "name": "Poroto Novy Bean, semilla, seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 336,
+    "proteinPer100g": 26,
+    "carbsPer100g": 55.6,
+    "fatPer100g": 1.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 22.89
+    }
+  },
+  {
+    "externalId": "AF-535",
+    "name": "Poroto Oval, semilla, seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 328,
+    "proteinPer100g": 18.2,
+    "carbsPer100g": 63.7,
+    "fatPer100g": 1.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 9.5
+    }
+  },
+  {
+    "externalId": "AF-536",
+    "name": "Poroto Pallares, semilla, seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 322,
+    "proteinPer100g": 16.6,
+    "carbsPer100g": 63.3,
+    "fatPer100g": 0.6,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-537",
+    "name": "Poroto Small Red, semilla, seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 336,
+    "proteinPer100g": 25.3,
+    "carbsPer100g": 56.7,
+    "fatPer100g": 0.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 14.56
+    }
+  },
+  {
+    "externalId": "AF-95",
+    "name": "Poroto, semilla, enlatado",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 89,
+    "proteinPer100g": 8.4,
+    "carbsPer100g": 11.9,
+    "fatPer100g": 0.9,
+    "fiberPer100g": 6.7,
+    "extraNutrients": {
+      "sodiumMg": 92,
+      "calciumMg": 49,
+      "ironMg": 1.7,
+      "potassiumMg": 366
+    }
+  },
+  {
+    "externalId": "AF-94",
+    "name": "Poroto, semilla, seco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 290,
+    "proteinPer100g": 23.9,
+    "carbsPer100g": 42.3,
+    "fatPer100g": 2.8,
+    "fiberPer100g": 16.1,
+    "extraNutrients": {
+      "sodiumMg": 8,
+      "calciumMg": 125,
+      "ironMg": 8.2,
+      "potassiumMg": 1710
+    }
+  },
+  {
+    "externalId": "AF-96",
+    "name": "Puerro (bulbo, tallo y hojas), fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 45,
+    "proteinPer100g": 2.5,
+    "carbsPer100g": 7.9,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 81,
+      "calciumMg": 58,
+      "ironMg": 0.65,
+      "potassiumMg": 199,
+      "vitaminCMg": 10.2
+    }
+  },
+  {
+    "externalId": "AF-550",
+    "name": "Queso azul",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 377,
+    "proteinPer100g": 20,
+    "carbsPer100g": 4.3,
+    "fatPer100g": 31.1,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-312",
+    "name": "Queso Belpaese",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 309,
+    "proteinPer100g": 20.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 25.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 510,
+      "calciumMg": 610,
+      "potassiumMg": 56
+    }
+  },
+  {
+    "externalId": "AF-552",
+    "name": "Queso Blanco Argentino Semimagro",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 104,
+    "proteinPer100g": 11.5,
+    "carbsPer100g": 5.6,
+    "fatPer100g": 4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 90,
+      "calciumMg": 102,
+      "potassiumMg": 202
+    }
+  },
+  {
+    "externalId": "AF-313",
+    "name": "Queso Camembert",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 287,
+    "proteinPer100g": 20.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 23,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 1240,
+      "calciumMg": 75,
+      "potassiumMg": 66
+    }
+  },
+  {
+    "externalId": "AF-320",
+    "name": "Queso Cheddar",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 357,
+    "proteinPer100g": 29.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 26.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 390,
+      "calciumMg": 800,
+      "potassiumMg": 41
+    }
+  },
+  {
+    "externalId": "AF-321",
+    "name": "Queso Chubut",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 328,
+    "proteinPer100g": 25.9,
+    "carbsPer100g": 0,
+    "fatPer100g": 24.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 270,
+      "calciumMg": 450,
+      "potassiumMg": 68
+    }
+  },
+  {
+    "externalId": "AF-308",
+    "name": "Queso crema, entero, untable",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 246,
+    "proteinPer100g": 6.6,
+    "carbsPer100g": 3.9,
+    "fatPer100g": 22.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 74,
+      "calciumMg": 56,
+      "potassiumMg": 148
+    }
+  },
+  {
+    "externalId": "AF-315",
+    "name": "Queso cremoso",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 302,
+    "proteinPer100g": 19.7,
+    "carbsPer100g": 4.2,
+    "fatPer100g": 22.9,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-316",
+    "name": "Queso cuartirolo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 291,
+    "proteinPer100g": 20.8,
+    "carbsPer100g": 3.9,
+    "fatPer100g": 21.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 360,
+      "calciumMg": 625,
+      "potassiumMg": 64
+    }
+  },
+  {
+    "externalId": "AF-310",
+    "name": "Queso descremado, untable",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 82,
+    "proteinPer100g": 13.7,
+    "carbsPer100g": 6.1,
+    "fatPer100g": 0.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 106,
+      "calciumMg": 116,
+      "potassiumMg": 260
+    }
+  },
+  {
+    "externalId": "AF-317",
+    "name": "Queso doble crema",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 260,
+    "proteinPer100g": 18,
+    "carbsPer100g": 0,
+    "fatPer100g": 20.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 500,
+      "calciumMg": 460,
+      "potassiumMg": 69
+    }
+  },
+  {
+    "externalId": "AF-322",
+    "name": "Queso Fontina",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 340,
+    "proteinPer100g": 24.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 33.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 690,
+      "calciumMg": 765,
+      "potassiumMg": 72
+    }
+  },
+  {
+    "externalId": "AF-323",
+    "name": "Queso Gorgonzola",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 480,
+    "proteinPer100g": 21.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 43.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 930,
+      "calciumMg": 340,
+      "potassiumMg": 123
+    }
+  },
+  {
+    "externalId": "AF-332",
+    "name": "Queso Goya",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 402,
+    "proteinPer100g": 29.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 31.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 1020,
+      "calciumMg": 950,
+      "potassiumMg": 68
+    }
+  },
+  {
+    "externalId": "AF-324",
+    "name": "Queso Gruyere",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 379,
+    "proteinPer100g": 28.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 29.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 542,
+      "calciumMg": 1080,
+      "ironMg": 0.26,
+      "potassiumMg": 128
+    }
+  },
+  {
+    "externalId": "AF-325",
+    "name": "Queso Holanda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 345,
+    "proteinPer100g": 25.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 27.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 730,
+      "calciumMg": 890,
+      "potassiumMg": 84
+    }
+  },
+  {
+    "externalId": "AF-318",
+    "name": "Queso Limburgués",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 324,
+    "proteinPer100g": 21.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 26.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 800,
+      "calciumMg": 225,
+      "potassiumMg": 59
+    }
+  },
+  {
+    "externalId": "AF-314",
+    "name": "Queso mozarella",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 282,
+    "proteinPer100g": 23.6,
+    "carbsPer100g": 3.3,
+    "fatPer100g": 19.3,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-333",
+    "name": "Queso Parmesano",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 350,
+    "proteinPer100g": 32.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 24.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 680,
+      "calciumMg": 1170,
+      "potassiumMg": 61
+    }
+  },
+  {
+    "externalId": "AF-326",
+    "name": "Queso Pategrás",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 410,
+    "proteinPer100g": 24.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 34.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 720,
+      "calciumMg": 475,
+      "potassiumMg": 74
+    }
+  },
+  {
+    "externalId": "AF-319",
+    "name": "Queso Por Salut",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 301,
+    "proteinPer100g": 20.4,
+    "carbsPer100g": 3.7,
+    "fatPer100g": 22.7,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-334",
+    "name": "Queso Provolone",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 391,
+    "proteinPer100g": 32.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 29.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 1190,
+      "calciumMg": 925,
+      "potassiumMg": 72
+    }
+  },
+  {
+    "externalId": "AF-335",
+    "name": "Queso Reggianito",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 365,
+    "proteinPer100g": 33.4,
+    "carbsPer100g": 3.4,
+    "fatPer100g": 24.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 1230,
+      "calciumMg": 950,
+      "potassiumMg": 61
+    }
+  },
+  {
+    "externalId": "AF-327",
+    "name": "Queso Roquefort",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 426,
+    "proteinPer100g": 19.2,
+    "carbsPer100g": 0,
+    "fatPer100g": 38.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 1210,
+      "calciumMg": 200,
+      "potassiumMg": 74
+    }
+  },
+  {
+    "externalId": "AF-336",
+    "name": "Queso Sardo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 402,
+    "proteinPer100g": 30,
+    "carbsPer100g": 5,
+    "fatPer100g": 29.1,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-337",
+    "name": "Queso Sbrinz",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 357,
+    "proteinPer100g": 29.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 26.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 870,
+      "calciumMg": 985,
+      "potassiumMg": 67
+    }
+  },
+  {
+    "externalId": "AF-309",
+    "name": "Queso semidescremado, untable",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 104,
+    "proteinPer100g": 11.5,
+    "carbsPer100g": 5.5,
+    "fatPer100g": 4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 90,
+      "calciumMg": 102,
+      "potassiumMg": 202
+    }
+  },
+  {
+    "externalId": "AF-328",
+    "name": "Queso Suizo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 404,
+    "proteinPer100g": 28.6,
+    "carbsPer100g": 1.9,
+    "fatPer100g": 31.3,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-329",
+    "name": "Queso Tafí",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 358,
+    "proteinPer100g": 21.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 30.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 750,
+      "calciumMg": 340,
+      "potassiumMg": 69
+    }
+  },
+  {
+    "externalId": "AF-330",
+    "name": "Queso Tandil",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 345,
+    "proteinPer100g": 25.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 27,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-331",
+    "name": "Queso tipo Mar del Plata",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 332,
+    "proteinPer100g": 25.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 25.6,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-311",
+    "name": "Queso, Petit Suisse",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 182,
+    "proteinPer100g": 14.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 14,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 30,
+      "calciumMg": 75,
+      "potassiumMg": 81
+    }
+  },
+  {
+    "externalId": "AF-98",
+    "name": "Quinua, harina",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 341,
+    "proteinPer100g": 4.4,
+    "carbsPer100g": 78.7,
+    "fatPer100g": 1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 94,
+      "ironMg": 7.46
+    }
+  },
+  {
+    "externalId": "AF-97",
+    "name": "Quinua, semilla, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 354,
+    "proteinPer100g": 13.8,
+    "carbsPer100g": 63.3,
+    "fatPer100g": 5.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 6,
+      "calciumMg": 171,
+      "ironMg": 9.5,
+      "potassiumMg": 394,
+      "vitaminCMg": 0.5
+    }
+  },
+  {
+    "externalId": "AF-99",
+    "name": "Rabanito, raiz, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 29,
+    "proteinPer100g": 1.3,
+    "carbsPer100g": 5.8,
+    "fatPer100g": 0.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 17.7
+    }
+  },
+  {
+    "externalId": "AF-225",
+    "name": "Rana, carne de la pata, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 64,
+    "proteinPer100g": 15.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-101",
+    "name": "Remolacha, tubérculo, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 54,
+    "proteinPer100g": 2.4,
+    "carbsPer100g": 11.1,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 51,
+      "calciumMg": 13,
+      "ironMg": 2.86,
+      "potassiumMg": 399,
+      "vitaminCMg": 9.4
+    }
+  },
+  {
+    "externalId": "AF-102",
+    "name": "Remolacha, tubérculo, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 36,
+    "proteinPer100g": 1,
+    "carbsPer100g": 7.9,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 63,
+      "calciumMg": 11,
+      "ironMg": 1.82,
+      "potassiumMg": 338
+    }
+  },
+  {
+    "externalId": "AF-103",
+    "name": "Repollito Bruselas, hoja, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 58,
+    "proteinPer100g": 4.4,
+    "carbsPer100g": 8.9,
+    "fatPer100g": 0.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 136
+    }
+  },
+  {
+    "externalId": "AF-104",
+    "name": "Repollo blanco, hoja, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 17,
+    "proteinPer100g": 2.4,
+    "carbsPer100g": 1.9,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 23
+    }
+  },
+  {
+    "externalId": "AF-105",
+    "name": "Repollo blanco, hoja, hervido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 16,
+    "proteinPer100g": 2.2,
+    "carbsPer100g": 1.8,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 11,
+      "calciumMg": 47,
+      "ironMg": 1.27,
+      "potassiumMg": 126,
+      "vitaminCMg": 27.4
+    }
+  },
+  {
+    "externalId": "AF-338",
+    "name": "Ricota de leche entera",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 168,
+    "proteinPer100g": 11.6,
+    "carbsPer100g": 4,
+    "fatPer100g": 11.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 146,
+      "calciumMg": 193,
+      "ironMg": 258,
+      "potassiumMg": 155
+    }
+  },
+  {
+    "externalId": "AF-551",
+    "name": "Ricotta semidescremada",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 168,
+    "proteinPer100g": 11.6,
+    "carbsPer100g": 4,
+    "fatPer100g": 11.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 160,
+      "calciumMg": 207,
+      "ironMg": 0.42,
+      "potassiumMg": 155
+    }
+  },
+  {
+    "externalId": "AF-195",
+    "name": "Rubio, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 109,
+    "proteinPer100g": 17.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 4.5,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-422",
+    "name": "Sábalo, fresco, a la parrilla, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 130,
+    "proteinPer100g": 23.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 1.8
+    }
+  },
+  {
+    "externalId": "AF-421",
+    "name": "Sábalo, fresco, al horno, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 153,
+    "proteinPer100g": 25.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 5.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 1.71
+    }
+  },
+  {
+    "externalId": "AF-418",
+    "name": "Sábalo, fresco, crudo, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 145,
+    "proteinPer100g": 18,
+    "carbsPer100g": 0,
+    "fatPer100g": 8.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 10,
+      "ironMg": 0.62,
+      "saturatedFatG": 2.14
+    }
+  },
+  {
+    "externalId": "AF-419",
+    "name": "Sábalo, fresco, crudo, músculo ventral",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 151,
+    "proteinPer100g": 17.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 9,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-423",
+    "name": "Sábalo, fresco, frito, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 166,
+    "proteinPer100g": 24.9,
+    "carbsPer100g": 0,
+    "fatPer100g": 7.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 0.81
+    }
+  },
+  {
+    "externalId": "AF-420",
+    "name": "Sábalo, fresco, hervido, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 130,
+    "proteinPer100g": 20.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 5.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 1.48
+    }
+  },
+  {
+    "externalId": "AF-526",
+    "name": "Salame \"Villafranca Novissimo\".El Bierzo.Reducido en sodio y en colesterol",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 134,
+    "proteinPer100g": 22,
+    "carbsPer100g": 0,
+    "fatPer100g": 4.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 740,
+      "saturatedFatG": 1.9,
+      "cholesterolMg": 48
+    }
+  },
+  {
+    "externalId": "AF-563",
+    "name": "Salchichas tipo Viena hervidas",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 209,
+    "proteinPer100g": 11.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 13.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 1141,
+      "calciumMg": 40,
+      "ironMg": 1.8,
+      "potassiumMg": 183
+    }
+  },
+  {
+    "externalId": "AF-106",
+    "name": "Salsifí, raiz, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 85,
+    "proteinPer100g": 3.5,
+    "carbsPer100g": 15.5,
+    "fatPer100g": 1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 4.9
+    }
+  },
+  {
+    "externalId": "AF-147",
+    "name": "Sandía, pulpa, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 31,
+    "proteinPer100g": 0.5,
+    "carbsPer100g": 6.9,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 8,
+    "extraNutrients": {
+      "sodiumMg": 11,
+      "calciumMg": 0.23,
+      "ironMg": 0.02,
+      "potassiumMg": 3,
+      "vitaminCMg": 9.1
+    }
+  },
+  {
+    "externalId": "AF-196",
+    "name": "Sardina fueguina, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 136,
+    "proteinPer100g": 14,
+    "carbsPer100g": 0,
+    "fatPer100g": 8.9,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-538",
+    "name": "Soja FT11, poroto seco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 368,
+    "proteinPer100g": 36.9,
+    "carbsPer100g": 39.8,
+    "fatPer100g": 6.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "ironMg": 7.61
+    }
+  },
+  {
+    "externalId": "AF-107",
+    "name": "Soja, semilla madura, seca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 356,
+    "proteinPer100g": 34.6,
+    "carbsPer100g": 11.2,
+    "fatPer100g": 24.2,
+    "fiberPer100g": 16,
+    "extraNutrients": {
+      "sodiumMg": 7,
+      "calciumMg": 175,
+      "ironMg": 7.6,
+      "potassiumMg": 2008
+    }
+  },
+  {
+    "externalId": "AF-426",
+    "name": "Surubí, fresco, al horno, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 255,
+    "proteinPer100g": 23.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 17.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 5.52
+    }
+  },
+  {
+    "externalId": "AF-199",
+    "name": "Surubí, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 110,
+    "proteinPer100g": 18.2,
+    "carbsPer100g": 0.2,
+    "fatPer100g": 4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 72,
+      "calciumMg": 20,
+      "ironMg": 1.9,
+      "potassiumMg": 276
+    }
+  },
+  {
+    "externalId": "AF-424",
+    "name": "Surubí, fresco, crudo, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 187,
+    "proteinPer100g": 17.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 13,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 1,
+      "ironMg": 0.32,
+      "saturatedFatG": 2.68
+    }
+  },
+  {
+    "externalId": "AF-427",
+    "name": "Surubí, fresco, frito, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 269,
+    "proteinPer100g": 26.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 18,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 5.3
+    }
+  },
+  {
+    "externalId": "AF-425",
+    "name": "Surubí, fresco, hervido, músculo dorsal",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 186,
+    "proteinPer100g": 23.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 10.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "saturatedFatG": 3.17
+    }
+  },
+  {
+    "externalId": "AF-108",
+    "name": "Tapioca, cruda (harina mandioca)",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 336,
+    "proteinPer100g": 2,
+    "carbsPer100g": 82,
+    "fatPer100g": 0,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-109",
+    "name": "Tapioca, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 55,
+    "proteinPer100g": 0.1,
+    "carbsPer100g": 13.7,
+    "fatPer100g": 0,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-200",
+    "name": "Tararira, fresca, cruda, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 79,
+    "proteinPer100g": 18.1,
+    "carbsPer100g": 0.4,
+    "fatPer100g": 0.6,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-201",
+    "name": "Testolin, fresco, crudo, carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 98,
+    "proteinPer100g": 18.9,
+    "carbsPer100g": 0.2,
+    "fatPer100g": 2.4,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-110",
+    "name": "Tomate, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 20,
+    "proteinPer100g": 1,
+    "carbsPer100g": 4.1,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 5,
+      "calciumMg": 9,
+      "ironMg": 1.67,
+      "potassiumMg": 267,
+      "vitaminCMg": 18.1
+    }
+  },
+  {
+    "externalId": "AF-111",
+    "name": "Tomate, hervido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 21,
+    "proteinPer100g": 1,
+    "carbsPer100g": 4.2,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 7,
+      "calciumMg": 5,
+      "ironMg": 1.84,
+      "potassiumMg": 307,
+      "vitaminCMg": 9.7
+    }
+  },
+  {
+    "externalId": "AF-112",
+    "name": "Tomate, jugo, fresco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 11,
+    "proteinPer100g": 1,
+    "carbsPer100g": 1.7,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 8,
+      "calciumMg": 2,
+      "ironMg": 0.71,
+      "potassiumMg": 338
+    }
+  },
+  {
+    "externalId": "AF-19",
+    "name": "Trigo, bizcochos \"Bay Biscuit",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 382,
+    "proteinPer100g": 5.9,
+    "carbsPer100g": 72.5,
+    "fatPer100g": 10.1,
+    "fiberPer100g": 1.5,
+    "extraNutrients": {
+      "sodiumMg": 171,
+      "calciumMg": 212,
+      "ironMg": 1.24,
+      "potassiumMg": 97
+    }
+  },
+  {
+    "externalId": "AF-21",
+    "name": "Trigo, bizcochos, vainillas",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 401,
+    "proteinPer100g": 10.2,
+    "carbsPer100g": 70,
+    "fatPer100g": 8.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 111,
+      "calciumMg": 69,
+      "ironMg": 1.09,
+      "potassiumMg": 138
+    }
+  },
+  {
+    "externalId": "AF-22",
+    "name": "Trigo, galleta de campo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 300,
+    "proteinPer100g": 9.8,
+    "carbsPer100g": 63,
+    "fatPer100g": 1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 295,
+      "calciumMg": 28,
+      "ironMg": 0.14,
+      "potassiumMg": 136
+    }
+  },
+  {
+    "externalId": "AF-23",
+    "name": "Trigo, galleta marinera",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 361,
+    "proteinPer100g": 12.8,
+    "carbsPer100g": 75.9,
+    "fatPer100g": 0.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 30,
+      "calciumMg": 16,
+      "ironMg": 0.14,
+      "potassiumMg": 10
+    }
+  },
+  {
+    "externalId": "AF-24",
+    "name": "Trigo, galletitas de agua \"Express",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 442,
+    "proteinPer100g": 13.5,
+    "carbsPer100g": 62,
+    "fatPer100g": 15.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 323,
+      "calciumMg": 44,
+      "ironMg": 0.93,
+      "potassiumMg": 99
+    }
+  },
+  {
+    "externalId": "AF-25",
+    "name": "Trigo, galletitas de agua \"Traviata",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 437,
+    "proteinPer100g": 12.2,
+    "carbsPer100g": 67.6,
+    "fatPer100g": 13.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 640,
+      "calciumMg": 51,
+      "ironMg": 3.65,
+      "potassiumMg": 52
+    }
+  },
+  {
+    "externalId": "AF-26",
+    "name": "Trigo, galletitas de harina blanca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 410,
+    "proteinPer100g": 12.2,
+    "carbsPer100g": 64.2,
+    "fatPer100g": 11.6,
+    "fiberPer100g": 4.7,
+    "extraNutrients": {
+      "sodiumMg": 141,
+      "calciumMg": 18,
+      "ironMg": 1.7,
+      "potassiumMg": 160
+    }
+  },
+  {
+    "externalId": "AF-27",
+    "name": "Trigo, galletitas de harina integral",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 411,
+    "proteinPer100g": 10.6,
+    "carbsPer100g": 56.5,
+    "fatPer100g": 15.8,
+    "fiberPer100g": 9.8,
+    "extraNutrients": {
+      "sodiumMg": 141,
+      "calciumMg": 19,
+      "ironMg": 2,
+      "potassiumMg": 182
+    }
+  },
+  {
+    "externalId": "AF-28",
+    "name": "Trigo, galletitas dulces \"Manón",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 417,
+    "proteinPer100g": 8.5,
+    "carbsPer100g": 73,
+    "fatPer100g": 10.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 233,
+      "calciumMg": 42,
+      "ironMg": 0.99,
+      "potassiumMg": 41
+    }
+  },
+  {
+    "externalId": "AF-29",
+    "name": "Trigo, galletitas dulces \"Minue",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 419,
+    "proteinPer100g": 8.2,
+    "carbsPer100g": 67,
+    "fatPer100g": 13.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 209,
+      "calciumMg": 40,
+      "ironMg": 1.79,
+      "potassiumMg": 97
+    }
+  },
+  {
+    "externalId": "AF-30",
+    "name": "Trigo, galletitas oblea \"Opera",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 442,
+    "proteinPer100g": 4.9,
+    "carbsPer100g": 58,
+    "fatPer100g": 21.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 208,
+      "calciumMg": 46,
+      "ironMg": 1.79,
+      "potassiumMg": 43
+    }
+  },
+  {
+    "externalId": "AF-18",
+    "name": "Trigo, grano entero, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 347,
+    "proteinPer100g": 12.4,
+    "carbsPer100g": 69.8,
+    "fatPer100g": 2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 9,
+      "calciumMg": 14,
+      "ironMg": 2.62,
+      "potassiumMg": 355
+    }
+  },
+  {
+    "externalId": "AF-31",
+    "name": "Trigo, grisines",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 342,
+    "proteinPer100g": 12.5,
+    "carbsPer100g": 72.6,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 628,
+      "calciumMg": 24,
+      "ironMg": 1.68,
+      "potassiumMg": 148
+    }
+  },
+  {
+    "externalId": "AF-33",
+    "name": "Trigo, harina cuatro ceros",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 348,
+    "proteinPer100g": 10.2,
+    "carbsPer100g": 70.8,
+    "fatPer100g": 2.6,
+    "fiberPer100g": 3.3,
+    "extraNutrients": {
+      "sodiumMg": 3,
+      "calciumMg": 11,
+      "ironMg": 0.8,
+      "potassiumMg": 144
+    }
+  },
+  {
+    "externalId": "AF-34",
+    "name": "Trigo, harina integral",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 308,
+    "proteinPer100g": 11.4,
+    "carbsPer100g": 58.8,
+    "fatPer100g": 3,
+    "fiberPer100g": 12.6,
+    "extraNutrients": {
+      "sodiumMg": 16,
+      "calciumMg": 27,
+      "ironMg": 3.3,
+      "potassiumMg": 605
+    }
+  },
+  {
+    "externalId": "AF-32",
+    "name": "Trigo, harina tres cero",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 340,
+    "proteinPer100g": 10.3,
+    "carbsPer100g": 68.7,
+    "fatPer100g": 2.7,
+    "fiberPer100g": 4.6,
+    "extraNutrients": {
+      "sodiumMg": 10,
+      "calciumMg": 11,
+      "ironMg": 1.5,
+      "potassiumMg": 176
+    }
+  },
+  {
+    "externalId": "AF-38",
+    "name": "Trigo, pan alemán",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 264,
+    "proteinPer100g": 8.9,
+    "carbsPer100g": 56.7,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 150,
+      "calciumMg": 19,
+      "ironMg": 1.4,
+      "potassiumMg": 69
+    }
+  },
+  {
+    "externalId": "AF-39",
+    "name": "Trigo, pan criollo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 280,
+    "proteinPer100g": 8.7,
+    "carbsPer100g": 60.7,
+    "fatPer100g": 0.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 264,
+      "calciumMg": 20,
+      "ironMg": 1.2,
+      "potassiumMg": 128
+    }
+  },
+  {
+    "externalId": "AF-41",
+    "name": "Trigo, pan de salvado",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 223,
+    "proteinPer100g": 9.8,
+    "carbsPer100g": 42.3,
+    "fatPer100g": 1.6,
+    "fiberPer100g": 9.2,
+    "extraNutrients": {
+      "sodiumMg": 112,
+      "calciumMg": 68,
+      "ironMg": 1.2,
+      "potassiumMg": 338
+    }
+  },
+  {
+    "externalId": "AF-40",
+    "name": "Trigo, pan de Viena",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 307,
+    "proteinPer100g": 9.8,
+    "carbsPer100g": 62.6,
+    "fatPer100g": 1.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 71,
+      "calciumMg": 39,
+      "ironMg": 1.2,
+      "potassiumMg": 132
+    }
+  },
+  {
+    "externalId": "AF-37",
+    "name": "Trigo, pan francés",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 268,
+    "proteinPer100g": 8.4,
+    "carbsPer100g": 57,
+    "fatPer100g": 0.7,
+    "fiberPer100g": 2.8,
+    "extraNutrients": {
+      "sodiumMg": 136,
+      "calciumMg": 19,
+      "ironMg": 1,
+      "potassiumMg": 175
+    }
+  },
+  {
+    "externalId": "AF-36",
+    "name": "Trigo, pan francés",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 269,
+    "proteinPer100g": 9.3,
+    "carbsPer100g": 57.4,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 274,
+      "calciumMg": 22,
+      "ironMg": 1.1,
+      "potassiumMg": 93
+    }
+  },
+  {
+    "externalId": "AF-42",
+    "name": "Trigo, pan negro con levadura agria",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 271,
+    "proteinPer100g": 8.4,
+    "carbsPer100g": 58.3,
+    "fatPer100g": 0.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 84,
+      "calciumMg": 21,
+      "ironMg": 2.9,
+      "potassiumMg": 165
+    }
+  },
+  {
+    "externalId": "AF-43",
+    "name": "Trigo, pan negro con levadura comprimida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 269,
+    "proteinPer100g": 9.5,
+    "carbsPer100g": 52.4,
+    "fatPer100g": 2.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 123,
+      "calciumMg": 21,
+      "ironMg": 2.9,
+      "potassiumMg": 161
+    }
+  },
+  {
+    "externalId": "AF-44",
+    "name": "Trigo, pan negro sin levadura",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 269,
+    "proteinPer100g": 9.6,
+    "carbsPer100g": 56.3,
+    "fatPer100g": 0.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 45,
+      "calciumMg": 24,
+      "ironMg": 2.3,
+      "potassiumMg": 214
+    }
+  },
+  {
+    "externalId": "AF-35",
+    "name": "Trigo, salvado",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 171,
+    "proteinPer100g": 16.3,
+    "carbsPer100g": 14,
+    "fatPer100g": 5.5,
+    "fiberPer100g": 44.7,
+    "extraNutrients": {
+      "sodiumMg": 27,
+      "calciumMg": 74,
+      "ironMg": 9.2,
+      "potassiumMg": 1304
+    }
+  },
+  {
+    "externalId": "AF-45",
+    "name": "Trigo, sémola, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 349,
+    "proteinPer100g": 11.7,
+    "carbsPer100g": 73.4,
+    "fatPer100g": 0.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 11,
+      "calciumMg": 12,
+      "ironMg": 2.71,
+      "potassiumMg": 149
+    }
+  },
+  {
+    "externalId": "AF-46",
+    "name": "Trigo, sémola, hervida",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 70,
+    "proteinPer100g": 2.4,
+    "carbsPer100g": 15,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 5,
+      "calciumMg": 3,
+      "ironMg": 0.8,
+      "potassiumMg": 26
+    }
+  },
+  {
+    "externalId": "AF-47",
+    "name": "Trigo, tallarines, frescos, hervidos",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 98,
+    "proteinPer100g": 4.1,
+    "carbsPer100g": 16.9,
+    "fatPer100g": 1.5,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-545",
+    "name": "Ubajay",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 49,
+    "proteinPer100g": 1.1,
+    "carbsPer100g": 8.1,
+    "fatPer100g": 1.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 32,
+      "calciumMg": 0.4,
+      "potassiumMg": 19,
+      "vitaminCMg": 75.1
+    }
+  },
+  {
+    "externalId": "AF-248",
+    "name": "Vacío, cocido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 231,
+    "proteinPer100g": 41.1,
+    "carbsPer100g": 1.2,
+    "fatPer100g": 6.8,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-256",
+    "name": "Vacío, cocido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 203,
+    "proteinPer100g": 38.4,
+    "carbsPer100g": 1.2,
+    "fatPer100g": 5,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-249",
+    "name": "Vacío, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 105,
+    "proteinPer100g": 18.4,
+    "carbsPer100g": 3.1,
+    "fatPer100g": 2.2,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-257",
+    "name": "Vacío, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 107,
+    "proteinPer100g": 18.4,
+    "carbsPer100g": 2.7,
+    "fatPer100g": 2.5,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-226",
+    "name": "Vacuno, asado, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 170,
+    "proteinPer100g": 18.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 10.7,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-503",
+    "name": "Vacuno, bife angosto con c de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 190,
+    "proteinPer100g": 21,
+    "carbsPer100g": 0,
+    "fatPer100g": 12,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 42,
+      "saturatedFatG": 5.2
+    }
+  },
+  {
+    "externalId": "AF-227",
+    "name": "Vacuno, bife, a la parrilla",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 189,
+    "proteinPer100g": 24.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 10.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 97,
+      "calciumMg": 4,
+      "ironMg": 3.52,
+      "potassiumMg": 367
+    }
+  },
+  {
+    "externalId": "AF-504",
+    "name": "Vacuno, bola de lomo de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 114,
+    "proteinPer100g": 22,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 44,
+      "saturatedFatG": 1.3
+    }
+  },
+  {
+    "externalId": "AF-505",
+    "name": "Vacuno, brazuelo de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 120,
+    "proteinPer100g": 21,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 56,
+      "saturatedFatG": 2.8
+    }
+  },
+  {
+    "externalId": "AF-228",
+    "name": "Vacuno, caracú (médula de hueso largo), crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 785,
+    "proteinPer100g": 0.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 87,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-506",
+    "name": "Vacuno, colita de cuadril de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 143,
+    "proteinPer100g": 21,
+    "carbsPer100g": 0,
+    "fatPer100g": 6.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 36,
+      "saturatedFatG": 2.9
+    }
+  },
+  {
+    "externalId": "AF-507",
+    "name": "Vacuno, corazón de cuadril de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 116,
+    "proteinPer100g": 22,
+    "carbsPer100g": 0,
+    "fatPer100g": 2.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 39,
+      "saturatedFatG": 1.1
+    }
+  },
+  {
+    "externalId": "AF-229",
+    "name": "Vacuno, cuadril y bife angosto flaco, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 111,
+    "proteinPer100g": 21,
+    "carbsPer100g": 0,
+    "fatPer100g": 3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 47,
+      "calciumMg": 2,
+      "ironMg": 3.18,
+      "potassiumMg": 368
+    }
+  },
+  {
+    "externalId": "AF-230",
+    "name": "Vacuno, en conserva, enlatado",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 224,
+    "proteinPer100g": 23.7,
+    "carbsPer100g": 0,
+    "fatPer100g": 14.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 895,
+      "calciumMg": 14,
+      "ironMg": 13.45,
+      "potassiumMg": 148
+    }
+  },
+  {
+    "externalId": "AF-554",
+    "name": "Vacuno, hamburguesas cocidas",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 248,
+    "proteinPer100g": 20.5,
+    "carbsPer100g": 0,
+    "fatPer100g": 18.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 834,
+      "calciumMg": 9,
+      "ironMg": 2.4,
+      "potassiumMg": 322
+    }
+  },
+  {
+    "externalId": "AF-553",
+    "name": "Vacuno, hamburguesas crudas",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 218,
+    "proteinPer100g": 17.3,
+    "carbsPer100g": 0,
+    "fatPer100g": 16.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 703,
+      "calciumMg": 7,
+      "ironMg": 1.79,
+      "potassiumMg": 278
+    }
+  },
+  {
+    "externalId": "AF-556",
+    "name": "Vacuno, hamburguesas light cocidas",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 199,
+    "proteinPer100g": 21,
+    "carbsPer100g": 0,
+    "fatPer100g": 12.8,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 862,
+      "calciumMg": 12,
+      "ironMg": 2.66,
+      "potassiumMg": 342
+    }
+  },
+  {
+    "externalId": "AF-555",
+    "name": "Vacuno, hamburguesas light crudas",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 175,
+    "proteinPer100g": 18.4,
+    "carbsPer100g": 0,
+    "fatPer100g": 11.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 754,
+      "calciumMg": 11,
+      "ironMg": 2.01,
+      "potassiumMg": 320
+    }
+  },
+  {
+    "externalId": "AF-231",
+    "name": "Vacuno, hígado, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 132,
+    "proteinPer100g": 19.7,
+    "carbsPer100g": 6,
+    "fatPer100g": 3.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 86,
+      "calciumMg": 4,
+      "ironMg": 9.95,
+      "potassiumMg": 320
+    }
+  },
+  {
+    "externalId": "AF-232",
+    "name": "Vacuno, jugo de carne",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 33,
+    "proteinPer100g": 6.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 0.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 247,
+      "calciumMg": 2,
+      "ironMg": 1.08,
+      "potassiumMg": 618
+    }
+  },
+  {
+    "externalId": "AF-233",
+    "name": "Vacuno, lomo, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 116,
+    "proteinPer100g": 20,
+    "carbsPer100g": 0,
+    "fatPer100g": 4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 79,
+      "calciumMg": 2,
+      "ironMg": 2.73,
+      "potassiumMg": 369
+    }
+  },
+  {
+    "externalId": "AF-510",
+    "name": "Vacuno, nalga de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 106,
+    "proteinPer100g": 22,
+    "carbsPer100g": 0,
+    "fatPer100g": 1.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 38,
+      "saturatedFatG": 0.7
+    }
+  },
+  {
+    "externalId": "AF-234",
+    "name": "Vacuno, nalga, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 97,
+    "proteinPer100g": 21.2,
+    "carbsPer100g": 0,
+    "fatPer100g": 1.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 63,
+      "calciumMg": 3,
+      "ironMg": 3.46,
+      "potassiumMg": 399
+    }
+  },
+  {
+    "externalId": "AF-511",
+    "name": "Vacuno, paleta de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 125,
+    "proteinPer100g": 19,
+    "carbsPer100g": 0,
+    "fatPer100g": 5.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 63,
+      "saturatedFatG": 2.4
+    }
+  },
+  {
+    "externalId": "AF-512",
+    "name": "Vacuno, paletín o marucha de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 132,
+    "proteinPer100g": 20,
+    "carbsPer100g": 0,
+    "fatPer100g": 6.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 80,
+      "saturatedFatG": 2.8
+    }
+  },
+  {
+    "externalId": "AF-513",
+    "name": "Vacuno, palomita de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 116,
+    "proteinPer100g": 20,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 61,
+      "saturatedFatG": 1.6
+    }
+  },
+  {
+    "externalId": "AF-235",
+    "name": "Vacuno, pasta de hígado",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 335,
+    "proteinPer100g": 14,
+    "carbsPer100g": 0,
+    "fatPer100g": 31,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 627,
+      "calciumMg": 25,
+      "ironMg": 7.6,
+      "potassiumMg": 209
+    }
+  },
+  {
+    "externalId": "AF-514",
+    "name": "Vacuno, peceto de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 125,
+    "proteinPer100g": 23,
+    "carbsPer100g": 0,
+    "fatPer100g": 1.9,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 50,
+      "saturatedFatG": 2.4
+    }
+  },
+  {
+    "externalId": "AF-515",
+    "name": "Vacuno, pecho de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 139,
+    "proteinPer100g": 20,
+    "carbsPer100g": 0,
+    "fatPer100g": 6.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 170,
+      "saturatedFatG": 2.7
+    }
+  },
+  {
+    "externalId": "AF-236",
+    "name": "Vacuno, riñon, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 137,
+    "proteinPer100g": 15,
+    "carbsPer100g": 0.9,
+    "fatPer100g": 8.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 245,
+      "calciumMg": 14,
+      "ironMg": 15,
+      "potassiumMg": 231
+    }
+  },
+  {
+    "externalId": "AF-521",
+    "name": "Vacuno, tapa de cuadril de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 211,
+    "proteinPer100g": 20,
+    "carbsPer100g": 0,
+    "fatPer100g": 15,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 53,
+      "saturatedFatG": 2.8
+    }
+  },
+  {
+    "externalId": "AF-237",
+    "name": "Vacuno, ternera, costilla flaca, a la parrilla",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 139,
+    "proteinPer100g": 27.2,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 74,
+      "calciumMg": 4,
+      "ironMg": 4.09,
+      "potassiumMg": 406
+    }
+  },
+  {
+    "externalId": "AF-238",
+    "name": "Vacuno, ternera, costilla flaca, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 95,
+    "proteinPer100g": 20,
+    "carbsPer100g": 0,
+    "fatPer100g": 1.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 88,
+      "calciumMg": 5,
+      "ironMg": 2.04,
+      "potassiumMg": 325
+    }
+  },
+  {
+    "externalId": "AF-516",
+    "name": "Vacuno, tortuguita de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 154,
+    "proteinPer100g": 22,
+    "carbsPer100g": 0,
+    "fatPer100g": 7.6,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 69,
+      "saturatedFatG": 3
+    }
+  },
+  {
+    "externalId": "AF-517",
+    "name": "Vacuno, vacío de novillito, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 174,
+    "proteinPer100g": 20,
+    "carbsPer100g": 0,
+    "fatPer100g": 11,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 53,
+      "saturatedFatG": 4.4
+    }
+  },
+  {
+    "externalId": "AF-239",
+    "name": "Vacuno, vacío flaco, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 171,
+    "proteinPer100g": 23.8,
+    "carbsPer100g": 0,
+    "fatPer100g": 8.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 70,
+      "calciumMg": 2,
+      "ironMg": 3.15,
+      "potassiumMg": 359
+    }
+  },
+  {
+    "externalId": "AF-240",
+    "name": "Vacuno, vacío, a la parrilla",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 258,
+    "proteinPer100g": 25.6,
+    "carbsPer100g": 0,
+    "fatPer100g": 17.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 91,
+      "calciumMg": 3,
+      "ironMg": 4.12,
+      "potassiumMg": 381
+    }
+  },
+  {
+    "externalId": "AF-241",
+    "name": "Vacuno, vacío, al horno",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 241,
+    "proteinPer100g": 28.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 14.3,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 63,
+      "calciumMg": 3,
+      "ironMg": 4.37,
+      "potassiumMg": 339
+    }
+  },
+  {
+    "externalId": "AF-500",
+    "name": "Verdolaga, hoja",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 32,
+    "proteinPer100g": 2.4,
+    "carbsPer100g": 5.7,
+    "fatPer100g": 0.5,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 84,
+      "ironMg": 3.02,
+      "potassiumMg": 332,
+      "vitaminCMg": 11
+    }
+  },
+  {
+    "externalId": "AF-113",
+    "name": "Verdolaga, hoja y tallo, fresca, cruda",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 23,
+    "proteinPer100g": 1.6,
+    "carbsPer100g": 3.3,
+    "fatPer100g": 0.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "vitaminCMg": 12.3
+    }
+  },
+  {
+    "externalId": "AF-341",
+    "name": "Yogur descremado",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 59,
+    "proteinPer100g": 4.3,
+    "carbsPer100g": 5.9,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 75,
+      "calciumMg": 110,
+      "ironMg": 93,
+      "potassiumMg": 177
+    }
+  },
+  {
+    "externalId": "AF-343",
+    "name": "Yogur descremado bebible",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 30,
+    "proteinPer100g": 3.3,
+    "carbsPer100g": 4.1,
+    "fatPer100g": 0.1,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-432",
+    "name": "Yogur descremado fortificado con Ca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 48,
+    "proteinPer100g": 4.6,
+    "carbsPer100g": 7.1,
+    "fatPer100g": 0.1,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 121,
+      "calciumMg": 247,
+      "ironMg": 0.1,
+      "potassiumMg": 200
+    }
+  },
+  {
+    "externalId": "AF-342",
+    "name": "Yogur entero bebible",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 82,
+    "proteinPer100g": 2.8,
+    "carbsPer100g": 12.7,
+    "fatPer100g": 2.2,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-339",
+    "name": "Yogur entero natural",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 66,
+    "proteinPer100g": 4.6,
+    "carbsPer100g": 5.3,
+    "fatPer100g": 3,
+    "fiberPer100g": null
+  },
+  {
+    "externalId": "AF-340",
+    "name": "Yogur entero saborizado",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 88,
+    "proteinPer100g": 4.4,
+    "carbsPer100g": 12.4,
+    "fatPer100g": 2.4,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 59,
+      "calciumMg": 125,
+      "ironMg": 0.1,
+      "potassiumMg": 172
+    }
+  },
+  {
+    "externalId": "AF-541",
+    "name": "Yuyo colorado, hoja",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 60,
+    "proteinPer100g": 4.1,
+    "carbsPer100g": 11.1,
+    "fatPer100g": 0.7,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "calciumMg": 274,
+      "ironMg": 6.4,
+      "potassiumMg": 293,
+      "vitaminCMg": 25.7
+    }
+  },
+  {
+    "externalId": "AF-116",
+    "name": "Zanahoria, jugo, fresco",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 22,
+    "proteinPer100g": 1,
+    "carbsPer100g": 4.4,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 53,
+      "calciumMg": 14,
+      "ironMg": 0.3,
+      "potassiumMg": 305
+    }
+  },
+  {
+    "externalId": "AF-114",
+    "name": "Zanahoria, raiz, pelada, fresca",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 52.4,
+    "proteinPer100g": 1.1,
+    "carbsPer100g": 12,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 22,
+      "calciumMg": 37,
+      "ironMg": 0.47,
+      "potassiumMg": 366,
+      "vitaminCMg": 3.9
+    }
+  },
+  {
+    "externalId": "AF-117",
+    "name": "Zapallito, parte tierna, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 13,
+    "proteinPer100g": 0.8,
+    "carbsPer100g": 2.4,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 2,
+      "calciumMg": 24,
+      "ironMg": 1.51,
+      "potassiumMg": 203
+    }
+  },
+  {
+    "externalId": "AF-118",
+    "name": "Zapallito, parte tierna, hervido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 16,
+    "proteinPer100g": 1.3,
+    "carbsPer100g": 2.8,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 4,
+      "calciumMg": 35,
+      "ironMg": 0.85,
+      "potassiumMg": 165
+    }
+  },
+  {
+    "externalId": "AF-430",
+    "name": "Zapallo, pulpa, fresco, crudo",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 27,
+    "proteinPer100g": 0.5,
+    "carbsPer100g": 5.8,
+    "fatPer100g": 0.2,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 2,
+      "calciumMg": 23,
+      "ironMg": 0.9,
+      "potassiumMg": 162,
+      "vitaminCMg": 4.8
+    }
+  },
+  {
+    "externalId": "AF-431",
+    "name": "Zapallo, pulpa, hervido",
+    "brand": null,
+    "barcode": null,
+    "source": "ARGENFOODS",
+    "kcalPer100g": 20,
+    "proteinPer100g": 0.4,
+    "carbsPer100g": 4.6,
+    "fatPer100g": 0,
+    "fiberPer100g": null,
+    "extraNutrients": {
+      "sodiumMg": 4,
+      "calciumMg": 17,
+      "ironMg": 0.59,
+      "potassiumMg": 142
+    }
+  }
+]

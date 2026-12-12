@@ -13,7 +13,11 @@
     "test:watch": "vitest",
     "db:migrate": "tsx scripts/db/migrate.ts",
     "db:seed": "tsx scripts/seed/seed.ts",
-    "db:setup": "pnpm db:migrate && pnpm db:seed"
+    "db:setup": "pnpm db:migrate && pnpm db:seed",
+    "db:import": "tsx scripts/seed/import-dataset.ts",
+    "etl:run": "tsx scripts/etl/run-etl.ts",
+    "etl:dry-run": "tsx scripts/etl/run-etl.ts --dry-run",
+    "qa:search": "tsx scripts/qa/verify-food-search.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",
@@ -26,6 +30,7 @@
   "devDependencies": {
     "@types/node": "^22.15.0",
     "@types/pg": "^8.15.0",
+    "csv-parse": "^5.6.0",
     "dotenv": "^16.5.0",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",

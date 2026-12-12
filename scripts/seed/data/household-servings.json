@@ -1,0 +1,161 @@
+[
+  {
+    "include": ["huevo"],
+    "exclude": ["clara", "yema", "polvo", "fideo", "pasta"],
+    "servings": [
+      { "label": "1 huevo mediano", "grams": 55 },
+      { "label": "1 huevo grande", "grams": 63 }
+    ]
+  },
+  {
+    "include": ["huevo", "clara"],
+    "exclude": ["polvo"],
+    "servings": [
+      { "label": "1 clara mediana", "grams": 33 }
+    ]
+  },
+  {
+    "include": ["leche"],
+    "exclude": ["dulce de leche", "polvo", "condensada", "chocolate"],
+    "servings": [
+      { "label": "1 vaso (200 ml)", "grams": 200 },
+      { "label": "1 taza (250 ml)", "grams": 250 }
+    ]
+  },
+  {
+    "include": ["yogur"],
+    "exclude": [],
+    "servings": [
+      { "label": "1 pote individual", "grams": 190 }
+    ]
+  },
+  {
+    "include": ["aceite"],
+    "exclude": ["atun", "sardina", "caballa", "aceituna"],
+    "servings": [
+      { "label": "1 cucharadita", "grams": 5 },
+      { "label": "1 cucharada sopera", "grams": 10 }
+    ]
+  },
+  {
+    "include": ["dulce de leche"],
+    "exclude": [],
+    "servings": [
+      { "label": "1 cucharada sopera", "grams": 20 }
+    ]
+  },
+  {
+    "include": ["arroz", "crudo"],
+    "exclude": ["harina"],
+    "servings": [
+      { "label": "1 porción en crudo", "grams": 70 }
+    ]
+  },
+  {
+    "include": ["arroz", "hervido"],
+    "exclude": [],
+    "servings": [
+      { "label": "1 taza cocida", "grams": 160 }
+    ]
+  },
+  {
+    "include": ["avena", "arrollada"],
+    "exclude": ["hervida"],
+    "servings": [
+      { "label": "1 cucharada sopera", "grams": 12 },
+      { "label": "1 porción (media taza)", "grams": 45 }
+    ]
+  },
+  {
+    "include": ["pan"],
+    "exclude": ["rallado", "dulce", "panceta"],
+    "servings": [
+      { "label": "1 rebanada / miñón chico", "grams": 30 },
+      { "label": "1 miñón grande", "grams": 50 }
+    ]
+  },
+  {
+    "include": ["banana"],
+    "exclude": ["deshidratada", "harina"],
+    "servings": [
+      { "label": "1 banana mediana", "grams": 115 }
+    ]
+  },
+  {
+    "include": ["manzana"],
+    "exclude": ["jugo", "mermelada", "compota"],
+    "servings": [
+      { "label": "1 manzana mediana", "grams": 180 }
+    ]
+  },
+  {
+    "include": ["naranja"],
+    "exclude": ["jugo", "mermelada"],
+    "servings": [
+      { "label": "1 naranja mediana", "grams": 170 }
+    ]
+  },
+  {
+    "include": ["tomate"],
+    "exclude": ["salsa", "pure", "extracto", "jugo"],
+    "servings": [
+      { "label": "1 tomate mediano", "grams": 130 }
+    ]
+  },
+  {
+    "include": ["papa"],
+    "exclude": ["frita", "pure", "chip", "papaya"],
+    "servings": [
+      { "label": "1 papa mediana", "grams": 180 }
+    ]
+  },
+  {
+    "include": ["batata"],
+    "exclude": ["dulce"],
+    "servings": [
+      { "label": "1 batata mediana", "grams": 180 }
+    ]
+  },
+  {
+    "include": ["palta"],
+    "exclude": [],
+    "servings": [
+      { "label": "1/2 palta mediana", "grams": 75 }
+    ]
+  },
+  {
+    "include": ["queso"],
+    "exclude": ["rallado"],
+    "servings": [
+      { "label": "1 porción (feta gruesa)", "grams": 30 }
+    ]
+  },
+  {
+    "include": ["pollo"],
+    "exclude": ["caldo", "empanada"],
+    "servings": [
+      { "label": "1 porción mediana", "grams": 150 }
+    ]
+  },
+  {
+    "include": ["atun"],
+    "exclude": [],
+    "servings": [
+      { "label": "1 lata escurrida", "grams": 120 }
+    ]
+  },
+  {
+    "include": ["jamon"],
+    "exclude": [],
+    "servings": [
+      { "label": "1 feta", "grams": 20 }
+    ]
+  },
+  {
+    "include": ["mani"],
+    "exclude": ["aceite"],
+    "servings": [
+      { "label": "1 puñado chico", "grams": 25 }
+    ]
+  }
+]

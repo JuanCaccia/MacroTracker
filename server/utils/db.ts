@@ -63,13 +63,18 @@ export async function checkDbHealth(): Promise<{
   connected: boolean
   serverTime: string | null
   pgTrgmEnabled: boolean
+  unaccentEnabled: boolean
   foodsCount: number | null
   error?: string
 }> {
   try {
     const timeRes = await query<{ now: string }>('SELECT NOW()::text AS now')
-    const trgmRes = await query<{ enabled: boolean }>(
-      "SELECT EXISTS(SELECT 1 FROM pg_extension WHERE extname = 'pg_trgm') AS enabled"
+    const extRes = await query<{ pg_trgm: boolean; unaccent: boolean }>(
+      `
+        SELECT
+          EXISTS(SELECT 1 FROM pg_extension WHERE extname = 'pg_trgm') AS pg_trgm,
+          EXISTS(SELECT 1 FROM pg_extension WHERE extname = 'unaccent') AS unaccent
+      `
     )
     const foodsRes = await query<{ count: string }>(
       "SELECT CASE WHEN to_regclass('public.foods') IS NOT NULL THEN (SELECT COUNT(*)::text FROM foods) ELSE NULL END AS count"
@@ -79,7 +84,8 @@ export async function checkDbHealth(): Promise<{
     return {
       connected: true,
       serverTime: timeRes.rows[0]?.now ?? null,
-      pgTrgmEnabled: Boolean(trgmRes.rows[0]?.enabled),
+      pgTrgmEnabled: Boolean(extRes.rows[0]?.pg_trgm),
+      unaccentEnabled: Boolean(extRes.rows[0]?.unaccent),
       foodsCount: countRaw !== null && countRaw !== undefined ? Number(countRaw) : null
     }
   } catch (error) {
@@ -87,6 +93,7 @@ export async function checkDbHealth(): Promise<{
       connected: false,
       serverTime: null,
       pgTrgmEnabled: false,
+      unaccentEnabled: false,
       foodsCount: null,
       error: error instanceof Error ? error.message : 'Unknown database error'
     }

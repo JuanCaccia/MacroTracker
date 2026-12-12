@@ -154,6 +154,21 @@ Este documento define el roadmap técnico y funcional de **MacroTracker** basado
 - [x] Configuración de despliegue en **AWS Amplify** (`amplify.yml` con `NITRO_PRESET=aws-amplify`, SSL configurable hacia PostgreSQL mediante variables de entorno).
 - [x] Documentación final en `README.md` (arquitectura, decisiones técnicas, cómo levantar local, cómo correr tests/migraciones/seeds y cómo importar Argenfoods/ENNyS 2).
 
+---
+
+## Fase 7 — Catálogo Real de Alimentos, ETL Argentino, Búsqueda en Español y Adapters en Vivo *(Completada)*
+
+**Objetivo:** Reemplazar los 25 alimentos de demostración por datos reales normalizados de Argentina, mejorar la relevancia y tolerancia a tildes de la búsqueda local y endurecer los adapters externos.
+
+- [x] **Migración SQL `database/migrations/003_unaccent_search.sql`:** habilita extensión `unaccent`, crea wrapper `immutable_unaccent(text)`, agrega índices GIN trigrama sin tildes en `name` y `brand` y migra in-place claves previas de `extra_nutrients` de `snake_case` a `camelCase`.
+- [x] **Búsqueda en español y jerarquía de fuentes (`server/repositories/foods.repo.ts`):** búsqueda sin tildes (`immutable_unaccent`) + ranking ponderado (`CUSTOM / Recetas > ARGENFOODS > ENNYS2 > OFF > USDA` + `similarity()` + `is_verified`) + reporte `unaccentEnabled` en `/api/health`.
+- [x] **Endurecimiento de adapters (`open-food-facts.adapter.ts`, `usda-fdc.adapter.ts`):** timeout de `3.5 s`, `User-Agent` garantizado, prioridad Argentina/`779...` y fallback `*_serving` → `per100g` en OFF, filtro estricto `Foundation`/`SR Legacy` en USDA y claves `camelCase` unificadas.
+- [x] **Pipeline ETL desacoplado (`scripts/etl/`):**
+  - `cleaners.ts`: parseo numérico argentino (`12,5`, `tr`/`...` → `0`, `nd`/`-` → `null`), kJ → kcal, estimación `kcalEstimated` (`4P+4C+9G`), recuperación segura de carnes/pescados con carbos vacíos validados por coherencia calórica, limpieza de nombres y `externalId` determinístico.
+  - `argenfoods.parser.ts`: procesa las 17 planillas `.xls` oficiales de Argenfoods UNLu (conversión temporal vía LibreOffice + `csv-parse`, tags INFOODS y enriquecimiento con tablas de ácidos grasos/trans), generando **`scripts/seed/data/argenfoods.json` (423 alimentos, 418 verificados)**.
+  - `ennys2.parser.ts`: parser CSV flexible a nivel de alimentos con detección explícita que omite archivos de totales por encuestado (`Base_Nutrientes.csv`).
+- [x] **Loader idempotente + QA (`scripts/seed/`, `scripts/qa/`):** soporte `--dry-run`, `--all`, `--cleanup-demo-seed`, mapa `scripts/seed/data/household-servings.json` (146 porciones caseras asociadas) y script `pnpm qa:search` sobre 10 consultas reales.
+
 
 
 
@@ -192,3 +207,70 @@ Si un domingo te olvidás de loguear la cena y cerrás el día con 800 kcal, pro
 Como no hay login ni registro, la primera vez que abras / en un entorno limpio no va a existir fila en user_profile ni meta activa en nutrition_goals.
 
     Ajuste: En la Fase 5, asegurate de que / maneje ese estado vacío (por ejemplo, redirigiendo a /perfil o mostrando una tarjeta de configuración inicial) en lugar de romper las barras de progreso por división por cero.
+    
+    
+    
+    
+    
+    
+---
+# 6 Pautas para la siguiente etapa:
+1. Separar el ETL en dos pasos independientes
+
+No importes archivos .xls/.csv crudos directo a PostgreSQL. Dividí el proceso en:
+
+    Extract & Transform (scripts/etl/): Lee los archivos crudos de Argenfoods y ENNyS 2, limpia los datos y genera archivos JSON intermedios normalizados (NormalizedFoodInput[]).
+
+    Load (scripts/seed/import-dataset.ts): Toma esos JSON ya validados y los inserta en PostgreSQL.
+
+Esto te permite inspeccionar los datos limpios antes de tocar la base, correr tests sobre los parsers y dejar el seed final listo para correr rápido en AWS Amplify sin depender de librerías pesadas de Excel/PDF en producción.
+2. Reglas explícitas de limpieza para datasets argentinos
+
+Los datos de Argenfoods y ENNyS 2 vienen sucios para consumo programático. Tu plan debe definir cómo tratar cada anomalía:
+
+    Formatos numéricos: Convertir comas decimales (12,5 → 12.5) y detectar si alguna columna viene en kJ en lugar de kcal.
+
+    Valores simbólicos: Mapear "tr" / "trazas" → 0, y "nd" / "-" / vacíos → null (para micronutrientes o fibra). Si falta un macronutriente principal o las calorías son null, definir si se descarta la fila o se calcula con 4P + 4C + 9G.
+
+    Validación con tu propio dominio: Pasar cada fila transformada por el validador de coherencia calórica de domain/nutrition.ts para setear is_verified automáticamente y detectar filas rotas antes de cargarlas.
+
+    Micronutrientes: Mapear las columnas extra (sodio, calcio, hierro, grasas saturadas, azúcares) al campo extra_nutrients (JSONB) con claves estandarizadas en inglés/camelCase para que coincidan con USDA y OFF.
+
+3. Idempotencia y deduplicación entre fuentes
+
+Al sumar Argenfoods y ENNyS 2 sobre tu common-foods.json inicial, vas a tener solapamientos (ej. tres versiones de "Pechuga de pollo" o "Huevo").
+
+    Clave compuesta única: Agregá un índice único en (source, external_id) (generando un external_id determinístico por fila si la fuente no trae ID propio) para hacer UPSERT (ON CONFLICT DO UPDATE) y poder re-ejecutar el importador sin duplicar registros.
+
+    Jerarquía de fuentes en la búsqueda: Ajustá el ORDER BY de GET /api/foods/search para priorizar resultados útiles:
+    CUSTOM / Recetas > ARGENFOODS > ENNYS2 > OFF > USDA, ponderado junto con el score de similarity() de pg_trgm.
+
+4. Calidad de búsqueda en español
+
+Los datasets oficiales suelen tener nombres poco amigables (ej. CARNE VACUNA, NALGA, SIN GRASA VISIBLE, CRUDA) y tildes inconsistentes.
+
+    Tildes (unaccent): Agregá una migración SQL para habilitar la extensión unaccent en PostgreSQL y usala en la búsqueda junto con pg_trgm (así escribir atun o jamon encuentra Atún y Jamón).
+
+    Normalización de nombres: Incluí en el ETL una función que limpie mayúsculas sostenidas, espacios dobles y abreviaturas raras para que el listado del modal sea legible en pantalla chica.
+
+5. Endurecimiento de los Adapters en vivo (OFF y USDA)
+
+Si los adapters de la Fase 3 ya están creados pero falta probarlos contra tráfico real:
+
+    Open Food Facts: Enviar siempre un header User-Agent identificatorio (OFF bloquea requests sin él), priorizar resultados con countries_tags_en=argentina o códigos 779..., y normalizar el caso frecuente donde OFF devuelve nutriments por porción pero vacíos por 100 g.
+
+    USDA FoodData Central: Filtrar por dataType (Foundation y SR Legacy primero, evitando Branded de supermercados de EE. UU. que ensucian la búsqueda).
+
+    Resiliencia: Configurar timeouts cortos (3–4 segundos) y manejo de errores silencioso para que, si una API externa se cae, la búsqueda local siga funcionando sin romper el modal.
+
+6. Modo --dry-run y métricas de QA
+
+Exigí en el plan que el script de ETL/importación soporte un flag --dry-run que imprima un reporte antes de escribir en la base:
+
+    Total de filas leídas por fuente.
+
+    Filas válidas (is_verified = true) vs. con discrepancia calórica (is_verified = false).
+
+    Filas descartadas y motivo exacto (sin nombre, macros faltantes, etc.).
+
+    Muestra de 10 alimentos comunes buscados contra GET /api/foods/search (ej. "pollo", "arroz", "leche", "yerba", "empanada") para verificar que el ranking devuelve lo que realmente querés loguear en el día a día.
