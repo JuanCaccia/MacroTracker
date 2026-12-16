@@ -3,6 +3,7 @@ import { DEFAULT_MEAL_SLOTS } from '../../utils/tracker-types'
 import {
   assertActivityLevel,
   assertCalendarDateParam,
+  assertJsonObjectBody,
   assertMealSlots,
   assertPositiveNumber,
   assertSex,
@@ -10,9 +11,11 @@ import {
 } from '../../utils/validation'
 
 export default defineEventHandler(async (event) => {
-  const body = (await readBody<Record<string, unknown>>(event)) ?? {}
+  const body = assertJsonObjectBody(await readBody(event))
 
-  const heightCm = Math.round(assertPositiveNumber(body.heightCm, 'heightCm'))
+  const heightCm = Math.round(
+    assertPositiveNumber(body.heightCm, 'heightCm', { min: 100, max: 250 })
+  )
   if (heightCm < 100 || heightCm > 250) {
     throw badRequest('heightCm must be between 100 and 250')
   }

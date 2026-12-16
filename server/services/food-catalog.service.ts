@@ -20,13 +20,16 @@ function createAdapters(): {
   usda: UsdaFdcAdapter
 } {
   const config = useRuntimeConfig()
+  const offUserAgent = process.env.OFF_USER_AGENT || config.offUserAgent || undefined
+  const fatsecretClientId = process.env.FATSECRET_CLIENT_ID || config.fatsecretClientId || undefined
+  const fatsecretClientSecret =
+    process.env.FATSECRET_CLIENT_SECRET || config.fatsecretClientSecret || undefined
+  const usdaApiKey = process.env.USDA_API_KEY || config.usdaApiKey || undefined
+
   return {
-    off: new OpenFoodFactsAdapter(config.offUserAgent || undefined),
-    fatsecret: new FatSecretAdapter(
-      config.fatsecretClientId || undefined,
-      config.fatsecretClientSecret || undefined
-    ),
-    usda: new UsdaFdcAdapter(config.usdaApiKey || undefined)
+    off: new OpenFoodFactsAdapter(offUserAgent),
+    fatsecret: new FatSecretAdapter(fatsecretClientId, fatsecretClientSecret),
+    usda: new UsdaFdcAdapter(usdaApiKey)
   }
 }
 
@@ -53,12 +56,13 @@ async function runAdapterSearch(
       items
     }
   } catch (error) {
+    console.error(`[external-search:${adapter.source}] Request failed:`, error)
     return {
       source: adapter.source,
       configured: true,
       ok: false,
       items: [],
-      error: error instanceof Error ? error.message : 'External search error'
+      error: 'External food source temporarily unavailable'
     }
   }
 }

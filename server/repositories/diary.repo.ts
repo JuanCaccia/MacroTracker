@@ -142,8 +142,8 @@ export async function createFoodLog(input: CreateFoodLogInput): Promise<FoodLogD
       throw badRequest('Either quantityG or servingId must be provided')
     }
 
-    if (resolvedQuantityG <= 0) {
-      throw badRequest('Resolved quantityG must be positive')
+    if (resolvedQuantityG <= 0 || resolvedQuantityG > 99999.99) {
+      throw badRequest('Resolved quantityG must be between 0.01 and 99999.99')
     }
 
     const macros = calculateMacrosForGrams(
@@ -156,6 +156,15 @@ export async function createFoodLog(input: CreateFoodLogInput): Promise<FoodLogD
       },
       resolvedQuantityG
     )
+
+    if (
+      macros.kcal > 99999.99 ||
+      macros.proteinG > 9999.99 ||
+      macros.carbsG > 9999.99 ||
+      macros.fatG > 9999.99
+    ) {
+      throw badRequest('Calculated nutritional values for this quantity exceed allowed limits')
+    }
 
     const snapshotName = food.brand ? `${food.name} (${food.brand})` : food.name
 
@@ -283,6 +292,15 @@ export async function updateFoodLog(id: string, input: UpdateFoodLogInput): Prom
       nextProtein = roundTo(nextProtein * scale, 2)
       nextCarbs = roundTo(nextCarbs * scale, 2)
       nextFat = roundTo(nextFat * scale, 2)
+
+      if (
+        nextKcal > 99999.99 ||
+        nextProtein > 9999.99 ||
+        nextCarbs > 9999.99 ||
+        nextFat > 9999.99
+      ) {
+        throw badRequest('Scaled nutritional values for this quantity exceed allowed limits')
+      }
     }
 
     const updated = await client.query<FoodLogRow>(

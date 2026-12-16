@@ -3,27 +3,26 @@ import {
   assertCalendarDateParam,
   assertFiniteNumber,
   assertGoalType,
+  assertJsonObjectBody,
   assertNonNegativeNumber,
-  assertPositiveNumber,
-  badRequest
+  assertPositiveNumber
 } from '../../utils/validation'
 
 export default defineEventHandler(async (event) => {
-  const body = (await readBody<Record<string, unknown>>(event)) ?? {}
+  const body = assertJsonObjectBody(await readBody(event))
 
   const weeklyRateKg =
-    body.weeklyRateKg !== undefined ? assertFiniteNumber(body.weeklyRateKg, 'weeklyRateKg') : 0
-  if (weeklyRateKg < -2 || weeklyRateKg > 2) {
-    throw badRequest('weeklyRateKg must be between -2.00 and 2.00')
-  }
+    body.weeklyRateKg !== undefined
+      ? assertFiniteNumber(body.weeklyRateKg, 'weeklyRateKg', { min: -2, max: 2 })
+      : 0
 
   const goal = await createNewGoal({
     goalType: assertGoalType(body.goalType),
     weeklyRateKg,
-    targetKcal: assertPositiveNumber(body.targetKcal, 'targetKcal'),
-    targetProteinG: assertNonNegativeNumber(body.targetProteinG, 'targetProteinG'),
-    targetCarbsG: assertNonNegativeNumber(body.targetCarbsG, 'targetCarbsG'),
-    targetFatG: assertNonNegativeNumber(body.targetFatG, 'targetFatG'),
+    targetKcal: assertPositiveNumber(body.targetKcal, 'targetKcal', { min: 1, max: 25000 }),
+    targetProteinG: assertNonNegativeNumber(body.targetProteinG, 'targetProteinG', 2000),
+    targetCarbsG: assertNonNegativeNumber(body.targetCarbsG, 'targetCarbsG', 3000),
+    targetFatG: assertNonNegativeNumber(body.targetFatG, 'targetFatG', 1000),
     effectiveDate: assertCalendarDateParam(body.effectiveDate, 'effectiveDate')
   })
 

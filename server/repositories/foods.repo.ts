@@ -487,6 +487,16 @@ export async function createCustomFood(input: CreateCustomFoodInput): Promise<Fo
     }
   }
 
+  if (
+    per100g.kcal > 9999.99 ||
+    per100g.proteinG > 999.99 ||
+    per100g.carbsG > 999.99 ||
+    per100g.fatG > 999.99 ||
+    (per100g.fiberG !== null && per100g.fiberG > 999.99)
+  ) {
+    throw badRequest('Normalized nutritional values per 100g exceed allowed limits')
+  }
+
   const coherence = checkCaloricCoherence(per100g)
 
   try {

@@ -11,21 +11,43 @@ function parseBoolean(value: string | undefined, fallback: boolean): boolean {
   return ['1', 'true', 'yes', 'require'].includes(value.toLowerCase())
 }
 
-function buildPoolConfig() {
-  const connectionString = process.env.DATABASE_URL
+function parsePositiveInt(value: string | undefined, fallback: number, maxAllowed: number): number {
+  if (value === undefined || value === '') return fallback
+  const parsed = Number(value)
+  if (!Number.isInteger(parsed) || parsed <= 0) return fallback
+  return Math.min(parsed, maxAllowed)
+}
+
+function readRuntimeDbConfig(): { databaseUrl?: string; databaseSsl?: string } {
+  try {
+    const config = useRuntimeConfig()
+    return {
+      databaseUrl: typeof config.databaseUrl === 'string' ? config.databaseUrl : undefined,
+      databaseSsl: typeof config.databaseSsl === 'string' ? config.databaseSsl : undefined
+    }
+  } catch {
+    return {}
+  }
+}
+
+export function buildPoolConfig(env: NodeJS.ProcessEnv = process.env) {
+  const runtime = env === process.env ? readRuntimeDbConfig() : {}
+  const connectionString = env.DATABASE_URL || runtime.databaseUrl
   if (!connectionString) {
     throw new Error('DATABASE_URL environment variable is required to connect to PostgreSQL.')
   }
 
-  const useSsl = parseBoolean(process.env.DATABASE_SSL, process.env.NODE_ENV === 'production')
-  const rejectUnauthorized = parseBoolean(process.env.DATABASE_SSL_REJECT_UNAUTHORIZED, true)
-  const max = Number(process.env.DATABASE_POOL_MAX ?? 10)
+  const sslRaw = env.DATABASE_SSL !== undefined && env.DATABASE_SSL !== '' ? env.DATABASE_SSL : runtime.databaseSsl
+  const useSsl = parseBoolean(sslRaw, env.NODE_ENV === 'production')
+  const rejectUnauthorized = parseBoolean(env.DATABASE_SSL_REJECT_UNAUTHORIZED, true)
+  const max = parsePositiveInt(env.DATABASE_POOL_MAX, 5, 20)
+  const connectionTimeoutMillis = parsePositiveInt(env.DATABASE_CONNECT_TIMEOUT_MS, 10_000, 30_000)
 
   return {
     connectionString,
-    max: Number.isFinite(max) && max > 0 ? max : 10,
+    max,
     idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 5_000,
+    connectionTimeoutMillis,
     ssl: useSsl ? { rejectUnauthorized } : undefined
   }
 }
@@ -33,6 +55,10 @@ function buildPoolConfig() {
 export function getDbPool(): Pool {
   if (!pool) {
     pool = new Pool(buildPoolConfig())
+    // Prevent unhandled 'error' events when a serverless PostgreSQL backend scales to zero
+    pool.on('error', (error) => {
+      console.error('[db] Unexpected idle PostgreSQL client error:', error)
+    })
   }
   return pool
 }
@@ -89,13 +115,14 @@ export async function checkDbHealth(): Promise<{
       foodsCount: countRaw !== null && countRaw !== undefined ? Number(countRaw) : null
     }
   } catch (error) {
+    console.error('[db/health] PostgreSQL health check failed:', error)
     return {
       connected: false,
       serverTime: null,
       pgTrgmEnabled: false,
       unaccentEnabled: false,
       foodsCount: null,
-      error: error instanceof Error ? error.message : 'Unknown database error'
+      error: 'Database connection unavailable'
     }
   }
 }

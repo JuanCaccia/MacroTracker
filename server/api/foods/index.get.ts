@@ -1,5 +1,5 @@
 import { listCustomFoodsAndRecipes } from '../../repositories/foods.repo'
-import { badRequest, parsePositiveIntQuery } from '../../utils/validation'
+import { badRequest, parseOptionalString, parsePositiveIntQuery } from '../../utils/validation'
 
 export default defineEventHandler(async (event) => {
   const queryParams = getQuery(event)
@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     throw badRequest('type must be one of: all, custom, recipe')
   }
 
-  const search = typeof queryParams.q === 'string' ? queryParams.q : ''
+  const search = parseOptionalString(queryParams.q, 'q', 120) ?? ''
   const limit = parsePositiveIntQuery(queryParams.limit, 100, 200)
 
   const items = await listCustomFoodsAndRecipes({
