@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { calculateMacrosForGrams } from '../../domain/nutrition'
+import {
+  calculateMacrosForGrams,
+  checkCaloricCoherence,
+  estimateKcalFromMacros,
+  normalizeToPer100g
+} from '../../domain/nutrition'
 import type { CalendarDate } from '../../domain/types'
 import type {
   FoodItemDTO,
@@ -21,7 +26,7 @@ const emit = defineEmits<{
 
 const toast = useToast()
 
-const activeTab = ref<'search' | 'recent' | 'barcode'>('search')
+const activeTab = ref<'search' | 'recent' | 'barcode' | 'quick'>('search')
 const selectedSlot = ref(props.mealSlot)
 
 // Search state
@@ -31,6 +36,7 @@ const loadingLocal = ref(false)
 const externalResults = ref<NormalizedFoodCandidate[]>([])
 const loadingExternal = ref(false)
 const externalSearched = ref(false)
+const externalAutoTriggered = ref(false)
 const externalNotice = ref<string | null>(null)
 
 // Recent state
@@ -41,6 +47,8 @@ const quickLoggingId = ref<string | null>(null)
 // Barcode state
 const loadingBarcode = ref(false)
 const barcodeMessage = ref<string | null>(null)
+const notFoundBarcode = ref<string | null>(null)
+const notFoundSources = ref<string[]>([])
 
 // Selected food & live preview state
 const selectedFood = ref<FoodItemDTO | null>(null)
@@ -51,7 +59,40 @@ const selectedServingId = ref<string>('')
 const servingsMultiplier = ref<number>(1)
 const submittingLog = ref(false)
 
+// Inline "Crear y registrar al vuelo" state
+const creatingInline = ref(false)
+const inlineName = ref('')
+const inlineBrand = ref('')
+const inlineBarcode = ref('')
+const inlineInputMode = ref<'per100g' | 'perServing'>('per100g')
+const inlineServingLabel = ref('1 porción')
+const inlineServingGrams = ref<number | null>(30)
+const inlineKcal = ref<number | null>(null)
+const inlineProteinG = ref<number | null>(null)
+const inlineCarbsG = ref<number | null>(null)
+const inlineFatG = ref<number | null>(null)
+const inlineFiberG = ref<number | null>(null)
+const inlineLogGrams = ref<number>(100)
+const inlineLogServings = ref<number>(1)
+const submittingInline = ref(false)
+
+// Quick Add (food_id = NULL) state
+const quickName = ref('')
+const quickKcal = ref<number | null>(null)
+const quickProteinG = ref<number | null>(null)
+const quickCarbsG = ref<number | null>(null)
+const quickFatG = ref<number | null>(null)
+const submittingQuick = ref(false)
+
 let searchDebounce: ReturnType<typeof setTimeout> | null = null
+let localSearchSeq = 0
+let externalSearchSeq = 0
+
+function formatSourceBadge(food: Pick<FoodItemDTO, 'isRecipe' | 'source'>): string {
+  if (food.isRecipe) return 'Receta'
+  if (food.source === 'EVERYDAY') return 'Cotidiano'
+  return food.source
+}
 
 const effectiveGrams = computed(() => {
   if (!selectedFood.value) return 0
@@ -78,32 +119,150 @@ const livePreview = computed(() => {
   )
 })
 
+const inlineNormalizedPer100g = computed(() => {
+  const kcal = inlineKcal.value ?? 0
+  const proteinG = inlineProteinG.value ?? 0
+  const carbsG = inlineCarbsG.value ?? 0
+  const fatG = inlineFatG.value ?? 0
+  const fiberG = inlineFiberG.value
+
+  if (
+    inlineInputMode.value === 'perServing' &&
+    inlineServingGrams.value !== null &&
+    Number.isFinite(inlineServingGrams.value) &&
+    inlineServingGrams.value > 0
+  ) {
+    return normalizeToPer100g(
+      { kcal, proteinG, carbsG, fatG, fiberG },
+      inlineServingGrams.value
+    )
+  }
+
+  return { kcal, proteinG, carbsG, fatG, fiberG }
+})
+
+const inlineHasMacrosInput = computed(() => {
+  return (
+    inlineKcal.value !== null &&
+    inlineProteinG.value !== null &&
+    inlineCarbsG.value !== null &&
+    inlineFatG.value !== null
+  )
+})
+
+const inlineCoherence = computed(() => {
+  if (!inlineHasMacrosInput.value) return null
+  return checkCaloricCoherence(inlineNormalizedPer100g.value)
+})
+
+const effectiveInlineLogGrams = computed(() => {
+  if (inlineInputMode.value === 'perServing') {
+    const sg = inlineServingGrams.value ?? 0
+    const mult = inlineLogServings.value > 0 ? inlineLogServings.value : 0
+    return sg > 0 && mult > 0 ? Number((sg * mult).toFixed(2)) : 0
+  }
+  return Number.isFinite(inlineLogGrams.value) && inlineLogGrams.value > 0 ? inlineLogGrams.value : 0
+})
+
+const inlineLogPreview = computed(() => {
+  if (!inlineHasMacrosInput.value || effectiveInlineLogGrams.value <= 0) return null
+  return calculateMacrosForGrams(inlineNormalizedPer100g.value, effectiveInlineLogGrams.value)
+})
+
+const quickEstimatedKcal = computed(() => {
+  const p = quickProteinG.value ?? 0
+  const c = quickCarbsG.value ?? 0
+  const f = quickFatG.value ?? 0
+  if (p <= 0 && c <= 0 && f <= 0) return null
+  return Math.round(estimateKcalFromMacros(p, c, f))
+})
+
+const quickCoherence = computed(() => {
+  if (quickKcal.value === null || quickEstimatedKcal.value === null) return null
+  return checkCaloricCoherence({
+    kcal: quickKcal.value,
+    proteinG: quickProteinG.value ?? 0,
+    carbsG: quickCarbsG.value ?? 0,
+    fatG: quickFatG.value ?? 0
+  })
+})
+
+const modalTitle = computed(() => {
+  if (creatingInline.value) return 'Crear y registrar alimento'
+  if (selectedFood.value) return 'Elegir cantidad'
+  return 'Agregar alimento'
+})
+
+function resetInlineForm(prefill?: { name?: string; barcode?: string }) {
+  inlineName.value = prefill?.name?.trim() ?? ''
+  inlineBrand.value = ''
+  inlineBarcode.value = prefill?.barcode?.trim() ?? ''
+  inlineInputMode.value = 'per100g'
+  inlineServingLabel.value = '1 porción'
+  inlineServingGrams.value = 30
+  inlineKcal.value = null
+  inlineProteinG.value = null
+  inlineCarbsG.value = null
+  inlineFatG.value = null
+  inlineFiberG.value = null
+  inlineLogGrams.value = 100
+  inlineLogServings.value = 1
+}
+
+function openInlineCreate(prefill?: { name?: string; barcode?: string }) {
+  resetInlineForm(prefill)
+  selectedFood.value = null
+  creatingInline.value = true
+}
+
 function resetModalState() {
   selectedSlot.value = props.mealSlot
   selectedFood.value = null
+  creatingInline.value = false
   activeTab.value = 'search'
   searchQuery.value = ''
   externalResults.value = []
   externalSearched.value = false
+  externalAutoTriggered.value = false
   externalNotice.value = null
   barcodeMessage.value = null
+  notFoundBarcode.value = null
+  notFoundSources.value = []
   amountMode.value = 'grams'
   gramsInput.value = 100
   selectedServingId.value = ''
   servingsMultiplier.value = 1
+  quickName.value = ''
+  quickKcal.value = null
+  quickProteinG.value = null
+  quickCarbsG.value = null
+  quickFatG.value = null
+  resetInlineForm()
 }
 
 async function fetchLocalFoods(q: string) {
+  const seq = ++localSearchSeq
+  const trimmed = q.trim()
   loadingLocal.value = true
   try {
     const res = await $fetch<{ items: FoodItemDTO[] }>('/api/foods/search', {
-      query: { q, limit: 20 }
+      query: { q: trimmed, limit: 20 }
     })
+    if (seq !== localSearchSeq) return
     localResults.value = res.items
+
+    // Automatic OFF fallback when local search returns 0 matches for queries >= 3 chars
+    if (res.items.length === 0 && trimmed.length >= 3 && !externalSearched.value) {
+      await runExternalSearch({ source: 'OFF', auto: true, expectedQuery: trimmed })
+    }
   } catch {
-    toast.error('No se pudo buscar en el catálogo local.')
+    if (seq === localSearchSeq) {
+      toast.error('No se pudo buscar en el catálogo local.')
+    }
   } finally {
-    loadingLocal.value = false
+    if (seq === localSearchSeq) {
+      loadingLocal.value = false
+    }
   }
 }
 
@@ -121,34 +280,54 @@ async function fetchRecentFoods() {
   }
 }
 
-async function runExplicitExternalSearch() {
-  const q = searchQuery.value.trim()
+async function runExternalSearch(options: {
+  source?: 'all' | 'OFF' | 'USDA'
+  auto?: boolean
+  expectedQuery?: string
+} = {}) {
+  const q = (options.expectedQuery ?? searchQuery.value).trim()
   if (!q) return
+
+  const seq = ++externalSearchSeq
   loadingExternal.value = true
   externalSearched.value = true
+  externalAutoTriggered.value = Boolean(options.auto)
   externalNotice.value = null
+
   try {
     const res = await $fetch<{
       items: NormalizedFoodCandidate[]
       sources: Array<{ source: string; configured: boolean; ok: boolean; error?: string }>
     }>('/api/foods/external/search', {
-      query: { q, source: 'all', limit: 10 }
+      query: { q, source: options.source ?? 'all', limit: 10 }
     })
+    if (seq !== externalSearchSeq || searchQuery.value.trim() !== q) return
+
     externalResults.value = res.items
     const failed = res.sources.filter((s) => s.configured && !s.ok)
-    if (failed.length > 0) {
+    if (failed.length > 0 && res.items.length === 0) {
+      externalNotice.value = `No pudimos obtener respuesta de ${failed.map((f) => f.source).join(', ')}. Podés crearlo al vuelo abajo.`
+    } else if (failed.length > 0) {
       externalNotice.value = `Algunas fuentes externas no respondieron (${failed.map((f) => f.source).join(', ')}).`
     } else if (res.items.length === 0) {
-      externalNotice.value = 'Sin resultados en Open Food Facts ni USDA para esta búsqueda.'
+      externalNotice.value =
+        options.source === 'OFF'
+          ? 'Sin resultados en Open Food Facts para esta búsqueda.'
+          : 'Sin resultados en Open Food Facts ni USDA para esta búsqueda.'
     }
   } catch {
-    externalNotice.value = 'Error al consultar las APIs externas.'
+    if (seq === externalSearchSeq) {
+      externalNotice.value = 'Error al consultar las APIs externas.'
+    }
   } finally {
-    loadingExternal.value = false
+    if (seq === externalSearchSeq) {
+      loadingExternal.value = false
+    }
   }
 }
 
 function selectLocalFood(food: FoodItemDTO, initialGrams?: number) {
+  creatingInline.value = false
   selectedFood.value = food
   if (food.servings.length > 0 && !initialGrams) {
     amountMode.value = 'serving'
@@ -182,20 +361,164 @@ async function selectExternalCandidate(candidate: NormalizedFoodCandidate) {
 async function handleBarcodeDetected(barcode: string) {
   loadingBarcode.value = true
   barcodeMessage.value = null
+  notFoundBarcode.value = null
+  notFoundSources.value = []
   try {
-    const res = await $fetch<{ food: FoodItemDTO; fromCache: boolean }>(
-      `/api/foods/barcode/${encodeURIComponent(barcode)}`
-    )
+    const res = await $fetch<{
+      food: FoodItemDTO
+      fromCache: boolean
+      source: string
+    }>(`/api/foods/barcode/${encodeURIComponent(barcode)}`)
     selectLocalFood(res.food)
     toast.success(
       res.fromCache
         ? `Encontrado en catálogo local (${barcode}).`
-        : `Importado desde Open Food Facts y cacheado (${barcode}).`
+        : `Importado desde ${res.source} y cacheado (${barcode}).`
     )
-  } catch {
-    barcodeMessage.value = `No se encontró ningún producto para el código ${barcode}. Podés cargarlo manualmente en /recetas.`
+  } catch (err: unknown) {
+    const fetchErr = err as {
+      statusCode?: number
+      data?: { data?: { barcode?: string; attemptedSources?: string[] }; barcode?: string; attemptedSources?: string[] }
+    }
+    const payload = fetchErr?.data?.data ?? fetchErr?.data
+    notFoundBarcode.value = payload?.barcode ?? barcode
+    notFoundSources.value = Array.isArray(payload?.attemptedSources) ? payload.attemptedSources : []
+
+    const sourcesHint =
+      notFoundSources.value.length > 0
+        ? ` (consultado en: ${notFoundSources.value.join(' → ')})`
+        : ''
+    barcodeMessage.value = `No se encontró el código ${notFoundBarcode.value}${sourcesHint}. Podés cargarlo ahora mismo y registrarlo en 1 paso.`
   } finally {
     loadingBarcode.value = false
+  }
+}
+
+async function submitInlineCreateAndLog() {
+  const name = inlineName.value.trim()
+  if (!name) {
+    toast.error('Ingresá un nombre para el alimento.')
+    return
+  }
+  if (
+    inlineKcal.value === null ||
+    inlineProteinG.value === null ||
+    inlineCarbsG.value === null ||
+    inlineFatG.value === null
+  ) {
+    toast.error('Completá calorías, proteínas, carbohidratos y grasas.')
+    return
+  }
+  if (
+    inlineKcal.value < 0 ||
+    inlineProteinG.value < 0 ||
+    inlineCarbsG.value < 0 ||
+    inlineFatG.value < 0
+  ) {
+    toast.error('Los valores nutricionales no pueden ser negativos.')
+    return
+  }
+  if (
+    inlineInputMode.value === 'perServing' &&
+    (!inlineServingGrams.value || inlineServingGrams.value <= 0)
+  ) {
+    toast.error('Indicá los gramos de la porción.')
+    return
+  }
+  if (effectiveInlineLogGrams.value <= 0) {
+    toast.error('Indicá una cantidad mayor a 0 para registrar.')
+    return
+  }
+
+  submittingInline.value = true
+  try {
+    const createBody: Record<string, unknown> = {
+      name,
+      brand: inlineBrand.value.trim() || null,
+      barcode: inlineBarcode.value.trim() || null,
+      inputMode: inlineInputMode.value,
+      kcal: inlineKcal.value,
+      proteinG: inlineProteinG.value,
+      carbsG: inlineCarbsG.value,
+      fatG: inlineFatG.value,
+      fiberG: inlineFiberG.value !== null && Number.isFinite(inlineFiberG.value) ? inlineFiberG.value : null
+    }
+
+    if (inlineInputMode.value === 'perServing') {
+      createBody.servingGrams = inlineServingGrams.value
+      createBody.servingLabel = inlineServingLabel.value.trim() || '1 porción'
+    }
+
+    const created = await $fetch<{ food: FoodItemDTO }>('/api/foods', {
+      method: 'POST',
+      body: createBody
+    })
+
+    const createdServing = created.food.servings[0]
+    const logBody =
+      inlineInputMode.value === 'perServing' && createdServing
+        ? {
+            loggedDate: props.loggedDate,
+            mealSlot: selectedSlot.value,
+            foodId: created.food.id,
+            servingId: createdServing.id,
+            servingsCount: inlineLogServings.value
+          }
+        : {
+            loggedDate: props.loggedDate,
+            mealSlot: selectedSlot.value,
+            foodId: created.food.id,
+            quantityG: effectiveInlineLogGrams.value
+          }
+
+    await $fetch('/api/diary/logs', {
+      method: 'POST',
+      body: logBody
+    })
+
+    toast.success(`Creado y registrado ${created.food.name} en ${selectedSlot.value}.`)
+    emit('logged')
+    emit('close')
+  } catch (err: unknown) {
+    const msg =
+      (err as { data?: { statusMessage?: string }; statusMessage?: string })?.data?.statusMessage ||
+      (err as { statusMessage?: string })?.statusMessage ||
+      'No se pudo crear y registrar el alimento.'
+    toast.error(msg)
+  } finally {
+    submittingInline.value = false
+  }
+}
+
+async function submitQuickAdd() {
+  if (quickKcal.value === null || !Number.isFinite(quickKcal.value) || quickKcal.value < 0) {
+    toast.error('Ingresá las calorías estimadas (0 o más).')
+    return
+  }
+
+  submittingQuick.value = true
+  try {
+    const label = quickName.value.trim() || 'Carga rápida'
+    await $fetch('/api/diary/logs', {
+      method: 'POST',
+      body: {
+        quickAdd: true,
+        loggedDate: props.loggedDate,
+        mealSlot: selectedSlot.value,
+        name: label,
+        kcal: quickKcal.value,
+        proteinG: quickProteinG.value ?? 0,
+        carbsG: quickCarbsG.value ?? 0,
+        fatG: quickFatG.value ?? 0
+      }
+    })
+    toast.success(`Carga rápida "${label}" registrada en ${selectedSlot.value}.`)
+    emit('logged')
+    emit('close')
+  } catch {
+    toast.error('No se pudo guardar la carga rápida.')
+  } finally {
+    submittingQuick.value = false
   }
 }
 
@@ -255,6 +578,11 @@ async function confirmLog() {
   }
 }
 
+function goBackFromSubView() {
+  creatingInline.value = false
+  selectedFood.value = null
+}
+
 watch(
   () => props.open,
   (isOpen) => {
@@ -267,9 +595,12 @@ watch(
 )
 
 watch(searchQuery, (val) => {
+  externalSearchSeq += 1
   externalResults.value = []
   externalSearched.value = false
+  externalAutoTriggered.value = false
   externalNotice.value = null
+  loadingExternal.value = false
   if (searchDebounce) clearTimeout(searchDebounce)
   searchDebounce = setTimeout(() => {
     fetchLocalFoods(val)
@@ -309,18 +640,18 @@ onBeforeUnmount(() => {
         <header class="flex items-center justify-between gap-3 border-b border-zinc-800 px-4 py-3.5">
           <div class="flex items-center gap-2.5">
             <button
-              v-if="selectedFood"
+              v-if="selectedFood || creatingInline"
               type="button"
               class="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
-              aria-label="Volver a resultados"
-              @click="selectedFood = null"
+              aria-label="Volver"
+              @click="goBackFromSubView"
             >
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
             </button>
             <h2 id="add-food-modal-title" class="text-base font-semibold text-zinc-50">
-              {{ selectedFood ? 'Elegir cantidad' : 'Agregar alimento' }}
+              {{ modalTitle }}
             </h2>
           </div>
 
@@ -347,8 +678,232 @@ onBeforeUnmount(() => {
           </div>
         </header>
 
-        <!-- Step 2: Quantity & Live Macro Preview -->
-        <div v-if="selectedFood" class="flex flex-1 flex-col gap-5 overflow-y-auto p-4">
+        <!-- Subview A: Inline Create & Log Food -->
+        <form
+          v-if="creatingInline"
+          class="flex flex-1 flex-col gap-4 overflow-y-auto p-4"
+          @submit.prevent="submitInlineCreateAndLog"
+        >
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="flex flex-col gap-1 text-xs text-zinc-400 sm:col-span-2">
+              Nombre del alimento *
+              <input
+                v-model="inlineName"
+                type="text"
+                required
+                maxlength="255"
+                placeholder="Ej. Pasta de maní Le-Fit"
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+
+            <label class="flex flex-col gap-1 text-xs text-zinc-400">
+              Marca (opcional)
+              <input
+                v-model="inlineBrand"
+                type="text"
+                maxlength="150"
+                placeholder="Ej. La Serenísima"
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+
+            <label class="flex flex-col gap-1 text-xs text-zinc-400">
+              Código de barras (opcional)
+              <input
+                v-model="inlineBarcode"
+                type="text"
+                inputmode="numeric"
+                maxlength="14"
+                placeholder="Ej. 7790742351109"
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-sm tabular-nums text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+          </div>
+
+          <!-- Input Mode: per 100g vs per serving -->
+          <div class="grid grid-cols-2 rounded-lg border border-zinc-800 bg-zinc-950 p-1">
+            <button
+              type="button"
+              class="min-h-9 rounded-md text-xs font-medium transition"
+              :class="
+                inlineInputMode === 'per100g'
+                  ? 'bg-zinc-800 text-zinc-50'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              "
+              @click="inlineInputMode = 'per100g'"
+            >
+              Valores por 100 g
+            </button>
+            <button
+              type="button"
+              class="min-h-9 rounded-md text-xs font-medium transition"
+              :class="
+                inlineInputMode === 'perServing'
+                  ? 'bg-zinc-800 text-zinc-50'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              "
+              @click="inlineInputMode = 'perServing'"
+            >
+              Valores por porción
+            </button>
+          </div>
+
+          <div v-if="inlineInputMode === 'perServing'" class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1 text-xs text-zinc-400">
+              Nombre de porción
+              <input
+                v-model="inlineServingLabel"
+                type="text"
+                maxlength="100"
+                placeholder="Ej. 1 cucharada"
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+            <label class="flex flex-col gap-1 text-xs text-zinc-400">
+              Gramos por porción *
+              <input
+                v-model.number="inlineServingGrams"
+                type="number"
+                inputmode="decimal"
+                step="0.5"
+                min="1"
+                required
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+          </div>
+
+          <!-- Macros grid -->
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            <label class="flex flex-col gap-1 text-xs text-zinc-400">
+              Kcal *
+              <input
+                v-model.number="inlineKcal"
+                type="number"
+                inputmode="decimal"
+                step="0.1"
+                min="0"
+                required
+                placeholder="0"
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+            <label class="flex flex-col gap-1 text-xs text-sky-400">
+              Proteínas (g) *
+              <input
+                v-model.number="inlineProteinG"
+                type="number"
+                inputmode="decimal"
+                step="0.1"
+                min="0"
+                required
+                placeholder="0"
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+            <label class="flex flex-col gap-1 text-xs text-amber-400">
+              Carbos (g) *
+              <input
+                v-model.number="inlineCarbsG"
+                type="number"
+                inputmode="decimal"
+                step="0.1"
+                min="0"
+                required
+                placeholder="0"
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+            <label class="flex flex-col gap-1 text-xs text-rose-400">
+              Grasas (g) *
+              <input
+                v-model.number="inlineFatG"
+                type="number"
+                inputmode="decimal"
+                step="0.1"
+                min="0"
+                required
+                placeholder="0"
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+            <label class="col-span-2 flex flex-col gap-1 text-xs text-zinc-400 sm:col-span-1">
+              Fibra (g)
+              <input
+                v-model.number="inlineFiberG"
+                type="number"
+                inputmode="decimal"
+                step="0.1"
+                min="0"
+                placeholder="-"
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+          </div>
+
+          <!-- Normalized 100g hint when perServing -->
+          <p
+            v-if="inlineInputMode === 'perServing' && inlineHasMacrosInput && inlineServingGrams && inlineServingGrams > 0"
+            class="text-[11px] tabular-nums text-zinc-400"
+          >
+            Normalizado a 100 g: {{ Math.round(inlineNormalizedPer100g.kcal) }} kcal · P {{ inlineNormalizedPer100g.proteinG }}g · C {{ inlineNormalizedPer100g.carbsG }}g · G {{ inlineNormalizedPer100g.fatG }}g
+          </p>
+
+          <!-- Soft caloric coherence alert -->
+          <div
+            v-if="inlineCoherence && !inlineCoherence.isCoherent"
+            class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
+          >
+            Aviso de coherencia: 4P + 4C + 9G da ~{{ Math.round(inlineCoherence.expectedKcal) }} kcal / 100 g vs {{ Math.round(inlineCoherence.declaredKcal) }} kcal declaradas. Podés guardarlo igual si coincide con la etiqueta.
+          </div>
+
+          <!-- Quantity to log immediately -->
+          <div class="rounded-xl border border-zinc-800 bg-zinc-950 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label
+                v-if="inlineInputMode === 'perServing'"
+                class="flex items-center gap-2 text-xs text-zinc-300"
+              >
+                Porciones a registrar ahora:
+                <input
+                  v-model.number="inlineLogServings"
+                  type="number"
+                  inputmode="decimal"
+                  step="0.25"
+                  min="0.1"
+                  class="h-9 w-20 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                >
+              </label>
+              <label v-else class="flex items-center gap-2 text-xs text-zinc-300">
+                Cantidad a registrar ahora (g):
+                <input
+                  v-model.number="inlineLogGrams"
+                  type="number"
+                  inputmode="decimal"
+                  step="5"
+                  min="1"
+                  class="h-9 w-24 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                >
+              </label>
+
+              <span v-if="inlineLogPreview" class="text-xs font-semibold tabular-nums text-emerald-400">
+                {{ Math.round(inlineLogPreview.kcal) }} kcal ({{ effectiveInlineLogGrams }} g)
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            :disabled="submittingInline"
+            class="min-h-11 w-full rounded-xl bg-emerald-500 px-4 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {{ submittingInline ? 'Guardando y registrando...' : `Crear y agregar a ${selectedSlot}` }}
+          </button>
+        </form>
+
+        <!-- Subview B: Quantity & Live Macro Preview -->
+        <div v-else-if="selectedFood" class="flex flex-1 flex-col gap-5 overflow-y-auto p-4">
           <div class="flex items-start justify-between gap-3">
             <div>
               <h3 class="text-base font-medium text-zinc-50">{{ selectedFood.name }}</h3>
@@ -361,7 +916,7 @@ onBeforeUnmount(() => {
               <span
                 class="rounded-md bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-300"
               >
-                {{ selectedFood.isRecipe ? 'Receta' : selectedFood.source }}
+                {{ formatSourceBadge(selectedFood) }}
               </span>
               <span
                 v-if="!selectedFood.isVerified"
@@ -526,10 +1081,10 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <!-- Step 1: Search / Recent / Barcode -->
+        <!-- Step 1: Search / Recent / Barcode / Quick Add -->
         <template v-else>
           <!-- Tabs -->
-          <div class="grid grid-cols-3 border-b border-zinc-800 px-4 pt-2">
+          <div class="grid grid-cols-4 border-b border-zinc-800 px-3 pt-2">
             <button
               type="button"
               class="border-b-2 pb-2.5 text-xs font-medium transition"
@@ -564,7 +1119,19 @@ onBeforeUnmount(() => {
               "
               @click="activeTab = 'barcode'"
             >
-              Código de barras
+              Código
+            </button>
+            <button
+              type="button"
+              class="border-b-2 pb-2.5 text-xs font-medium transition"
+              :class="
+                activeTab === 'quick'
+                  ? 'border-emerald-400 text-zinc-50'
+                  : 'border-transparent text-zinc-400 hover:text-zinc-200'
+              "
+              @click="activeTab = 'quick'"
+            >
+              Carga rápida
             </button>
           </div>
 
@@ -575,18 +1142,22 @@ onBeforeUnmount(() => {
                 v-model="searchQuery"
                 type="search"
                 autofocus
-                placeholder="Buscar alimento o receta (ej. pechuga, avena, huevo...)"
+                placeholder="Buscar alimento o receta (ej. pasta de maní, pechuga, atún...)"
                 class="min-h-11 w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
               >
-              <div v-if="searchQuery.trim().length >= 2" class="mt-2.5 flex items-center justify-between gap-2">
-                <span class="text-[11px] text-zinc-500">
-                  Resultados locales instantáneos
-                </span>
+              <div v-if="searchQuery.trim().length >= 2" class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/20"
+                  @click="openInlineCreate({ name: searchQuery })"
+                >
+                  + Crear "{{ searchQuery.trim() }}"
+                </button>
                 <button
                   type="button"
                   :disabled="loadingExternal"
                   class="rounded-lg border border-zinc-700 bg-zinc-800/80 px-2.5 py-1 text-xs font-medium text-zinc-200 transition hover:bg-zinc-700 disabled:opacity-50"
-                  @click="runExplicitExternalSearch"
+                  @click="runExternalSearch({ source: 'all', auto: false })"
                 >
                   {{
                     loadingExternal
@@ -640,61 +1211,103 @@ onBeforeUnmount(() => {
                 </button>
 
                 <div
-                  v-if="localResults.length === 0 && !externalSearched"
+                  v-if="localResults.length === 0 && !externalSearched && !loadingExternal"
                   class="px-4 py-8 text-center"
                 >
                   <p class="text-sm text-zinc-300">No encontramos ese alimento en tu base local.</p>
-                  <p class="mt-1 text-xs text-zinc-500">
-                    Probá con el botón "Buscar en Open Food Facts / USDA" o crealo en Recetas.
-                  </p>
+                  <div class="mt-3 flex flex-wrap justify-center gap-2">
+                    <button
+                      v-if="searchQuery.trim().length >= 2"
+                      type="button"
+                      class="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400"
+                      @click="openInlineCreate({ name: searchQuery })"
+                    >
+                      + Crear "{{ searchQuery.trim() }}"
+                    </button>
+                    <button
+                      v-if="searchQuery.trim().length >= 2"
+                      type="button"
+                      class="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+                      @click="runExternalSearch({ source: 'all', auto: false })"
+                    >
+                      Buscar en OFF / USDA
+                    </button>
+                  </div>
                 </div>
               </template>
 
               <!-- External results section -->
-              <div v-if="externalSearched" class="mt-2 pt-3">
+              <div v-if="externalSearched || loadingExternal" class="mt-2 pt-3">
                 <p class="px-3 pb-1.5 text-[11px] font-semibold tracking-wide text-zinc-400 uppercase">
-                  Resultados externos (Open Food Facts / USDA)
+                  {{
+                    externalAutoTriggered
+                      ? 'Fallback automático (Open Food Facts)'
+                      : 'Resultados externos (Open Food Facts / USDA)'
+                  }}
                 </p>
 
-                <p v-if="externalNotice" class="px-3 py-2 text-xs text-amber-300">
-                  {{ externalNotice }}
-                </p>
-
-                <div v-if="cachingExternal" class="px-3 py-3 text-xs text-emerald-400">
-                  Normalizando y guardando en caché local...
+                <div v-if="loadingExternal" class="flex flex-col gap-2 px-3 py-2">
+                  <p class="text-xs text-emerald-400">
+                    {{
+                      externalAutoTriggered
+                        ? 'Sin resultados locales. Buscando automáticamente en Open Food Facts...'
+                        : 'Consultando fuentes externas...'
+                    }}
+                  </p>
+                  <div v-for="i in 2" :key="i" class="h-11 animate-pulse rounded-lg bg-zinc-800/60" />
                 </div>
 
-                <button
-                  v-for="item in externalResults"
-                  :key="`${item.source}-${item.externalId}`"
-                  type="button"
-                  :disabled="cachingExternal"
-                  class="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition hover:bg-zinc-800/70 disabled:opacity-50"
-                  @click="selectExternalCandidate(item)"
-                >
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-1.5">
-                      <span class="truncate text-sm font-medium text-zinc-100">{{ item.name }}</span>
-                      <span class="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-medium text-zinc-300">
-                        {{ item.source }}
-                      </span>
-                      <span
-                        v-if="!item.isVerified"
-                        class="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-300"
-                      >
-                        Revisar kcal
-                      </span>
-                    </div>
-                    <p class="mt-0.5 truncate text-xs tabular-nums text-zinc-400">
-                      <span v-if="item.brand">{{ item.brand }} · </span>
-                      P {{ item.proteinPer100g }}g · C {{ item.carbsPer100g }}g · G {{ item.fatPer100g }}g
+                <template v-else>
+                  <div v-if="externalNotice" class="px-3 py-2">
+                    <p class="text-xs text-amber-300">
+                      {{ externalNotice }}
                     </p>
+                    <button
+                      v-if="externalResults.length === 0 && searchQuery.trim().length >= 2"
+                      type="button"
+                      class="mt-2.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400"
+                      @click="openInlineCreate({ name: searchQuery })"
+                    >
+                      + Crear "{{ searchQuery.trim() }}" y registrar
+                    </button>
                   </div>
-                  <div class="shrink-0 text-right tabular-nums">
-                    <p class="text-sm font-semibold text-zinc-100">{{ Math.round(item.kcalPer100g) }}</p>
-                    <p class="text-[10px] text-zinc-500">kcal / 100g</p>
+
+                  <div v-if="cachingExternal" class="px-3 py-3 text-xs text-emerald-400">
+                    Normalizando y guardando en caché local...
                   </div>
-                </button>
+
+                  <button
+                    v-for="item in externalResults"
+                    :key="`${item.source}-${item.externalId}`"
+                    type="button"
+                    :disabled="cachingExternal"
+                    class="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition hover:bg-zinc-800/70 disabled:opacity-50"
+                    @click="selectExternalCandidate(item)"
+                  >
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-1.5">
+                        <span class="truncate text-sm font-medium text-zinc-100">{{ item.name }}</span>
+                        <span class="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-medium text-zinc-300">
+                          {{ item.source }}
+                        </span>
+                        <span
+                          v-if="!item.isVerified"
+                          class="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-300"
+                        >
+                          Revisar macros
+                        </span>
+                      </div>
+                      <p class="mt-0.5 truncate text-xs tabular-nums text-zinc-400">
+                        <span v-if="item.brand">{{ item.brand }} · </span>
+                        P {{ item.proteinPer100g }}g · C {{ item.carbsPer100g }}g · G {{ item.fatPer100g }}g
+                      </p>
+                    </div>
+                    <div class="shrink-0 text-right tabular-nums">
+                      <p class="text-sm font-semibold text-zinc-100">{{ Math.round(item.kcalPer100g) }}</p>
+                      <p class="text-[10px] text-zinc-500">kcal / 100g</p>
+                    </div>
+                  </button>
+                </template>
               </div>
             </div>
           </div>
@@ -739,15 +1352,127 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Tab: Barcode Scanner -->
-          <div v-else class="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
+          <div v-else-if="activeTab === 'barcode'" class="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
             <BarcodeScanner @detected="handleBarcodeDetected" />
             <p v-if="loadingBarcode" class="text-center text-xs text-emerald-400">
-              Buscando producto por código de barras...
+              Buscando producto en catálogo local y fuentes externas...
             </p>
-            <p v-if="barcodeMessage" class="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
-              {{ barcodeMessage }}
-            </p>
+            <div
+              v-if="barcodeMessage"
+              class="flex flex-col gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-200"
+            >
+              <p>{{ barcodeMessage }}</p>
+              <button
+                v-if="notFoundBarcode"
+                type="button"
+                class="min-h-10 w-full rounded-lg bg-emerald-500 px-3 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400"
+                @click="openInlineCreate({ barcode: notFoundBarcode })"
+              >
+                + Cargar código {{ notFoundBarcode }}
+              </button>
+            </div>
           </div>
+
+          <!-- Tab: Quick Add (food_id = NULL) -->
+          <form
+            v-else
+            class="flex flex-1 flex-col gap-4 overflow-y-auto p-4"
+            @submit.prevent="submitQuickAdd"
+          >
+            <p class="text-xs text-zinc-400">
+              Registrá calorías y macros estimados directo en tu diario sin ensuciar el catálogo de alimentos.
+            </p>
+
+            <label class="flex flex-col gap-1 text-xs text-zinc-400">
+              Descripción (opcional)
+              <input
+                v-model="quickName"
+                type="text"
+                maxlength="255"
+                placeholder="Ej. Almuerzo afuera, asado con amigos..."
+                class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none"
+              >
+            </label>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs text-zinc-400" for="quick-kcal-input">Calorías (kcal) *</label>
+                <button
+                  v-if="quickEstimatedKcal !== null"
+                  type="button"
+                  class="text-[11px] font-medium text-emerald-400 hover:text-emerald-300"
+                  @click="quickKcal = quickEstimatedKcal"
+                >
+                  Usar estimación ({{ quickEstimatedKcal }} kcal)
+                </button>
+              </div>
+              <input
+                id="quick-kcal-input"
+                v-model.number="quickKcal"
+                type="number"
+                inputmode="decimal"
+                step="1"
+                min="0"
+                required
+                placeholder="Ej. 450"
+                class="min-h-11 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-base font-medium tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              >
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <label class="flex flex-col gap-1 text-xs text-sky-400">
+                Proteínas (g)
+                <input
+                  v-model.number="quickProteinG"
+                  type="number"
+                  inputmode="decimal"
+                  step="0.5"
+                  min="0"
+                  placeholder="0"
+                  class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                >
+              </label>
+              <label class="flex flex-col gap-1 text-xs text-amber-400">
+                Carbos (g)
+                <input
+                  v-model.number="quickCarbsG"
+                  type="number"
+                  inputmode="decimal"
+                  step="0.5"
+                  min="0"
+                  placeholder="0"
+                  class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                >
+              </label>
+              <label class="flex flex-col gap-1 text-xs text-rose-400">
+                Grasas (g)
+                <input
+                  v-model.number="quickFatG"
+                  type="number"
+                  inputmode="decimal"
+                  step="0.5"
+                  min="0"
+                  placeholder="0"
+                  class="min-h-10 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 text-sm tabular-nums text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                >
+              </label>
+            </div>
+
+            <div
+              v-if="quickCoherence && !quickCoherence.isCoherent"
+              class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
+            >
+              Nota: los macros ingresados suman ~{{ Math.round(quickCoherence.expectedKcal) }} kcal (vs {{ Math.round(quickCoherence.declaredKcal) }} kcal).
+            </div>
+
+            <button
+              type="submit"
+              :disabled="submittingQuick"
+              class="min-h-11 w-full rounded-xl bg-emerald-500 px-4 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {{ submittingQuick ? 'Registrando...' : `Registrar carga rápida en ${selectedSlot}` }}
+            </button>
+          </form>
         </template>
       </div>
     </div>

@@ -109,6 +109,57 @@ export async function cleanupDemoSeedFoods(
 }
 
 /**
+ * Removes stale foods for a given official source whose external_id is no longer in the dataset
+ * (e.g., after deduplicating Argenfoods names). Preserves foods referenced in recipe_ingredients.
+ */
+export async function pruneStaleSourceFoods(
+  client: PoolClient,
+  source: string,
+  activeExternalIds: string[]
+): Promise<{ deletedCount: number; preservedUsedInRecipes: number }> {
+  if (activeExternalIds.length === 0) {
+    return { deletedCount: 0, preservedUsedInRecipes: 0 }
+  }
+
+  const countRes = await client.query<{ deletable: string; in_recipes: string }>(
+    `
+      SELECT
+        COUNT(*) FILTER (
+          WHERE id NOT IN (SELECT ingredient_food_id FROM recipe_ingredients)
+        )::text AS deletable,
+        COUNT(*) FILTER (
+          WHERE id IN (SELECT ingredient_food_id FROM recipe_ingredients)
+        )::text AS in_recipes
+      FROM foods
+      WHERE source = $1
+        AND external_id IS NOT NULL
+        AND external_id NOT LIKE 'seed-%'
+        AND NOT (external_id = ANY($2::varchar[]))
+    `,
+    [source, activeExternalIds]
+  )
+
+  const deletable = Number(countRes.rows[0]?.deletable ?? 0)
+  const inRecipes = Number(countRes.rows[0]?.in_recipes ?? 0)
+
+  if (deletable > 0) {
+    await client.query(
+      `
+        DELETE FROM foods
+        WHERE source = $1
+          AND external_id IS NOT NULL
+          AND external_id NOT LIKE 'seed-%'
+          AND NOT (external_id = ANY($2::varchar[]))
+          AND id NOT IN (SELECT ingredient_food_id FROM recipe_ingredients)
+      `,
+      [source, activeExternalIds]
+    )
+  }
+
+  return { deletedCount: deletable, preservedUsedInRecipes: inRecipes }
+}
+
+/**
  * Idempotently imports normalized food items (strictly per 100g) and their household servings.
  * Supports dryRun simulation and household serving enrichment rules.
  */

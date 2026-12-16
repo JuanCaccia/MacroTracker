@@ -8,6 +8,7 @@ import {
 } from '../../domain/nutrition'
 import type { FoodServingInput, FoodSource } from '../../domain/types'
 import { query, withTransaction } from '../utils/db'
+import { buildTokenizedFoodSearchSql } from '../utils/food-search'
 import type {
   CreateCustomFoodInput,
   FoodItemDTO,
@@ -176,10 +177,12 @@ export async function searchLocalFoods(
         ORDER BY
           CASE
             WHEN is_recipe = TRUE OR source = 'CUSTOM' THEN 1
-            WHEN source = 'ARGENFOODS' THEN 2
-            WHEN source = 'ENNYS2' THEN 3
-            WHEN source = 'OFF' THEN 4
-            ELSE 5
+            WHEN source = 'EVERYDAY' THEN 2
+            WHEN source = 'ARGENFOODS' THEN 3
+            WHEN source = 'ENNYS2' THEN 4
+            WHEN source = 'OFF' THEN 5
+            WHEN source = 'FATSECRET' THEN 6
+            ELSE 7
           END ASC,
           is_verified DESC,
           name ASC
@@ -190,37 +193,25 @@ export async function searchLocalFoods(
     return hydrateFoods(res.rows)
   }
 
+  const searchSql = buildTokenizedFoodSearchSql(trimmed, '', 3)
+  if (!searchSql) {
+    return []
+  }
+
   const res = await query<FoodRow>(
     `
       SELECT *
       FROM foods
-      WHERE ($2::boolean = FALSE OR is_recipe = FALSE)
-        AND (
-          immutable_unaccent(name) ILIKE '%' || immutable_unaccent($1) || '%'
-          OR immutable_unaccent(COALESCE(brand, '')) ILIKE '%' || immutable_unaccent($1) || '%'
-          OR similarity(immutable_unaccent(name), immutable_unaccent($1)) > 0.15
-        )
+      WHERE ($1::boolean = FALSE OR is_recipe = FALSE)
+        AND ${searchSql.whereClause}
       ORDER BY
-        (immutable_unaccent(name) ILIKE immutable_unaccent($1) || '%') DESC,
-        (
-          GREATEST(
-            similarity(immutable_unaccent(name), immutable_unaccent($1)),
-            similarity(immutable_unaccent(COALESCE(brand, '')), immutable_unaccent($1))
-          )
-          + CASE
-              WHEN is_recipe = TRUE OR source = 'CUSTOM' THEN 0.35
-              WHEN source = 'ARGENFOODS' THEN 0.25
-              WHEN source = 'ENNYS2' THEN 0.20
-              WHEN source = 'OFF' THEN 0.10
-              ELSE 0.00
-            END
-          + CASE WHEN is_verified = TRUE THEN 0.05 ELSE 0.00 END
-        ) DESC,
+        ${searchSql.exactPrefixExpr} DESC,
+        ${searchSql.rankScoreExpr} DESC,
         LENGTH(name) ASC,
         name ASC
-      LIMIT $3
+      LIMIT $2
     `,
-    [trimmed, excludeRecipes, limit]
+    [excludeRecipes, limit, ...searchSql.params]
   )
 
   return hydrateFoods(res.rows)
@@ -247,9 +238,11 @@ export async function listCustomFoodsAndRecipes(options: {
   }
 
   if (search) {
-    params.push(search)
-    const idx = params.length
-    conditions.push(`(immutable_unaccent(name) ILIKE '%' || immutable_unaccent($${idx}) || '%' OR immutable_unaccent(COALESCE(brand, '')) ILIKE '%' || immutable_unaccent($${idx}) || '%' OR similarity(immutable_unaccent(name), immutable_unaccent($${idx})) > 0.15)`)
+    const searchSql = buildTokenizedFoodSearchSql(search, '', params.length + 1)
+    if (searchSql) {
+      params.push(...searchSql.params)
+      conditions.push(searchSql.whereClause)
+    }
   }
 
   params.push(limit)
@@ -279,6 +272,24 @@ export async function findFoodById(id: string): Promise<FoodItemDTO | null> {
 
 export async function findFoodByBarcode(barcode: string): Promise<FoodItemDTO | null> {
   const res = await query<FoodRow>('SELECT * FROM foods WHERE barcode = $1', [barcode])
+  const row = res.rows[0]
+  if (!row) return null
+  const [hydrated] = await hydrateFoods([row])
+  return hydrated ?? null
+}
+
+export async function findFoodByBarcodeVariants(barcodes: string[]): Promise<FoodItemDTO | null> {
+  if (barcodes.length === 0) return null
+  const res = await query<FoodRow>(
+    `
+      SELECT *
+      FROM foods
+      WHERE barcode = ANY($1::varchar[])
+      ORDER BY array_position($1::varchar[], barcode) ASC
+      LIMIT 1
+    `,
+    [barcodes]
+  )
   const row = res.rows[0]
   if (!row) return null
   const [hydrated] = await hydrateFoods([row])

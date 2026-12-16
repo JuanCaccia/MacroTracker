@@ -1,7 +1,9 @@
 import type { NormalizedFoodCandidate } from '../../utils/food-types'
 
+export type ExternalFoodSource = 'OFF' | 'USDA' | 'FATSECRET'
+
 export interface FoodSourceSearchResult {
-  source: 'OFF' | 'USDA'
+  source: ExternalFoodSource
   configured: boolean
   ok: boolean
   items: NormalizedFoodCandidate[]
@@ -9,7 +11,7 @@ export interface FoodSourceSearchResult {
 }
 
 export interface FoodSourceAdapter {
-  readonly source: 'OFF' | 'USDA'
+  readonly source: ExternalFoodSource
   isConfigured(): boolean
   searchByText(query: string, limit?: number): Promise<NormalizedFoodCandidate[]>
   lookupByBarcode?(barcode: string): Promise<NormalizedFoodCandidate | null>

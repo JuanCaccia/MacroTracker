@@ -816,24 +816,6 @@
     }
   },
   {
-    "externalId": "AF-3",
-    "name": "Avena, grano, arrollada, cruda",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 383,
-    "proteinPer100g": 15.6,
-    "carbsPer100g": 62.5,
-    "fatPer100g": 7.8,
-    "fiberPer100g": null,
-    "extraNutrients": {
-      "sodiumMg": 47,
-      "calciumMg": 36,
-      "ironMg": 4.13,
-      "potassiumMg": 391
-    }
-  },
-  {
     "externalId": "AF-4",
     "name": "Avena, grano, arrollada, cruda",
     "brand": null,
@@ -1031,18 +1013,6 @@
     "fiberPer100g": null
   },
   {
-    "externalId": "AF-250",
-    "name": "Bife, cocido",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 236,
-    "proteinPer100g": 36.5,
-    "carbsPer100g": 0.3,
-    "fatPer100g": 9.8,
-    "fiberPer100g": null
-  },
-  {
     "externalId": "AF-243",
     "name": "Bife, crudo",
     "brand": null,
@@ -1052,18 +1022,6 @@
     "proteinPer100g": 20.7,
     "carbsPer100g": 4.3,
     "fatPer100g": 2.2,
-    "fiberPer100g": null
-  },
-  {
-    "externalId": "AF-251",
-    "name": "Bife, crudo",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 120,
-    "proteinPer100g": 21.1,
-    "carbsPer100g": 3.2,
-    "fatPer100g": 2.5,
     "fiberPer100g": null
   },
   {
@@ -2969,24 +2927,6 @@
     "fiberPer100g": 7.3
   },
   {
-    "externalId": "AF-14",
-    "name": "Maiz, harina amarilla (polenta), cruda",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 369,
-    "proteinPer100g": 11.1,
-    "carbsPer100g": 73.9,
-    "fatPer100g": 3.2,
-    "fiberPer100g": null,
-    "extraNutrients": {
-      "sodiumMg": 25,
-      "calciumMg": 12,
-      "ironMg": 2.61,
-      "potassiumMg": 269
-    }
-  },
-  {
     "externalId": "AF-15",
     "name": "Maiz, harina amarilla (polenta), cruda",
     "brand": null,
@@ -3526,18 +3466,6 @@
     }
   },
   {
-    "externalId": "AF-244",
-    "name": "Nalga, cocida",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 197,
-    "proteinPer100g": 38.6,
-    "carbsPer100g": 0.7,
-    "fatPer100g": 4.4,
-    "fiberPer100g": null
-  },
-  {
     "externalId": "AF-252",
     "name": "Nalga, cocida",
     "brand": null,
@@ -3559,18 +3487,6 @@
     "proteinPer100g": 19.5,
     "carbsPer100g": 4.9,
     "fatPer100g": 0,
-    "fiberPer100g": null
-  },
-  {
-    "externalId": "AF-253",
-    "name": "Nalga, cruda",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 103,
-    "proteinPer100g": 21,
-    "carbsPer100g": 2.5,
-    "fatPer100g": 1.1,
     "fiberPer100g": null
   },
   {
@@ -3619,30 +3535,6 @@
     "proteinPer100g": 37,
     "carbsPer100g": 0.4,
     "fatPer100g": 6.4,
-    "fiberPer100g": null
-  },
-  {
-    "externalId": "AF-254",
-    "name": "Paleta, cocida",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 192,
-    "proteinPer100g": 35.5,
-    "carbsPer100g": 0.9,
-    "fatPer100g": 5.2,
-    "fiberPer100g": null
-  },
-  {
-    "externalId": "AF-247",
-    "name": "Paleta, cruda",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 107,
-    "proteinPer100g": 19,
-    "carbsPer100g": 0.2,
-    "fatPer100g": 3.4,
     "fiberPer100g": null
   },
   {
@@ -5830,24 +5722,6 @@
     }
   },
   {
-    "externalId": "AF-36",
-    "name": "Trigo, pan francés",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 269,
-    "proteinPer100g": 9.3,
-    "carbsPer100g": 57.4,
-    "fatPer100g": 0.2,
-    "fiberPer100g": null,
-    "extraNutrients": {
-      "sodiumMg": 274,
-      "calciumMg": 22,
-      "ironMg": 1.1,
-      "potassiumMg": 93
-    }
-  },
-  {
     "externalId": "AF-42",
     "name": "Trigo, pan negro con levadura agria",
     "brand": null,
@@ -5986,18 +5860,6 @@
     }
   },
   {
-    "externalId": "AF-248",
-    "name": "Vacío, cocido",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 231,
-    "proteinPer100g": 41.1,
-    "carbsPer100g": 1.2,
-    "fatPer100g": 6.8,
-    "fiberPer100g": null
-  },
-  {
     "externalId": "AF-256",
     "name": "Vacío, cocido",
     "brand": null,
@@ -6007,18 +5869,6 @@
     "proteinPer100g": 38.4,
     "carbsPer100g": 1.2,
     "fatPer100g": 5,
-    "fiberPer100g": null
-  },
-  {
-    "externalId": "AF-249",
-    "name": "Vacío, crudo",
-    "brand": null,
-    "barcode": null,
-    "source": "ARGENFOODS",
-    "kcalPer100g": 105,
-    "proteinPer100g": 18.4,
-    "carbsPer100g": 3.1,
-    "fatPer100g": 2.2,
     "fiberPer100g": null
   },
   {

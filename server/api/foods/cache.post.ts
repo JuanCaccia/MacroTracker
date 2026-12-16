@@ -13,8 +13,8 @@ export default defineEventHandler(async (event) => {
   const body = (await readBody<Record<string, unknown>>(event)) ?? {}
 
   const rawSource = typeof body.source === 'string' ? body.source.toUpperCase() : ''
-  if (rawSource !== 'OFF' && rawSource !== 'USDA') {
-    throw badRequest('source must be OFF or USDA')
+  if (rawSource !== 'OFF' && rawSource !== 'USDA' && rawSource !== 'FATSECRET') {
+    throw badRequest('source must be OFF, USDA, or FATSECRET')
   }
 
   const extraNutrients =
@@ -28,7 +28,7 @@ export default defineEventHandler(async (event) => {
     brand: parseOptionalString(body.brand, 'brand', 150),
     barcode: parseOptionalBarcode(body.barcode),
     source: rawSource,
-    isVerified: true,
+    isVerified: body.isVerified !== false,
     kcalPer100g: assertNonNegativeNumber(body.kcalPer100g, 'kcalPer100g'),
     proteinPer100g: assertNonNegativeNumber(body.proteinPer100g, 'proteinPer100g'),
     carbsPer100g: assertNonNegativeNumber(body.carbsPer100g, 'carbsPer100g'),

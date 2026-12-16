@@ -332,6 +332,82 @@ function richnessScore(item: NormalizedFoodSeedItem): number {
   return extraCount + fiberBonus
 }
 
+function normalizeFoodNameKey(name: string): string {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+interface ParsedAcceptedRecord {
+  item: NormalizedFoodSeedItem
+  isVerified: boolean
+  kcalEstimated: boolean
+  coherenceDeltaKcal: number
+}
+
+function shouldReplaceDuplicate(candidate: ParsedAcceptedRecord, current: ParsedAcceptedRecord): boolean {
+  if (candidate.isVerified !== current.isVerified) {
+    return candidate.isVerified
+  }
+  const candRichness = richnessScore(candidate.item)
+  const currRichness = richnessScore(current.item)
+  if (candRichness !== currRichness) {
+    return candRichness > currRichness
+  }
+  if (candidate.coherenceDeltaKcal !== current.coherenceDeltaKcal) {
+    return candidate.coherenceDeltaKcal < current.coherenceDeltaKcal
+  }
+  return candidate.item.externalId.localeCompare(current.item.externalId, 'en', { numeric: true }) < 0
+}
+
+/**
+ * Deduplicates accepted Argenfoods records that share the exact same normalized name
+ * across different AF-* codes, keeping the richest / most coherent record and merging extraNutrients.
+ */
+export function deduplicateArgenfoodsByName(records: ParsedAcceptedRecord[]): {
+  deduplicated: ParsedAcceptedRecord[]
+  mergedCount: number
+} {
+  const byName = new Map<string, ParsedAcceptedRecord>()
+  let mergedCount = 0
+
+  for (const record of records) {
+    const key = normalizeFoodNameKey(record.item.name)
+    const existing = byName.get(key)
+    if (!existing) {
+      byName.set(key, record)
+      continue
+    }
+
+    mergedCount += 1
+    const replace = shouldReplaceDuplicate(record, existing)
+    const winner = replace ? record : existing
+    const loser = replace ? existing : record
+
+    const mergedExtras = {
+      ...(loser.item.extraNutrients ?? {}),
+      ...(winner.item.extraNutrients ?? {})
+    }
+
+    byName.set(key, {
+      ...winner,
+      item: {
+        ...winner.item,
+        fiberPer100g: winner.item.fiberPer100g ?? loser.item.fiberPer100g ?? null,
+        extraNutrients: Object.keys(mergedExtras).length > 0 ? mergedExtras : undefined
+      }
+    })
+  }
+
+  return {
+    deduplicated: Array.from(byName.values()),
+    mergedCount
+  }
+}
+
 /**
  * Extracts and normalizes all Argenfoods UNLu files (.xls and/or .csv) from a directory.
  * Automatically converts legacy .xls spreadsheets to UTF-8 CSV via LibreOffice headless into /tmp.
@@ -453,9 +529,6 @@ export async function parseArgenfoodsDirectory(dirPath: string): Promise<{
     }
 
     // Apply fatty-acid & trans enrichments from companion tables (CarnesAG, Trans, etc.)
-    const items: NormalizedFoodSeedItem[] = []
-    const discrepancies: EtlDiscrepancySample[] = []
-
     for (const [extId, record] of byExternalId.entries()) {
       const enrichment = allEnrichments.get(extId)
       if (enrichment) {
@@ -464,7 +537,18 @@ export async function parseArgenfoodsDirectory(dirPath: string): Promise<{
           ...enrichment
         }
       }
+    }
 
+    // Deduplicate records that share the exact same normalized food name across different AF-* codes
+    const { deduplicated, mergedCount } = deduplicateArgenfoodsByName(
+      Array.from(byExternalId.values())
+    )
+    report.duplicateMergesCount += mergedCount
+
+    const items: NormalizedFoodSeedItem[] = []
+    const discrepancies: EtlDiscrepancySample[] = []
+
+    for (const record of deduplicated) {
       items.push(record.item)
       report.acceptedCount += 1
       if (record.isVerified) report.verifiedCount += 1

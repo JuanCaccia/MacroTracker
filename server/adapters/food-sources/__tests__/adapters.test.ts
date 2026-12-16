@@ -1,7 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
+import { getBarcodeVariants, toGtin13 } from '../../../utils/barcode'
+import {
+  clearFatSecretTokenCache,
+  FatSecretAdapter,
+  mapFatSecretFood
+} from '../fatsecret.adapter'
 import {
   isArgentineOffProduct,
   mapOpenFoodFactsProduct,
+  OFF_REQUEST_TIMEOUT_MS,
   OpenFoodFactsAdapter
 } from '../open-food-facts.adapter'
 import {
@@ -11,7 +18,25 @@ import {
   UsdaFdcAdapter
 } from '../usda-fdc.adapter'
 
+describe('Barcode variant normalization (EAN-13 / UPC-A)', () => {
+  it('generates leading-zero variants for UPC-A, EAN-13, and GTIN-14', () => {
+    expect(getBarcodeVariants('012345678905')).toEqual(['012345678905', '0012345678905'])
+    expect(getBarcodeVariants('0012345678905')).toEqual(['0012345678905', '012345678905'])
+    expect(getBarcodeVariants('7790742351109')).toEqual(['7790742351109'])
+    expect(getBarcodeVariants('00012345678905')).toEqual([
+      '00012345678905',
+      '0012345678905',
+      '012345678905'
+    ])
+    expect(toGtin13('012345678905')).toBe('0012345678905')
+  })
+})
+
 describe('Open Food Facts adapter normalization', () => {
+  it('uses a 7000 ms timeout for resilient search', () => {
+    expect(OFF_REQUEST_TIMEOUT_MS).toBe(7_000)
+  })
+
   it('normalizes an Argentine 779... product with camelCase extraNutrients and serving size', () => {
     const product = {
       code: '7790742351109',
@@ -89,6 +114,28 @@ describe('Open Food Facts adapter normalization', () => {
     })
   })
 
+  it('fills a single missing macro with 0 and marks isVerified = false when kcal and 2 macros exist', () => {
+    const mapped = mapOpenFoodFactsProduct({
+      code: '7798888777766',
+      product_name_es: 'Pasta de Maní Artesanal',
+      nutriments: {
+        'energy-kcal_100g': 590,
+        proteins_100g: 25,
+        fat_100g: 50
+        // carbohydrates_100g intentionally omitted
+      }
+    })
+
+    expect(mapped).not.toBeNull()
+    expect(mapped).toMatchObject({
+      kcalPer100g: 590,
+      proteinPer100g: 25,
+      carbsPer100g: 0,
+      fatPer100g: 50,
+      isVerified: false
+    })
+  })
+
   it('converts kJ to kcal when energy-kcal_100g is missing and flags incoherent labels', () => {
     const fromKj = mapOpenFoodFactsProduct({
       code: '7791234567890',
@@ -120,7 +167,7 @@ describe('Open Food Facts adapter normalization', () => {
     expect(incoherent?.isVerified).toBe(false)
   })
 
-  it('sends identifying User-Agent and prioritizes Argentine products in text search', async () => {
+  it('queries /api/v2/search globally without hard Argentina filter and prioritizes Argentine products', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(
         JSON.stringify({
@@ -148,14 +195,47 @@ describe('Open Food Facts adapter normalization', () => {
 
     expect(fetchSpy).toHaveBeenCalledOnce()
     const [calledUrl, calledInit] = fetchSpy.mock.calls[0]!
-    expect(String(calledUrl)).toContain('countries_tags_en=argentina')
+    expect(String(calledUrl)).toContain('/api/v2/search?')
+    expect(String(calledUrl)).not.toContain('countries_tags_en=argentina')
     expect((calledInit?.headers as Record<string, string>)['User-Agent']).toBe('MacroTrackerTest/1.0')
     expect(results[0]?.barcode).toBe('7790742351109')
 
     fetchSpy.mockRestore()
   })
 
-  it('rejects incomplete or out-of-bounds OFF records', () => {
+  it('falls back safely to legacy search.pl when /api/v2/search fails', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(new Response('Service Unavailable', { status: 503 }))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            products: [
+              {
+                code: '7791111222233',
+                product_name_es: 'Pasta de Maní Natural',
+                countries_tags: ['en:argentina'],
+                nutriments: { 'energy-kcal_100g': 598, proteins_100g: 25, carbohydrates_100g: 16, fat_100g: 50 }
+              }
+            ]
+          }),
+          { status: 200 }
+        )
+      )
+
+    const adapter = new OpenFoodFactsAdapter('MacroTrackerTest/1.0')
+    const results = await adapter.searchByText('pasta de mani', 5)
+
+    expect(fetchSpy).toHaveBeenCalledTimes(2)
+    expect(String(fetchSpy.mock.calls[0]![0])).toContain('/api/v2/search?')
+    expect(String(fetchSpy.mock.calls[1]![0])).toContain('/cgi/search.pl?')
+    expect(results).toHaveLength(1)
+    expect(results[0]?.name).toBe('Pasta de Maní Natural')
+
+    fetchSpy.mockRestore()
+  })
+
+  it('rejects incomplete (<2 macros) or out-of-bounds OFF records', () => {
     expect(
       mapOpenFoodFactsProduct({
         code: '7790000000001',
@@ -176,6 +256,105 @@ describe('Open Food Facts adapter normalization', () => {
         }
       })
     ).toBeNull()
+  })
+})
+
+describe('FatSecret adapter normalization and barcode lookup', () => {
+  it('normalizes FatSecret serving macros to per-100g and extracts household servings', () => {
+    const mapped = mapFatSecretFood(
+      {
+        food_id: '998877',
+        food_name: 'Pasta de Maní Natural',
+        brand_name: 'Le-Fit',
+        servings: {
+          serving: [
+            {
+              serving_description: '1 cucharada (15 g)',
+              metric_serving_amount: '15',
+              metric_serving_unit: 'g',
+              calories: '90',
+              protein: '3.75',
+              carbohydrate: '2.4',
+              fat: '7.5',
+              fiber: '1.2',
+              sodium: '1.5'
+            }
+          ]
+        }
+      },
+      '7798123456789'
+    )
+
+    expect(mapped).toMatchObject({
+      externalId: '998877',
+      name: 'Pasta de Maní Natural',
+      brand: 'Le-Fit',
+      barcode: '7798123456789',
+      source: 'FATSECRET',
+      isVerified: true,
+      kcalPer100g: 600,
+      proteinPer100g: 25,
+      carbsPer100g: 16,
+      fatPer100g: 50,
+      fiberPer100g: 8,
+      servings: [{ label: '1 cucharada (15 g)', grams: 15 }]
+    })
+    expect(mapped?.extraNutrients.sodiumMg).toBe(10)
+  })
+
+  it('performs OAuth token exchange and GTIN-13 barcode lookup', async () => {
+    clearFatSecretTokenCache()
+
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ access_token: 'fs-token-123', expires_in: 3600 }), {
+          status: 200
+        })
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ food_id: { value: '554433' } }), { status: 200 })
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            food: {
+              food_id: '554433',
+              food_name: 'Yogur Griego',
+              brand_name: 'Ser',
+              servings: {
+                serving: {
+                  serving_description: '100 g',
+                  metric_serving_amount: '100',
+                  metric_serving_unit: 'g',
+                  calories: '62',
+                  protein: '9',
+                  carbohydrate: '4.5',
+                  fat: '0.8'
+                }
+              }
+            }
+          }),
+          { status: 200 }
+        )
+      )
+
+    const adapter = new FatSecretAdapter('client-id', 'client-secret')
+    expect(adapter.isConfigured()).toBe(true)
+
+    const result = await adapter.lookupByBarcode('012345678905')
+    expect(result?.name).toBe('Yogur Griego')
+    expect(result?.source).toBe('FATSECRET')
+    expect(String(fetchSpy.mock.calls[1]![0])).toContain('barcode=0012345678905')
+
+    fetchSpy.mockRestore()
+    clearFatSecretTokenCache()
+  })
+
+  it('reports unconfigured when FatSecret credentials are absent', async () => {
+    const adapter = new FatSecretAdapter('', '')
+    expect(adapter.isConfigured()).toBe(false)
+    expect(await adapter.lookupByBarcode('7790742351109')).toBeNull()
   })
 })
 
@@ -268,9 +447,55 @@ describe('USDA FoodData Central adapter normalization', () => {
     fetchSpy.mockRestore()
   })
 
+  it('looks up Branded products by gtinUpc matching EAN-13 / UPC-A variants', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          foods: [
+            {
+              fdcId: 223344,
+              dataType: 'Branded',
+              description: 'Creamy Peanut Butter',
+              brandOwner: 'Skippy',
+              gtinUpc: '037600110754',
+              servingSize: 32,
+              servingSizeUnit: 'g',
+              householdServingFullText: '2 Tbsp',
+              foodNutrients: [
+                { nutrientId: 1008, value: 594 },
+                { nutrientId: 1003, value: 21.9 },
+                { nutrientId: 1005, value: 18.8 },
+                { nutrientId: 1004, value: 50 }
+              ]
+            }
+          ]
+        }),
+        { status: 200 }
+      )
+    )
+
+    const adapter = new UsdaFdcAdapter('test-key')
+    // Pass 13-digit EAN-13 equivalent with leading 0
+    const found = await adapter.lookupByBarcode('0037600110754')
+    expect(found).not.toBeNull()
+    expect(found).toMatchObject({
+      externalId: '223344',
+      name: 'Creamy Peanut Butter',
+      brand: 'Skippy',
+      source: 'USDA',
+      kcalPer100g: 594
+    })
+
+    const [, init] = fetchSpy.mock.calls[0]!
+    expect(JSON.parse(String(init?.body)).dataType).toEqual(['Branded'])
+
+    fetchSpy.mockRestore()
+  })
+
   it('gracefully reports unconfigured when USDA_API_KEY is absent', async () => {
     const adapter = new UsdaFdcAdapter('')
     expect(adapter.isConfigured()).toBe(false)
     expect(await adapter.searchByText('oats')).toEqual([])
+    expect(await adapter.lookupByBarcode('0037600110754')).toBeNull()
   })
 })

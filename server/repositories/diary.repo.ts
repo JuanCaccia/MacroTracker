@@ -194,6 +194,60 @@ export async function createFoodLog(input: CreateFoodLogInput): Promise<FoodLogD
   })
 }
 
+export interface CreateQuickFoodLogInput {
+  loggedDate: CalendarDate
+  mealSlot: string
+  name: string
+  kcal: number
+  proteinG?: number
+  carbsG?: number
+  fatG?: number
+  quantityG?: number
+}
+
+/**
+ * Logs an ad-hoc estimated entry directly into food_logs with food_id = NULL
+ * without adding a new item to the foods catalog.
+ */
+export async function createQuickFoodLog(input: CreateQuickFoodLogInput): Promise<FoodLogDTO> {
+  const quantityG = roundTo(input.quantityG ?? 100, 2)
+  if (quantityG <= 0) {
+    throw badRequest('quantityG must be positive')
+  }
+
+  const inserted = await query<FoodLogRow>(
+    `
+      INSERT INTO food_logs (
+        id,
+        logged_date,
+        meal_slot,
+        food_id,
+        food_name_snapshot,
+        quantity_g,
+        kcal_snapshot,
+        protein_snapshot,
+        carbs_snapshot,
+        fat_snapshot
+      )
+      VALUES ($1, $2, $3, NULL, $4, $5, $6, $7, $8, $9)
+      RETURNING *
+    `,
+    [
+      randomUUID(),
+      input.loggedDate,
+      input.mealSlot,
+      input.name.trim().slice(0, 255),
+      quantityG,
+      roundTo(input.kcal, 2),
+      roundTo(input.proteinG ?? 0, 2),
+      roundTo(input.carbsG ?? 0, 2),
+      roundTo(input.fatG ?? 0, 2)
+    ]
+  )
+
+  return mapFoodLogRow(inserted.rows[0]!)
+}
+
 export interface UpdateFoodLogInput {
   mealSlot?: string
   quantityG?: number

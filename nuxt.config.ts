@@ -39,6 +39,8 @@ export default defineNuxtConfig({
     databaseUrl: process.env.DATABASE_URL || '',
     databaseSsl: process.env.DATABASE_SSL || 'false',
     usdaApiKey: process.env.USDA_API_KEY || '',
-    offUserAgent: process.env.OFF_USER_AGENT || 'MacroTracker/0.1 (personal-app)'
+    offUserAgent: process.env.OFF_USER_AGENT || 'MacroTracker/0.1 (personal-app)',
+    fatsecretClientId: process.env.FATSECRET_CLIENT_ID || '',
+    fatsecretClientSecret: process.env.FATSECRET_CLIENT_SECRET || ''
   }
 })

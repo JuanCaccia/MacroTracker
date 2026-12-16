@@ -55,7 +55,7 @@ export interface NormalizedFoodCandidate {
   name: string
   brand: string | null
   barcode: string | null
-  source: Extract<FoodSource, 'OFF' | 'USDA'>
+  source: Extract<FoodSource, 'OFF' | 'USDA' | 'FATSECRET'>
   isVerified: boolean
   kcalPer100g: number
   proteinPer100g: number

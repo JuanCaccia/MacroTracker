@@ -9,7 +9,7 @@ export type ActivityLevel = 'SEDENTARY' | 'LIGHT' | 'MODERATE' | 'ACTIVE'
 
 export type GoalType = 'CUT' | 'BULK' | 'MAINTAIN' | 'RECOMP'
 
-export type FoodSource = 'ARGENFOODS' | 'ENNYS2' | 'OFF' | 'USDA' | 'CUSTOM'
+export type FoodSource = 'ARGENFOODS' | 'ENNYS2' | 'EVERYDAY' | 'OFF' | 'USDA' | 'FATSECRET' | 'CUSTOM'
 
 export interface MacrosPer100g {
   kcal: number

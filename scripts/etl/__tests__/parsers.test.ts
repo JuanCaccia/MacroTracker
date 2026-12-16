@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseArgenfoodsCsvContent } from '../parsers/argenfoods.parser'
+import { deduplicateArgenfoodsByName, parseArgenfoodsCsvContent } from '../parsers/argenfoods.parser'
 import { parseEnnys2CsvContent } from '../parsers/ennys2.parser'
 
 describe('scripts/etl/parsers', () => {
@@ -107,6 +107,51 @@ describe('scripts/etl/parsers', () => {
       extraNutrients: {
         sodiumMg: 420
       }
+    })
+  })
+
+  it('deduplicates Argenfoods entries sharing the same normalized name across different AF-* codes', () => {
+    const { deduplicated, mergedCount } = deduplicateArgenfoodsByName([
+      {
+        item: {
+          externalId: 'AF-3',
+          name: 'Avena, grano, arrollada, cruda',
+          source: 'ARGENFOODS',
+          kcalPer100g: 383,
+          proteinPer100g: 15.6,
+          carbsPer100g: 62.5,
+          fatPer100g: 7.8,
+          fiberPer100g: null,
+          extraNutrients: { sodiumMg: 10 }
+        },
+        isVerified: true,
+        kcalEstimated: false,
+        coherenceDeltaKcal: 0.4
+      },
+      {
+        item: {
+          externalId: 'AF-4',
+          name: 'Avena, grano, arrollada, cruda',
+          source: 'ARGENFOODS',
+          kcalPer100g: 343,
+          proteinPer100g: 12.8,
+          carbsPer100g: 56.9,
+          fatPer100g: 7.1,
+          fiberPer100g: 9.5,
+          extraNutrients: { ironMg: 4.2 }
+        },
+        isVerified: true,
+        kcalEstimated: false,
+        coherenceDeltaKcal: 0.3
+      }
+    ])
+
+    expect(mergedCount).toBe(1)
+    expect(deduplicated).toHaveLength(1)
+    expect(deduplicated[0]?.item.externalId).toBe('AF-4')
+    expect(deduplicated[0]?.item.extraNutrients).toEqual({
+      sodiumMg: 10,
+      ironMg: 4.2
     })
   })
 })

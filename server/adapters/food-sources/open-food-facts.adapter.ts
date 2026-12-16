@@ -1,11 +1,13 @@
-import { checkCaloricCoherence, normalizeToPer100g, roundTo } from '../../../domain/nutrition'
+import { checkCaloricCoherence, roundTo } from '../../../domain/nutrition'
 import type { FoodServingInput } from '../../../domain/types'
 import type { NormalizedFoodCandidate } from '../../utils/food-types'
 import type { FoodSourceAdapter } from './types'
 
 const KJ_PER_KCAL = 4.184
-export const OFF_REQUEST_TIMEOUT_MS = 3_500
+export const OFF_REQUEST_TIMEOUT_MS = 7_000
 const DEFAULT_USER_AGENT = 'MacroTracker/1.0 (personal-nutrition-tracker)'
+const OFF_SEARCH_FIELDS =
+  'code,product_name,product_name_es,generic_name,generic_name_es,brands,countries_tags,serving_size,serving_quantity,serving_quantity_unit,nutriments'
 
 export interface RawOffNutriments {
   'energy-kcal_100g'?: number | string
@@ -142,33 +144,48 @@ export function mapOpenFoodFactsProduct(product: RawOffProduct): NormalizedFoodC
     const fatServ = toFiniteNumber(nutriments.fat_serving)
     const fiberServ = toFiniteNumber(nutriments.fiber_serving)
 
-    if (kcalServ !== null && proteinServ !== null && carbsServ !== null && fatServ !== null) {
-      const normalized = normalizeToPer100g(
-        {
-          kcal: kcalServ,
-          proteinG: proteinServ,
-          carbsG: carbsServ,
-          fatG: fatServ,
-          fiberG: fiberServ
-        },
-        servingGrams
-      )
-      kcal = normalized.kcal
-      protein = normalized.proteinG
-      carbs = normalized.carbsG
-      fat = normalized.fatG
-      fiberRaw = normalized.fiberG ?? null
+    const scale = 100 / servingGrams
+    if (kcal === null && kcalServ !== null) {
+      kcal = roundTo(kcalServ * scale, 2)
       usedServingFallback = true
+    }
+    if (protein === null && proteinServ !== null) {
+      protein = roundTo(proteinServ * scale, 2)
+      usedServingFallback = true
+    }
+    if (carbs === null && carbsServ !== null) {
+      carbs = roundTo(carbsServ * scale, 2)
+      usedServingFallback = true
+    }
+    if (fat === null && fatServ !== null) {
+      fat = roundTo(fatServ * scale, 2)
+      usedServingFallback = true
+    }
+    if (fiberRaw === null && fiberServ !== null) {
+      fiberRaw = roundTo(fiberServ * scale, 2)
     }
   }
 
-  if (kcal === null || protein === null || carbs === null || fat === null) {
+  // Relaxed strictness: require kcal and at least 2 of the 3 macros; fill single missing macro with 0 and mark unverified
+  if (kcal === null) {
     return null
   }
-  if (kcal < 0 || protein < 0 || carbs < 0 || fat < 0) {
+
+  const presentMacrosCount =
+    (protein !== null ? 1 : 0) + (carbs !== null ? 1 : 0) + (fat !== null ? 1 : 0)
+  if (presentMacrosCount < 2) {
     return null
   }
-  if (kcal > 1000 || protein > 100 || carbs > 100 || fat > 100) {
+
+  const filledMissingMacro = presentMacrosCount === 2
+  const resolvedProtein = protein ?? 0
+  const resolvedCarbs = carbs ?? 0
+  const resolvedFat = fat ?? 0
+
+  if (kcal < 0 || resolvedProtein < 0 || resolvedCarbs < 0 || resolvedFat < 0) {
+    return null
+  }
+  if (kcal > 1000 || resolvedProtein > 100 || resolvedCarbs > 100 || resolvedFat > 100) {
     return null
   }
 
@@ -201,9 +218,9 @@ export function mapOpenFoodFactsProduct(product: RawOffProduct): NormalizedFoodC
   if (sodium !== null && sodium >= 0) extraNutrients.sodiumMg = roundTo(sodium * 1000, 1)
 
   const kcalRounded = roundTo(kcal, 2)
-  const proteinRounded = roundTo(protein, 2)
-  const carbsRounded = roundTo(carbs, 2)
-  const fatRounded = roundTo(fat, 2)
+  const proteinRounded = roundTo(resolvedProtein, 2)
+  const carbsRounded = roundTo(resolvedCarbs, 2)
+  const fatRounded = roundTo(resolvedFat, 2)
 
   const coherence = checkCaloricCoherence({
     kcal: kcalRounded,
@@ -225,7 +242,7 @@ export function mapOpenFoodFactsProduct(product: RawOffProduct): NormalizedFoodC
     brand,
     barcode: cleanBarcode,
     source: 'OFF',
-    isVerified: coherence.isCoherent,
+    isVerified: !filledMissingMacro && coherence.isCoherent,
     kcalPer100g: kcalRounded,
     proteinPer100g: proteinRounded,
     carbsPer100g: carbsRounded,
@@ -249,24 +266,7 @@ export class OpenFoodFactsAdapter implements FoodSourceAdapter {
     return true
   }
 
-  async searchByText(query: string, limit = 10): Promise<NormalizedFoodCandidate[]> {
-    const trimmed = query.trim()
-    if (!trimmed) return []
-
-    const params = new URLSearchParams({
-      search_terms: trimmed,
-      search_simple: '1',
-      action: 'process',
-      json: '1',
-      page_size: String(Math.min(Math.max(limit * 2, 10), 30)),
-      cc: 'ar',
-      lc: 'es',
-      countries_tags_en: 'argentina',
-      fields:
-        'code,product_name,product_name_es,generic_name,generic_name_es,brands,countries_tags,serving_size,serving_quantity,serving_quantity_unit,nutriments'
-    })
-
-    const url = `https://world.openfoodfacts.org/cgi/search.pl?${params.toString()}`
+  private async fetchSearchProducts(url: string): Promise<RawOffProduct[]> {
     const response = await fetch(url, {
       headers: {
         'User-Agent': this.userAgent,
@@ -280,16 +280,25 @@ export class OpenFoodFactsAdapter implements FoodSourceAdapter {
     }
 
     const data = (await response.json()) as { products?: RawOffProduct[] }
-    const sortedRaw = [...(data.products ?? [])].sort((a, b) => {
+    return data.products ?? []
+  }
+
+  private mapAndRankProducts(rawProducts: RawOffProduct[], limit: number): NormalizedFoodCandidate[] {
+    const sortedRaw = [...rawProducts].sort((a, b) => {
       const aAr = isArgentineOffProduct(a) ? 1 : 0
       const bAr = isArgentineOffProduct(b) ? 1 : 0
-      return bAr - aAr
+      if (bAr !== aAr) return bAr - aAr
+      const aEs = a.product_name_es ? 1 : 0
+      const bEs = b.product_name_es ? 1 : 0
+      return bEs - aEs
     })
 
     const candidates: NormalizedFoodCandidate[] = []
+    const seen = new Set<string>()
     for (const product of sortedRaw) {
       const mapped = mapOpenFoodFactsProduct(product)
-      if (mapped) {
+      if (mapped && !seen.has(mapped.externalId)) {
+        seen.add(mapped.externalId)
         candidates.push(mapped)
       }
       if (candidates.length >= limit) break
@@ -298,8 +307,54 @@ export class OpenFoodFactsAdapter implements FoodSourceAdapter {
     return candidates
   }
 
+  async searchByText(query: string, limit = 10): Promise<NormalizedFoodCandidate[]> {
+    const trimmed = query.trim()
+    if (!trimmed) return []
+
+    const pageSize = String(Math.min(Math.max(limit * 2, 12), 30))
+
+    // Primary: OFF API v2 search (global, prioritizing Argentine & 779... items in ranking)
+    const v2Params = new URLSearchParams({
+      search_terms: trimmed,
+      page_size: pageSize,
+      lc: 'es',
+      fields: OFF_SEARCH_FIELDS
+    })
+    const v2Url = `https://world.openfoodfacts.org/api/v2/search?${v2Params.toString()}`
+
+    let primaryError: unknown = null
+    try {
+      const v2Products = await this.fetchSearchProducts(v2Url)
+      const v2Candidates = this.mapAndRankProducts(v2Products, limit)
+      if (v2Candidates.length > 0) {
+        return v2Candidates
+      }
+    } catch (error) {
+      primaryError = error
+    }
+
+    // Safe fallback to legacy search.pl (without hard Argentina filter) if v2 fails or returns 0 usable items
+    const legacyParams = new URLSearchParams({
+      search_terms: trimmed,
+      search_simple: '1',
+      action: 'process',
+      json: '1',
+      page_size: pageSize,
+      lc: 'es',
+      fields: OFF_SEARCH_FIELDS
+    })
+    const legacyUrl = `https://world.openfoodfacts.org/cgi/search.pl?${legacyParams.toString()}`
+
+    try {
+      const legacyProducts = await this.fetchSearchProducts(legacyUrl)
+      return this.mapAndRankProducts(legacyProducts, limit)
+    } catch (fallbackError) {
+      throw primaryError ?? fallbackError
+    }
+  }
+
   async lookupByBarcode(barcode: string): Promise<NormalizedFoodCandidate | null> {
-    const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}.json?fields=code,product_name,product_name_es,generic_name,generic_name_es,brands,countries_tags,serving_size,serving_quantity,serving_quantity_unit,nutriments`
+    const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}.json?fields=${OFF_SEARCH_FIELDS}`
     const response = await fetch(url, {
       headers: {
         'User-Agent': this.userAgent,

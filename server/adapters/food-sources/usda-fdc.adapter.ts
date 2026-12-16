@@ -1,5 +1,6 @@
 import { checkCaloricCoherence, roundTo } from '../../../domain/nutrition'
 import type { FoodServingInput } from '../../../domain/types'
+import { getBarcodeVariants } from '../../utils/barcode'
 import type { NormalizedFoodCandidate } from '../../utils/food-types'
 import type { FoodSourceAdapter } from './types'
 
@@ -204,5 +205,58 @@ export class UsdaFdcAdapter implements FoodSourceAdapter {
     }
 
     return candidates
+  }
+
+  async lookupByBarcode(barcode: string): Promise<NormalizedFoodCandidate | null> {
+    if (!this.isConfigured()) {
+      return null
+    }
+
+    const variants = getBarcodeVariants(barcode)
+    if (variants.length === 0) return null
+    const variantSet = new Set(variants)
+
+    const url = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${encodeURIComponent(this.apiKey)}`
+
+    for (const candidateCode of variants) {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          query: candidateCode,
+          pageSize: 5,
+          dataType: ['Branded']
+        }),
+        signal: AbortSignal.timeout(USDA_REQUEST_TIMEOUT_MS)
+      })
+
+      if (!response.ok) {
+        throw new Error(`USDA FoodData Central barcode lookup failed with status ${response.status}`)
+      }
+
+      const data = (await response.json()) as { foods?: RawUsdaFood[] }
+      const foods = data.foods ?? []
+
+      const matched = foods.find((food) => {
+        const cleanUpc = (food.gtinUpc ?? '').replace(/[\s-]/g, '')
+        if (!cleanUpc) return false
+        return getBarcodeVariants(cleanUpc).some((v) => variantSet.has(v))
+      })
+
+      if (matched) {
+        const mapped = mapUsdaFood(matched)
+        if (mapped) {
+          return {
+            ...mapped,
+            barcode: mapped.barcode ?? barcode
+          }
+        }
+      }
+    }
+
+    return null
   }
 }

@@ -5,7 +5,8 @@ import { createScriptPool } from '../db/connection'
 import {
   cleanupDemoSeedFoods,
   type HouseholdServingRule,
-  importNormalizedFoods
+  importNormalizedFoods,
+  pruneStaleSourceFoods
 } from './lib/import-foods'
 
 const HOUSEHOLD_SERVINGS_PATH = resolve(process.cwd(), 'scripts/seed/data/household-servings.json')
@@ -35,6 +36,7 @@ async function resolveInputFiles(args: string[]): Promise<string[]> {
 
   if (loadAll) {
     const candidates = [
+      resolve(process.cwd(), 'scripts/seed/data/argentina-everyday.json'),
       resolve(process.cwd(), 'scripts/seed/data/argenfoods.json'),
       resolve(process.cwd(), 'scripts/seed/data/ennys2.json')
     ]
@@ -116,6 +118,24 @@ async function main() {
       console.log(
         `[load] ${file}: ${stats.totalFoods} foods upserted (${stats.verifiedCount} verified, ${stats.unverifiedCount} unverified), ${stats.servingsUpserted} servings upserted.`
       )
+
+      // Prune stale duplicates when reloading full official datasets (e.g. deduplicated Argenfoods)
+      const uniqueSources = new Set(items.map((item) => item.source))
+      if (uniqueSources.size === 1) {
+        const [onlySource] = uniqueSources
+        if (onlySource === 'ARGENFOODS' || onlySource === 'EVERYDAY') {
+          const pruned = await pruneStaleSourceFoods(
+            client,
+            onlySource,
+            items.map((item) => item.externalId)
+          )
+          if (pruned.deletedCount > 0 || pruned.preservedUsedInRecipes > 0) {
+            console.log(
+              `[prune] ${onlySource}: removed ${pruned.deletedCount} stale duplicate rows (${pruned.preservedUsedInRecipes} preserved for recipes).`
+            )
+          }
+        }
+      }
     }
 
     await client.query('COMMIT')

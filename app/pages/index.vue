@@ -443,11 +443,19 @@ onMounted(() => {
               <!-- Default display mode -->
               <div v-else class="flex items-center justify-between gap-3">
                 <div class="min-w-0 flex-1">
-                  <p class="truncate text-sm font-medium text-zinc-100">
-                    {{ item.foodNameSnapshot }}
-                  </p>
+                  <div class="flex items-center gap-1.5">
+                    <p class="truncate text-sm font-medium text-zinc-100">
+                      {{ item.foodNameSnapshot }}
+                    </p>
+                    <span
+                      v-if="!item.foodId"
+                      class="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-medium text-zinc-400"
+                    >
+                      Rápida
+                    </span>
+                  </div>
                   <p class="mt-0.5 text-xs tabular-nums text-zinc-400">
-                    {{ item.quantityG }} g · P {{ item.proteinSnapshot }}g · C {{ item.carbsSnapshot }}g · G {{ item.fatSnapshot }}g
+                    <span v-if="item.foodId">{{ item.quantityG }} g · </span>P {{ item.proteinSnapshot }}g · C {{ item.carbsSnapshot }}g · G {{ item.fatSnapshot }}g
                   </p>
                 </div>
 

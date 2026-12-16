@@ -1,19 +1,41 @@
 import { randomUUID } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { access, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type { NormalizedFoodSeedItem } from '../../domain/types'
 import { createScriptPool } from '../db/connection'
-import { importNormalizedFoods } from './lib/import-foods'
+import {
+  type HouseholdServingRule,
+  importNormalizedFoods,
+  pruneStaleSourceFoods
+} from './lib/import-foods'
 
 const COMMON_FOODS_PATH = resolve(process.cwd(), 'scripts/seed/data/common-foods.json')
+const EVERYDAY_FOODS_PATH = resolve(process.cwd(), 'scripts/seed/data/argentina-everyday.json')
+const ARGENFOODS_PATH = resolve(process.cwd(), 'scripts/seed/data/argenfoods.json')
+const HOUSEHOLD_SERVINGS_PATH = resolve(process.cwd(), 'scripts/seed/data/household-servings.json')
+
+async function fileExists(path: string): Promise<boolean> {
+  try {
+    await access(path)
+    return true
+  } catch {
+    return false
+  }
+}
 
 async function runSeed() {
   const pool = createScriptPool()
   const client = await pool.connect()
 
   try {
-    const rawJson = await readFile(COMMON_FOODS_PATH, 'utf8')
-    const foods = JSON.parse(rawJson) as NormalizedFoodSeedItem[]
+    const datasetPaths: string[] = []
+    if (await fileExists(EVERYDAY_FOODS_PATH)) datasetPaths.push(EVERYDAY_FOODS_PATH)
+    if (await fileExists(ARGENFOODS_PATH)) datasetPaths.push(ARGENFOODS_PATH)
+    if (datasetPaths.length === 0) datasetPaths.push(COMMON_FOODS_PATH)
+
+    const householdRules: HouseholdServingRule[] = (await fileExists(HOUSEHOLD_SERVINGS_PATH))
+      ? (JSON.parse(await readFile(HOUSEHOLD_SERVINGS_PATH, 'utf8')) as HouseholdServingRule[])
+      : []
 
     await client.query('BEGIN')
 
@@ -68,12 +90,37 @@ async function runSeed() {
       console.log('[skip] Active nutrition_goals already exists')
     }
 
-    // 3. Upsert common foods + household servings
-    const stats = await importNormalizedFoods(client, foods)
+    // 3. Upsert catalog datasets + household servings
+    let totalFoods = 0
+    let servingsUpserted = 0
+    let unverifiedCount = 0
+
+    for (const datasetPath of datasetPaths) {
+      const rawJson = await readFile(datasetPath, 'utf8')
+      const foods = JSON.parse(rawJson) as NormalizedFoodSeedItem[]
+      const stats = await importNormalizedFoods(client, foods, {
+        householdServingsRules: householdRules
+      })
+      totalFoods += stats.totalFoods
+      servingsUpserted += stats.servingsUpserted
+      unverifiedCount += stats.unverifiedCount
+
+      const uniqueSources = new Set(foods.map((f) => f.source))
+      if (uniqueSources.size === 1) {
+        const [onlySource] = uniqueSources
+        if (onlySource === 'ARGENFOODS' || onlySource === 'EVERYDAY') {
+          await pruneStaleSourceFoods(
+            client,
+            onlySource,
+            foods.map((f) => f.externalId)
+          )
+        }
+      }
+    }
 
     await client.query('COMMIT')
     console.log(
-      `[seed] Done: ${stats.totalFoods} foods processed, ${stats.servingsUpserted} servings upserted (${stats.unverifiedCount} flagged unverified).`
+      `[seed] Done: ${totalFoods} foods processed, ${servingsUpserted} servings upserted (${unverifiedCount} flagged unverified).`
     )
   } catch (error) {
     await client.query('ROLLBACK')
