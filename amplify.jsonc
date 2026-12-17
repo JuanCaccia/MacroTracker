@@ -1,0 +1,8 @@
+{
+  "name": "macrotracker",
+  "deploy": {
+    "install": "pnpm install",
+    "build": "pnpm build",
+    "output_directory": ".amplify"
+  }
+}
