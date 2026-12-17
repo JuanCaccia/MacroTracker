@@ -14,10 +14,12 @@ import {
 import { getLocalTodayDate } from '../utils/local-date'
 
 const toast = useToast()
+const { user, clear } = useUserSession()
 
 const loading = ref(true)
 const savingProfile = ref(false)
 const savingGoal = ref(false)
+const loggingOut = ref(false)
 
 // Biometrics & meal slots state
 const sex = ref<Sex>('MALE')
@@ -249,6 +251,26 @@ async function saveNewGoal() {
   }
 }
 
+async function logout() {
+  if (loggingOut.value) return
+  loggingOut.value = true
+
+  try {
+    await $fetch('/api/auth/logout', { method: 'POST' })
+  } catch {
+    // Best effort: still clear the local session and return to login.
+  }
+
+  try {
+    await clear()
+  } catch {
+    // Ignore session clear transport errors; navigation still happens below.
+  }
+
+  loggingOut.value = false
+  await navigateTo('/login')
+}
+
 onMounted(() => {
   fetchProfileAndGoals()
 })
@@ -256,13 +278,36 @@ onMounted(() => {
 
 <template>
   <div class="flex flex-col gap-6">
-    <header>
-      <h1 class="text-xl font-semibold tracking-tight text-zinc-50">
-        Perfil y Metas
-      </h1>
-      <p class="mt-1 text-xs text-zinc-400">
-        Configurá tus datos biométricos, bloques de comida diarios y metas nutricionales versionadas.
-      </p>
+    <header class="flex items-start justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-semibold tracking-tight text-zinc-50">
+          Perfil y Metas
+        </h1>
+        <p class="mt-1 text-xs text-zinc-400">
+          Configurá tus datos biométricos, bloques de comida diarios y metas nutricionales versionadas.
+        </p>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <div v-if="user" class="hidden items-center gap-2 sm:flex">
+          <img
+            v-if="user.avatarUrl"
+            :src="user.avatarUrl"
+            :alt="`Avatar de ${user.login}`"
+            class="h-7 w-7 rounded-full ring-1 ring-zinc-700"
+            loading="lazy"
+          >
+          <span class="text-xs font-medium text-zinc-400">@{{ user.login }}</span>
+        </div>
+        <button
+          type="button"
+          :disabled="loggingOut"
+          class="min-h-9 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 text-xs font-medium text-zinc-400 transition hover:border-rose-500/40 hover:text-rose-300 disabled:opacity-50"
+          @click="logout"
+        >
+          {{ loggingOut ? 'Cerrando sesión...' : 'Cerrar sesión' }}
+        </button>
+      </div>
     </header>
 
     <div v-if="loading" class="flex flex-col gap-4">
