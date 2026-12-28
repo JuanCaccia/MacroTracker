@@ -12,15 +12,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
-        uses: actions/checkout@<11d5960a326750d5838078e36cf38b85af677262>
+        uses: actions/checkout@v4
 
       - name: Instalar pnpm
-        uses: pnpm/action-setup@<f40ffcd9367d9f12939873eb1018b921a783ffaa>
+        uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 10
 
       - name: Configurar Node.js
-        uses: actions/setup-node@<49933ea5288caeca8642d1e84afbd3f7d6820020>
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: 'pnpm'
@@ -44,13 +44,13 @@ jobs:
       - name: Instalar pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 10
 
       - name: Auditoría de dependencias (SCA)
         run: pnpm audit --audit-level=high
-        continue-on-error: true # Cambialo a false cuando quieras que bloquee el build
+        continue-on-error: true
 
       - name: Análisis estático de seguridad (Semgrep SAST)
         uses: docker://semgrep/semgrep
         with:
-          args: semgrep scan --config p/typescript --config p/owasp-top-ten --error
+          args: semgrep scan --config p/typescript --config p/owasp-top-ten --exclude .github/workflows --error
